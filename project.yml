@@ -1,0 +1,88 @@
+name: DPSCalculator
+options:
+  bundleIdPrefix: com.christiandeckertapps
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: C7G26D2828
+    MARKETING_VERSION: "1.1.0"
+    CURRENT_PROJECT_VERSION: "11"
+    TARGETED_DEVICE_FAMILY: "1"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+packages:
+  DamageEngine:
+    path: Packages/DamageEngine
+targets:
+  DPSCalculator:
+    type: application
+    platform: iOS
+    sources:
+      - path: DPSCalculator
+        type: syncedFolder
+    dependencies:
+      - package: DamageEngine
+    settings:
+      base:
+        PRODUCT_NAME: DPSCalculator
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_BUNDLE_IDENTIFIER: com.christiandeckertapps.dpscalculator
+        INFOPLIST_FILE: Config/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+  DPSCalculatorTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: DPSCalculatorTests
+        type: syncedFolder
+    dependencies:
+      - target: DPSCalculator
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.christiandeckertapps.dpscalculator.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/DPSCalculator.app/DPSCalculator"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  DPSCalculatorUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: DPSCalculatorUITests
+        type: syncedFolder
+    dependencies:
+      - target: DPSCalculator
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.christiandeckertapps.dpscalculator.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        TEST_TARGET_NAME: DPSCalculator
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+schemes:
+  DPSCalculator:
+    build:
+      targets:
+        DPSCalculator: all
+        DPSCalculatorTests: [test]
+        DPSCalculatorUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - DPSCalculatorTests
+        - DPSCalculatorUITests
+        - package: DamageEngine/DamageEngineTests

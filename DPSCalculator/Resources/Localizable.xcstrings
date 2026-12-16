@@ -1,0 +1,1326 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ DPS": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ DPS"
+          }
+        }
+      }
+    },
+    "%lld saved modifiers no longer exist and were removed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gespeicherte Modifikatoren gibt es nicht mehr und wurden entfernt."
+          }
+        }
+      }
+    },
+    "%lld values need fixing below.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Werte unten müssen korrigiert werden."
+          }
+        }
+      }
+    },
+    "Active": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiv"
+          }
+        }
+      }
+    },
+    "All targets": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Ziele"
+          }
+        }
+      }
+    },
+    "Amplified damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstärkter Schaden"
+          }
+        }
+      }
+    },
+    "Anything not in the modifier list.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles, was nicht in der Modifikatorliste steht."
+          }
+        }
+      }
+    },
+    "Armor": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rüstung"
+          }
+        }
+      }
+    },
+    "Armor · in cover": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rüstung · in Deckung"
+          }
+        }
+      }
+    },
+    "Armor · out of cover": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rüstung · außerhalb der Deckung"
+          }
+        }
+      }
+    },
+    "As shown in game, including the 25 % base.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie im Spiel angezeigt, inklusive der 25 % Basis."
+          }
+        }
+      }
+    },
+    "As shown in game, including the weapon's built-in bonus.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie im Spiel angezeigt, inklusive des eingebauten Waffenbonus."
+          }
+        }
+      }
+    },
+    "Assault rifle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sturmgewehr"
+          }
+        }
+      }
+    },
+    "Augments": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Augments"
+          }
+        }
+      }
+    },
+    "Average hit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durchschnittstreffer"
+          }
+        }
+      }
+    },
+    "Background video": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hintergrundvideo"
+          }
+        }
+      }
+    },
+    "Body": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Körper"
+          }
+        }
+      }
+    },
+    "Bonuses": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boni"
+          }
+        }
+      }
+    },
+    "Borda font at MyFonts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schriftart Borda bei MyFonts"
+          }
+        }
+      }
+    },
+    "Burst DPS": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burst-DPS"
+          }
+        }
+      }
+    },
+    "Calculator": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechner"
+          }
+        }
+      }
+    },
+    "Check your inputs": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eingaben prüfen"
+          }
+        }
+      }
+    },
+    "Choosing a class fills rate of fire, magazine and reload. Built-in bonuses, already part of your stats: Headshot damage %lld %%": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Klasse füllt Feuerrate, Magazin und Nachladezeit aus. Eingebaute Boni, bereits in deinen Werten enthalten: Kopfschussschaden %lld %%"
+          }
+        }
+      }
+    },
+    "Choosing a class fills rate of fire, magazine and reload. Built-in bonuses, already part of your stats: Headshot damage %lld %% · %@ %lld %%": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Klasse füllt Feuerrate, Magazin und Nachladezeit aus. Eingebaute Boni, bereits in deinen Werten enthalten: Kopfschussschaden %lld %% · %@ %lld %%"
+          }
+        }
+      }
+    },
+    "Clear all": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle entfernen"
+          }
+        }
+      }
+    },
+    "Collapsed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eingeklappt"
+          }
+        }
+      }
+    },
+    "Conditional weapon damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedingter Waffenschaden"
+          }
+        }
+      }
+    },
+    "Crit body": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krit. Körper"
+          }
+        }
+      }
+    },
+    "Crit chance capped at %lld %% (you have %lld %%)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krit. Trefferchance auf %lld %% begrenzt (du hast %lld %%)"
+          }
+        }
+      }
+    },
+    "Crit head": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krit. Kopf"
+          }
+        }
+      }
+    },
+    "Critical hit chance": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krit. Trefferchance"
+          }
+        }
+      }
+    },
+    "Critical hit damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krit. Trefferschaden"
+          }
+        }
+      }
+    },
+    "Crits & headshots": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krits & Kopfschüsse"
+          }
+        }
+      }
+    },
+    "Crits, headshots & conditional effects": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krits, Kopfschüsse & bedingte Effekte"
+          }
+        }
+      }
+    },
+    "DPS Calculator": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DPS-Rechner"
+          }
+        }
+      }
+    },
+    "Damage per hit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schaden pro Treffer"
+          }
+        }
+      }
+    },
+    "Damage to armor": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schaden an Rüstung"
+          }
+        }
+      }
+    },
+    "Damage to armor / health": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schaden an Rüstung / Gesundheit"
+          }
+        }
+      }
+    },
+    "Damage to health": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schaden an Gesundheit"
+          }
+        }
+      }
+    },
+    "Damage to target out of cover": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schaden an Zielen außerhalb der Deckung"
+          }
+        }
+      }
+    },
+    "Data: %@ · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daten: %@ · %@"
+          }
+        }
+      }
+    },
+    "Disclaimer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis"
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
+        }
+      }
+    },
+    "Disputed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umstritten"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        }
+      }
+    },
+    "Effects that only apply in combat — talents, gear set bonuses, exotics — are switched on under Modifiers.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effekte, die nur im Kampf wirken – Talente, Ausrüstungssets, Exotics –, schaltest du unter Modifikatoren ein."
+          }
+        }
+      }
+    },
+    "Enter a number.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib eine Zahl ein."
+          }
+        }
+      }
+    },
+    "Exotic gear": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exotische Ausrüstung"
+          }
+        }
+      }
+    },
+    "Exotic weapons": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exotische Waffen"
+          }
+        }
+      }
+    },
+    "Expanded": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgeklappt"
+          }
+        }
+      }
+    },
+    "Extra amplified damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzlicher verstärkter Schaden"
+          }
+        }
+      }
+    },
+    "Extra total weapon damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzlicher Gesamtwaffenschaden"
+          }
+        }
+      }
+    },
+    "Fight scenario": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kampfszenario"
+          }
+        }
+      }
+    },
+    "Formula & data sources": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formel & Datenquellen"
+          }
+        }
+      }
+    },
+    "Game data: div2hub/game-data, licensed CC BY 4.0. Inspired by MarcoStyle's DPS sheet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spieldaten: div2hub/game-data, Lizenz CC BY 4.0. Inspiriert von MarcoStyles DPS-Tabelle."
+          }
+        }
+      }
+    },
+    "Gear sets": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausrüstungssets"
+          }
+        }
+      }
+    },
+    "Gear talents": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausrüstungstalente"
+          }
+        }
+      }
+    },
+    "Head": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopf"
+          }
+        }
+      }
+    },
+    "Headshot damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopfschussschaden"
+          }
+        }
+      }
+    },
+    "Headshot rate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopfschussquote"
+          }
+        }
+      }
+    },
+    "Health": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesundheit"
+          }
+        }
+      }
+    },
+    "Health · in cover": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesundheit · in Deckung"
+          }
+        }
+      }
+    },
+    "Health · out of cover": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesundheit · außerhalb der Deckung"
+          }
+        }
+      }
+    },
+    "Hits on armor": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treffer auf Rüstung"
+          }
+        }
+      }
+    },
+    "How to enter values": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So gibst du Werte ein"
+          }
+        }
+      }
+    },
+    "In cover": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Deckung"
+          }
+        }
+      }
+    },
+    "Intel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intel"
+          }
+        }
+      }
+    },
+    "LMG": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LMG"
+          }
+        }
+      }
+    },
+    "Links": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links"
+          }
+        }
+      }
+    },
+    "Loading map": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karte wird geladen"
+          }
+        }
+      }
+    },
+    "Magazine size": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magazingröße"
+          }
+        }
+      }
+    },
+    "Map": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karte"
+          }
+        }
+      }
+    },
+    "Map of Washington DC": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karte von Washington DC"
+          }
+        }
+      }
+    },
+    "Map unavailable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karte nicht verfügbar"
+          }
+        }
+      }
+    },
+    "MarcoStyle on YouTube": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MarcoStyle auf YouTube"
+          }
+        }
+      }
+    },
+    "MarcoStyle's DPS sheet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MarcoStyles DPS-Tabelle"
+          }
+        }
+      }
+    },
+    "Marksman rifle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Präzisionsgewehr"
+          }
+        }
+      }
+    },
+    "Mixed fight": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemischter Kampf"
+          }
+        }
+      }
+    },
+    "Model": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modell"
+          }
+        }
+      }
+    },
+    "Modifier data could not be loaded": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifikatordaten konnten nicht geladen werden"
+          }
+        }
+      }
+    },
+    "Modifiers": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifikatoren"
+          }
+        }
+      }
+    },
+    "Most community sources say yes; some calculators add it to the weapon damage pool.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die meisten Community-Quellen sagen ja; manche Rechner zählen ihn zum Waffenschaden-Pool."
+          }
+        }
+      }
+    },
+    "Must be at least %lld.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muss mindestens %lld sein."
+          }
+        }
+      }
+    },
+    "Must be between %lld and %lld.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muss zwischen %lld und %lld liegen."
+          }
+        }
+      }
+    },
+    "Must be greater than 0.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muss größer als 0 sein."
+          }
+        }
+      }
+    },
+    "Next field": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächstes Feld"
+          }
+        }
+      }
+    },
+    "Not active for %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht aktiv für %@"
+          }
+        }
+      }
+    },
+    "Only effects that are not already part of the Weapon Stats page are listed. Talents for other weapon classes are hidden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgeführt sind nur Effekte, die nicht schon auf der Waffenwerte-Seite stehen. Talente anderer Waffenklassen sind ausgeblendet."
+          }
+        }
+      }
+    },
+    "Open in Safari": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Safari öffnen"
+          }
+        }
+      }
+    },
+    "Open the Weapon Stats page in game, outside of combat, and copy the values for the weapon you use. Crit damage already includes the 25 % base, headshot damage the weapon's built-in bonus.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne im Spiel außerhalb des Kampfes die Waffenwerte und übernimm die Werte deiner Waffe. Der krit. Trefferschaden enthält bereits die 25 % Basis, der Kopfschussschaden den eingebauten Waffenbonus."
+          }
+        }
+      }
+    },
+    "Out of cover": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Außerhalb der Deckung"
+          }
+        }
+      }
+    },
+    "Pistol": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pistole"
+          }
+        }
+      }
+    },
+    "Previous field": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorheriges Feld"
+          }
+        }
+      }
+    },
+    "Raises the crit chance cap from 60 % to 85 %.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hebt die Obergrenze der krit. Trefferchance von 60 % auf 85 %."
+          }
+        }
+      }
+    },
+    "Rate of fire": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feuerrate"
+          }
+        }
+      }
+    },
+    "Redline overdrive": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redline-Overdrive"
+          }
+        }
+      }
+    },
+    "Reload from empty.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachladen bei leerem Magazin."
+          }
+        }
+      }
+    },
+    "Reload speed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachladegeschwindigkeit"
+          }
+        }
+      }
+    },
+    "Reload time": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachladezeit"
+          }
+        }
+      }
+    },
+    "Reset": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurücksetzen"
+          }
+        }
+      }
+    },
+    "Reset all inputs and modifiers?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Eingaben und Modifikatoren zurücksetzen?"
+          }
+        }
+      }
+    },
+    "Rifle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gewehr"
+          }
+        }
+      }
+    },
+    "SMG": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MP"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen"
+          }
+        }
+      }
+    },
+    "Share of hits that are headshots.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anteil der Treffer, die Kopfschüsse sind."
+          }
+        }
+      }
+    },
+    "Shotgun": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schrotflinte"
+          }
+        }
+      }
+    },
+    "Soundtrack": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soundtrack"
+          }
+        }
+      }
+    },
+    "Source code on GitHub": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quellcode auf GitHub"
+          }
+        }
+      }
+    },
+    "Sustained DPS": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dauer-DPS"
+          }
+        }
+      }
+    },
+    "Talents, gear sets, exotics": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talente, Ausrüstungssets, Exotics"
+          }
+        }
+      }
+    },
+    "Target": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel"
+          }
+        }
+      }
+    },
+    "Target out of cover": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel außerhalb der Deckung"
+          }
+        }
+      }
+    },
+    "The Division 2 at Ubisoft": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Division 2 bei Ubisoft"
+          }
+        }
+      }
+    },
+    "The author on X": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Autor auf X"
+          }
+        }
+      }
+    },
+    "The large damage number on the Weapon Stats page.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die große Schadenszahl auf der Waffenwerte-Seite."
+          }
+        }
+      }
+    },
+    "The source code is open source on GitHub. Ideas and feedback are welcome there.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Quellcode ist Open Source auf GitHub. Ideen und Feedback sind dort willkommen."
+          }
+        }
+      }
+    },
+    "This is a fan project for Tom Clancy's The Division 2 and is not affiliated with Ubisoft, Massive Entertainment or Red Storm. All trademarks belong to their respective owners and are used for informational purposes only.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dies ist ein Fanprojekt zu Tom Clancy's The Division 2 und steht in keiner Verbindung zu Ubisoft, Massive Entertainment oder Red Storm. Alle Marken gehören ihren jeweiligen Inhabern und werden nur zu Informationszwecken verwendet."
+          }
+        }
+      }
+    },
+    "Total weapon damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamtwaffenschaden"
+          }
+        }
+      }
+    },
+    "Total weapon damage as its own multiplier": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamtwaffenschaden als eigener Multiplikator"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
+          }
+        }
+      }
+    },
+    "Ubisoft does not publish the damage formula. This app uses the community model: additive weapon damage, total weapon damage and amplified damage as separate multipliers, crit and headshot damage adding together, and damage to armor or health per hit.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubisoft veröffentlicht die Schadensformel nicht. Diese App nutzt das Community-Modell: additiver Waffenschaden, Gesamtwaffenschaden und verstärkter Schaden als eigene Multiplikatoren, krit. und Kopfschussschaden addieren sich, und pro Treffer zählt Schaden an Rüstung oder an Gesundheit."
+          }
+        }
+      }
+    },
+    "Used by Mixed fight.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird für „Gemischter Kampf“ verwendet."
+          }
+        }
+      }
+    },
+    "Variant": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variante"
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        }
+      }
+    },
+    "Weapon": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffe"
+          }
+        }
+      }
+    },
+    "Weapon class": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffenklasse"
+          }
+        }
+      }
+    },
+    "Weapon damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffenschaden"
+          }
+        }
+      }
+    },
+    "Weapon damage bonus on card": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffenschadensbonus auf der Karte"
+          }
+        }
+      }
+    },
+    "Weapon talents": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffentalente"
+          }
+        }
+      }
+    },
+    "Why this number": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie die Zahl entsteht"
+          }
+        }
+      }
+    },
+    "Your saved inputs couldn't be restored and were reset to the defaults.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine gespeicherten Eingaben konnten nicht wiederhergestellt werden und wurden auf die Standardwerte zurückgesetzt."
+          }
+        }
+      }
+    },
+    "Your weapon damage pool. Only needed for conditional weapon damage talents.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Waffenschaden-Pool. Nur für bedingte Waffenschaden-Talente nötig."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

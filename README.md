@@ -1,23 +1,68 @@
 # DPS Calculator
 
-The DPS Calculator is a free and indispensable tool for all division agents who are in the struggle for survival in Washington DC.
+A damage calculator for Tom Clancy's The Division 2: enter the values from your Weapon Stats
+page, switch on the talents, gear sets and exotics you run, and see sustained DPS, burst DPS
+and every hit type against armor and health, in and out of cover.
 
-This is a fan project for Tom Clancy's Division 2 and is unrelated to Ubisoft, Massive or Redstorm. All trademarks belong to their respective owners and are used for informational purposes only.
+This is a fan project and is not affiliated with Ubisoft, Massive Entertainment or Red Storm. All
+trademarks belong to their respective owners and are used for informational purposes only.
 
-The inspirational source was the DPS calculation sheet by MarcoStyle. Thanks a lot for this.
+<p>
+  <img src="Docs/AppStore/Screenshots/en/01-calculator.png" width="230" alt="Calculator">
+  <img src="Docs/AppStore/Screenshots/en/04-modifiers.png" width="230" alt="Modifiers">
+  <img src="Docs/AppStore/Screenshots/en/02-breakdown.png" width="230" alt="Damage breakdown">
+</p>
 
-![alt text](screenshot3.png)
-![alt text](screenshot2.png)
-![alt text](screenshot1.png)
+[App Store](https://apps.apple.com/app/id1456609348)
 
-[![YouTube](https://img.youtube.com/vi/e5gqKtI05LM/0.jpg)](https://www.youtube.com/watch?v=e5gqKtI05LM)
+## Damage model
 
-Travis CI: https://travis-ci.org/github/ChristianDeckert/Division2FanApp
+The calculator follows the community damage model for the current game (Year 8, Red Horizon):
+an additive weapon damage pool, total weapon damage and every amplified source as separate
+multipliers, crit and headshot damage adding together, and damage to armor *or* health per hit.
+[Docs/DamageModel.md](Docs/DamageModel.md) explains the formula, the bucket of every bonus, the
+open questions and all sources. [Docs/Validation.md](Docs/Validation.md) describes the
+cross-check against djtickle's calculator.
 
-App Store: https://itunes.apple.com/us/app/dps-calculator/id1456609348?ls=1&mt=8
+The talent, gear set and exotic values live in
+`Packages/DamageEngine/Sources/DamageEngine/Resources/modifiers.json` and were checked against
+[div2hub/game-data](https://github.com/div2hub/game-data) (CC BY 4.0).
 
-YouTube: https://www.youtube.com/watch?v=e5gqKtI05LM&feature=youtu.be
+## Building
 
-Twitter: https://twitter.com/machead83
+Requirements: Xcode 26 or later, iOS 18 deployment target, [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+when changing `project.yml`.
 
-Blog: https://christiandeckert.wordpress.com
+```sh
+xcodegen generate                                   # only after editing project.yml
+swift test --package-path Packages/DamageEngine     # formula and catalog tests (macOS)
+xcodebuild test -project DPSCalculator.xcodeproj -scheme DPSCalculator \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+```
+
+`DPSCalculatorUITests` walks through every screen in English and German and keeps screenshots;
+`AppStoreScreenshotTests` produces the App Store screenshots.
+
+## Structure
+
+```
+DPSCalculator/                 SwiftUI app (Swift 6, iOS 18+, Liquid Glass on iOS 26)
+  App/                         app entry, tabs, cold-start reveal
+  Features/Calculator|Modifiers|Map|Intel/
+  DesignSystem/                colors with tested contrast, Borda typography, HUD panels
+  Media/                       background video and audio
+  Persistence/                 saved inputs and settings
+Packages/DamageEngine/         pure-Swift damage engine and modifier data, with tests
+DPSCalculatorTests/            unit tests (Swift Testing)
+DPSCalculatorUITests/          screen tour and App Store screenshots
+Docs/                          damage model, validation, App Store metadata, plan
+```
+
+## Credits
+
+Inspired by MarcoStyle's DPS sheet (original reference in `Docs/reference/`). Game data from
+div2hub/game-data, licensed CC BY 4.0. Borda font by The Northern Block.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

@@ -1,0 +1,31 @@
+included:
+  - DPSCalculator
+  - DPSCalculatorTests
+  - DPSCalculatorUITests
+  - Packages/DamageEngine/Sources
+  - Packages/DamageEngine/Tests
+excluded:
+  - build
+  - Packages/DamageEngine/.build
+disabled_rules:
+  - trailing_comma
+  - todo
+opt_in_rules:
+  - empty_count
+  - first_where
+  - modifier_order
+line_length:
+  warning: 130
+  error: 160
+  ignores_urls: true
+  ignores_comments: true
+  # Long user-facing strings are localization keys; wrapping them would change the key.
+  excluded_lines_patterns: ['"[^"]{70,}']
+type_body_length:
+  warning: 300
+file_length:
+  warning: 400
+identifier_name:
+  excluded: [id, c, h, to, s, m, l, xs, xl, xxs]
+nesting:
+  type_level: 2

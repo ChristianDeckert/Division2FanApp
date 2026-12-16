@@ -1,0 +1,591 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		48690C8EB76D0B1BF60050FD /* DamageEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 94926A093FE60C0461A0E1D0 /* DamageEngine */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		410C7152CB29C52DC42953E8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F56DF61386248CFCB9EC5C52 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4CC2C51AEB08900872ADC3F4;
+			remoteInfo = DPSCalculator;
+		};
+		4AE15A516971B6D251DACF40 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F56DF61386248CFCB9EC5C52 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4CC2C51AEB08900872ADC3F4;
+			remoteInfo = DPSCalculator;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2337D23FF9304D3B9DDAB23F /* DPSCalculatorUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DPSCalculatorUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4612EB33E7329F2553EB83DF /* DPSCalculatorTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DPSCalculatorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		873B8487F9E72184094F0936 /* DamageEngine */ = {isa = PBXFileReference; lastKnownFileType = folder; name = DamageEngine; path = Packages/DamageEngine; sourceTree = SOURCE_ROOT; };
+		F2896B29E21D30DA6C9F99E1 /* DPSCalculator.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DPSCalculator.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		BC31DC97FCD15310459C316B /* DPSCalculatorTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = DPSCalculatorTests;
+			sourceTree = "<group>";
+		};
+		E3BA6E9462A9A7259B046712 /* DPSCalculatorUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = DPSCalculatorUITests;
+			sourceTree = "<group>";
+		};
+		F005A53B4219DF7E8F9EB98C /* DPSCalculator */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = DPSCalculator;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		92F47DC39552DD1169F2CAB8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48690C8EB76D0B1BF60050FD /* DamageEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3E16953E7AA4C684377DD545 = {
+			isa = PBXGroup;
+			children = (
+				F005A53B4219DF7E8F9EB98C /* DPSCalculator */,
+				BC31DC97FCD15310459C316B /* DPSCalculatorTests */,
+				E3BA6E9462A9A7259B046712 /* DPSCalculatorUITests */,
+				F1F5B7D6DE13083136203B66 /* Packages */,
+				73CC4FAACCD44C87E119B7E1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		73CC4FAACCD44C87E119B7E1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F2896B29E21D30DA6C9F99E1 /* DPSCalculator.app */,
+				4612EB33E7329F2553EB83DF /* DPSCalculatorTests.xctest */,
+				2337D23FF9304D3B9DDAB23F /* DPSCalculatorUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F1F5B7D6DE13083136203B66 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				873B8487F9E72184094F0936 /* DamageEngine */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		24D2526E83EE141423716423 /* DPSCalculatorUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F53285E3184EAA4AD5104F1F /* Build configuration list for PBXNativeTarget "DPSCalculatorUITests" */;
+			buildPhases = (
+				70D7D7B09E79B0B7FE8840E9 /* Sources */,
+				939CB1B915E422408FEF1F72 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B36841CAF9DAD1734A16F52C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E3BA6E9462A9A7259B046712 /* DPSCalculatorUITests */,
+			);
+			name = DPSCalculatorUITests;
+			packageProductDependencies = (
+			);
+			productName = DPSCalculatorUITests;
+			productReference = 2337D23FF9304D3B9DDAB23F /* DPSCalculatorUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		28D87CBFE6F19D285B33283C /* DPSCalculatorTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9442705730FF77E808F6128F /* Build configuration list for PBXNativeTarget "DPSCalculatorTests" */;
+			buildPhases = (
+				26A241B3F6C10B199D1B0B00 /* Sources */,
+				390E3F1E8241BB52EDF9343D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F8C9AA222743250AF2D0B73F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				BC31DC97FCD15310459C316B /* DPSCalculatorTests */,
+			);
+			name = DPSCalculatorTests;
+			packageProductDependencies = (
+			);
+			productName = DPSCalculatorTests;
+			productReference = 4612EB33E7329F2553EB83DF /* DPSCalculatorTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		4CC2C51AEB08900872ADC3F4 /* DPSCalculator */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6A0EC9A17B2128A6DC4AA955 /* Build configuration list for PBXNativeTarget "DPSCalculator" */;
+			buildPhases = (
+				A342F813BDCD7F89490DFF59 /* Sources */,
+				8544B9A2C819EF624D4B7D5D /* Resources */,
+				92F47DC39552DD1169F2CAB8 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F005A53B4219DF7E8F9EB98C /* DPSCalculator */,
+			);
+			name = DPSCalculator;
+			packageProductDependencies = (
+				94926A093FE60C0461A0E1D0 /* DamageEngine */,
+			);
+			productName = DPSCalculator;
+			productReference = F2896B29E21D30DA6C9F99E1 /* DPSCalculator.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F56DF61386248CFCB9EC5C52 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					24D2526E83EE141423716423 = {
+						DevelopmentTeam = C7G26D2828;
+						TestTargetID = 4CC2C51AEB08900872ADC3F4;
+					};
+					28D87CBFE6F19D285B33283C = {
+						DevelopmentTeam = C7G26D2828;
+					};
+					4CC2C51AEB08900872ADC3F4 = {
+						DevelopmentTeam = C7G26D2828;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = EA42C46AD391F501AA34AFF2 /* Build configuration list for PBXProject "DPSCalculator" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 3E16953E7AA4C684377DD545;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				831EBA5E9769D8312CF3A5B0 /* XCLocalSwiftPackageReference "Packages/DamageEngine" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 73CC4FAACCD44C87E119B7E1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4CC2C51AEB08900872ADC3F4 /* DPSCalculator */,
+				28D87CBFE6F19D285B33283C /* DPSCalculatorTests */,
+				24D2526E83EE141423716423 /* DPSCalculatorUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		390E3F1E8241BB52EDF9343D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8544B9A2C819EF624D4B7D5D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		939CB1B915E422408FEF1F72 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		26A241B3F6C10B199D1B0B00 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		70D7D7B09E79B0B7FE8840E9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A342F813BDCD7F89490DFF59 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B36841CAF9DAD1734A16F52C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4CC2C51AEB08900872ADC3F4 /* DPSCalculator */;
+			targetProxy = 4AE15A516971B6D251DACF40 /* PBXContainerItemProxy */;
+		};
+		F8C9AA222743250AF2D0B73F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4CC2C51AEB08900872ADC3F4 /* DPSCalculator */;
+			targetProxy = 410C7152CB29C52DC42953E8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		50FB9A91B772D9E2F5CA615C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.christiandeckertapps.dpscalculator;
+				PRODUCT_NAME = DPSCalculator;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		5A7A0EE094A79167AC314F33 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.christiandeckertapps.dpscalculator;
+				PRODUCT_NAME = DPSCalculator;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		822F3153060B433726BA083C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 11;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = C7G26D2828;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 2.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		9ED73EEF3E4B38C435BBBC32 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 11;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = C7G26D2828;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 2.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A4CD7D2757635F2AD9DAD1A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.christiandeckertapps.dpscalculator.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DPSCalculator.app/DPSCalculator";
+			};
+			name = Release;
+		};
+		A68CCD8512A0C0DC67C462E9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.christiandeckertapps.dpscalculator.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = DPSCalculator;
+			};
+			name = Release;
+		};
+		AE34C67C489CE898ED40D9D6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.christiandeckertapps.dpscalculator.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DPSCalculator.app/DPSCalculator";
+			};
+			name = Debug;
+		};
+		BCD8AFB58E5A656A3A898488 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.christiandeckertapps.dpscalculator.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = DPSCalculator;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6A0EC9A17B2128A6DC4AA955 /* Build configuration list for PBXNativeTarget "DPSCalculator" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A7A0EE094A79167AC314F33 /* Debug */,
+				50FB9A91B772D9E2F5CA615C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9442705730FF77E808F6128F /* Build configuration list for PBXNativeTarget "DPSCalculatorTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AE34C67C489CE898ED40D9D6 /* Debug */,
+				A4CD7D2757635F2AD9DAD1A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EA42C46AD391F501AA34AFF2 /* Build configuration list for PBXProject "DPSCalculator" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				822F3153060B433726BA083C /* Debug */,
+				9ED73EEF3E4B38C435BBBC32 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F53285E3184EAA4AD5104F1F /* Build configuration list for PBXNativeTarget "DPSCalculatorUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BCD8AFB58E5A656A3A898488 /* Debug */,
+				A68CCD8512A0C0DC67C462E9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		831EBA5E9769D8312CF3A5B0 /* XCLocalSwiftPackageReference "Packages/DamageEngine" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/DamageEngine;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		94926A093FE60C0461A0E1D0 /* DamageEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DamageEngine;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F56DF61386248CFCB9EC5C52 /* Project object */;
+}
