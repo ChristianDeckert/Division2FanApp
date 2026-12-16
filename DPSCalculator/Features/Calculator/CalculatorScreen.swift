@@ -12,6 +12,8 @@ struct CalculatorScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+                BuildBar()
+                    .revealOnLaunch(order: 0)
                 if let notice = store.restoreNotice {
                     RestoreNoticeBanner(notice: notice) { store.restoreNotice = nil }
                         .revealOnLaunch(order: 0)
@@ -191,7 +193,7 @@ private struct RestoreNoticeBanner: View {
                 if !notice.switchedOffModifiers.isEmpty {
                     Text("Only one modifier fits each gear slot, so these saved ones were switched off: \(notice.switchedOffModifiers.formatted(.list(type: .and)))")
                 }
-                if let name = notice.unknownWeaponName {
+                ForEach(notice.unknownWeaponNames, id: \.self) { name in
                     Text("The saved gun \(name) is no longer in the gun list. Its values were kept.")
                 }
             }

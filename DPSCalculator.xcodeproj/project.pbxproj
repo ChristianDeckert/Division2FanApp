@@ -37,28 +37,16 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		BC31DC97FCD15310459C316B /* DPSCalculatorTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
 			path = DPSCalculatorTests;
 			sourceTree = "<group>";
 		};
 		E3BA6E9462A9A7259B046712 /* DPSCalculatorUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
 			path = DPSCalculatorUITests;
 			sourceTree = "<group>";
 		};
 		F005A53B4219DF7E8F9EB98C /* DPSCalculator */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
 			path = DPSCalculator;
 			sourceTree = "<group>";
 		};

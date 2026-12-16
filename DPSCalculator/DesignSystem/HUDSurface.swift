@@ -171,7 +171,7 @@ struct HUDChip: View {
     }
 }
 
-private struct ChipBackground: ViewModifier {
+struct ChipBackground: ViewModifier {
     let isSelected: Bool
 
     func body(content: Content) -> some View {

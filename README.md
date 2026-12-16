@@ -29,6 +29,12 @@ The talent, gear set and exotic values live in
 [div2hub/game-data](https://github.com/div2hub/game-data) (CC BY 4.0). The gun list
 (`weapons.json` next to it) is generated from the same dataset by `Scripts/import_weapons.py`.
 
+## Builds and links
+
+Four build slots (A–D) can be compared side by side, shared as `dpscalculator://` links and
+filled from pasted djtickle calculator links. [Docs/BuildLinks.md](Docs/BuildLinks.md) describes
+the saved format, the link format and how djtickle's fields map.
+
 ## Building
 
 Requirements: Xcode 26 or later, iOS 18 deployment target, [XcodeGen](https://github.com/yonaskolb/XcodeGen)

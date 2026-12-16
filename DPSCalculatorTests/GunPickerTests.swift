@@ -13,8 +13,8 @@ struct GunPickerTests {
         weapons = try WeaponCatalog.bundled()
     }
 
-    private func makeStore(state: CalculatorState? = nil) -> CalculatorStore {
-        CalculatorStore(catalog: catalog, weapons: weapons, stateStore: InMemoryCalculatorStateStore(state: state))
+    private func makeStore(build: Build? = nil) -> CalculatorStore {
+        CalculatorStore(catalog: catalog, weapons: weapons, stateStore: InMemoryCalculatorStateStore(buildA: build))
     }
 
     private func gun(_ name: String, _ weaponClass: WeaponClass) throws -> Weapon {
@@ -99,23 +99,23 @@ struct GunPickerTests {
     }
 
     @Test func unknownSavedGunIsDroppedAndReported() throws {
-        var state = CalculatorState.initial
-        state.input.weaponName = "Prototype Gun"
-        state.input.rpm = 777
-        let stateStore = InMemoryCalculatorStateStore(state: state)
+        var build = Build.example
+        build.input.weaponName = "Prototype Gun"
+        build.input.rpm = 777
+        let stateStore = InMemoryCalculatorStateStore(buildA: build)
         let store = CalculatorStore(catalog: catalog, weapons: weapons, stateStore: stateStore)
         #expect(store.input.weaponName == nil)
         #expect(store.input.rpm == 777)
-        #expect(store.restoreNotice == CalculatorStore.RestoreNotice(unknownWeaponName: "Prototype Gun"))
-        #expect(stateStore.state?.input.weaponName == nil, "the cleaned state is saved right away")
+        #expect(store.restoreNotice == CalculatorStore.RestoreNotice(unknownWeaponNames: ["Prototype Gun"]))
+        #expect(stateStore.document?.builds[.a]?.input.weaponName == nil, "the cleaned state is saved right away")
     }
 
     @Test func gunSavedUnderAnotherClassIsReported() {
-        var state = CalculatorState.initial
-        state.input.weaponClass = .rifle
-        state.input.weaponName = "Eagle Bearer"
-        let store = makeStore(state: state)
+        var build = Build.example
+        build.input.weaponClass = .rifle
+        build.input.weaponName = "Eagle Bearer"
+        let store = makeStore(build: build)
         #expect(store.input.weaponName == nil)
-        #expect(store.restoreNotice?.unknownWeaponName == "Eagle Bearer")
+        #expect(store.restoreNotice?.unknownWeaponNames == ["Eagle Bearer"])
     }
 }

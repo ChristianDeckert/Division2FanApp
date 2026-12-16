@@ -43,6 +43,7 @@ final class ScreenTourUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 10))
         resetIfPossible(app)
         capture(app, "\(prefix)-01-calculator")
+        tourBuilds(app, prefix: prefix)
 
         app.swipeUp()
         capture(app, "\(prefix)-02-inputs")
@@ -114,6 +115,75 @@ final class ScreenTourUITests: XCTestCase {
         let pickedRow = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Eagle Bearer'")).firstMatch
         XCTAssertTrue(pickedRow.waitForExistence(timeout: 5))
         capture(app, "\(prefix)-03b-gun-picked")
+    }
+
+    /// A djtickle link with one build: a talent that maps and a field that doesn't.
+    private static let djtickleLink = "https://djtickle.com/calculator#b=" + Data("""
+    {"hs":0,"ac":100,"b":{"A":{"B":"Tour","a":"ar","d":"ACR","e":80000,"f":30,"g":80,"h":110,"D":6,"H":21,\
+    "i":1.91,"j":30,"k":650,"q":"Glass Cannon","R":10}}}
+    """.utf8).base64EncodedString()
+
+    /// A share link as the app writes it, base64url without padding.
+    private static let shareLink: String = {
+        let json = """
+        {"version":1,"build":{"name":"Linked","selections":[{"modifierID":"vigilance","variantID":"normal","stacks":1}],\
+        "options":{"overdrive":"none","totalWeaponDamageIsSeparateMultiplier":true},"input":{"weaponClass":"rifle",\
+        "weaponDamage":150000,"rpm":320,"magazineSize":20,"reloadSeconds":2.45,"critChance":20,"critDamage":90,\
+        "headshotDamage":80,"damageToArmor":0,"damageToHealth":0,"damageToTargetOutOfCover":0,\
+        "weaponDamageBonusOnCard":0,"totalWeaponDamage":0,"amplifiedDamage":0,"accuracy":100,"headshotRate":20,\
+        "armorShare":60,"outOfCoverShare":70}}}
+        """
+        let base64URL = Data(json.utf8).base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "=", with: "")
+        return "dpscalculator://build?d=\(base64URL)"
+    }()
+
+    @MainActor
+    private func tourBuilds(_ app: XCUIApplication, prefix: String) {
+        let chipA = app.buttons["buildChip-A"]
+        XCTAssertTrue(chipA.waitForExistence(timeout: 5))
+        app.buttons["buildChip-B"].tap()
+        capture(app, "\(prefix)-01a-build-b")
+        chipA.tap()
+
+        app.buttons["compareBuilds"].tap()
+        let compareRow = app.buttons["compareRow-A"]
+        XCTAssertTrue(compareRow.waitForExistence(timeout: 5))
+        capture(app, "\(prefix)-01b-compare")
+        app.buttons.matching(NSPredicate(format: "label IN %@", ["Done", "Fertig"])).firstMatch.tap()
+        XCTAssertTrue(compareRow.waitForNonExistence(timeout: 5))
+
+        app.buttons["buildActions"].tap()
+        let importItem = app.buttons.matching(
+            NSPredicate(format: "identifier == 'importBuild' OR label IN %@", ["Import build", "Build importieren"])
+        ).firstMatch
+        XCTAssertTrue(importItem.waitForExistence(timeout: 5))
+        capture(app, "\(prefix)-01c-build-menu")
+        importItem.tap()
+
+        let linkField = app.descendants(matching: .any).matching(identifier: "importLink").firstMatch
+        XCTAssertTrue(linkField.waitForExistence(timeout: 5))
+        linkField.tap()
+        linkField.typeText(Self.djtickleLink)
+        let confirm = app.buttons["confirmImport"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: confirm)
+        waitForExpectations(timeout: 5)
+        capture(app, "\(prefix)-01d-import")
+        app.swipeUp()
+        capture(app, "\(prefix)-01e-import-notes")
+        app.buttons["cancelImport"].tap()
+        XCTAssertTrue(linkField.waitForNonExistence(timeout: 5))
+
+        guard let shareURL = URL(string: Self.shareLink) else { return XCTFail("share link is not a URL") }
+        app.open(shareURL)
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Linked"].waitForExistence(timeout: 5))
+        capture(app, "\(prefix)-01f-opened-link")
+        app.buttons["cancelImport"].tap()
+        XCTAssertTrue(confirm.waitForNonExistence(timeout: 5))
     }
 
     /// Spotter is a chest talent like Glass Cannon, so switching it on replaces Glass Cannon.

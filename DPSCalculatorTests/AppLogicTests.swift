@@ -89,12 +89,12 @@ struct CalculatorStoreTests {
     }
 
     @Test func unknownSavedModifiersAreDroppedAndReported() {
-        var state = CalculatorState.initial
-        state.selections = [
+        var build = Build.example
+        build.selections = [
             ModifierSelection(modifierID: "glass-cannon", variantID: "normal", stacks: 1),
             ModifierSelection(modifierID: "removed-talent", variantID: "normal", stacks: 1),
         ]
-        let store = makeStore(InMemoryCalculatorStateStore(state: state))
+        let store = makeStore(InMemoryCalculatorStateStore(buildA: build))
         #expect(store.selections.map(\.modifierID) == ["glass-cannon"])
         #expect(store.restoreNotice == CalculatorStore.RestoreNotice(stateWasReset: false, droppedModifierCount: 1))
     }
@@ -134,10 +134,11 @@ struct CalculatorStoreTests {
         "options":{"redlineOverdrive":true,"totalWeaponDamageIsSeparateMultiplier":true},
         "selectedTarget":"armorOutOfCover"}
         """
-        defaults.set(Data(saved.utf8), forKey: UserDefaultsCalculatorStateStore.key)
+        defaults.set(Data(saved.utf8), forKey: UserDefaultsCalculatorStateStore.legacyKey)
 
         let store = makeStore(UserDefaultsCalculatorStateStore(defaults: defaults))
         #expect(store.restoreNotice == nil)
+        #expect(store.selectedSlot == .a)
         #expect(store.input.weaponClass == .rifle)
         #expect(store.input.critChance == 42)
         #expect(store.input.accuracy == 100)

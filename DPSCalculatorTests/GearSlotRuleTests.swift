@@ -127,7 +127,7 @@ struct GearSlotRuleTests {
         "options":{"redlineOverdrive":false,"totalWeaponDamageIsSeparateMultiplier":true},
         "selectedTarget":"mixed"}
         """
-        defaults.set(Data(saved.utf8), forKey: UserDefaultsCalculatorStateStore.key)
+        defaults.set(Data(saved.utf8), forKey: UserDefaultsCalculatorStateStore.legacyKey)
 
         let store = CalculatorStore(catalog: catalog, weapons: weapons,
                                     stateStore: UserDefaultsCalculatorStateStore(defaults: defaults))

@@ -1,13 +1,22 @@
 import SwiftUI
 
 struct AppTabView: View {
+    private enum AppTab: Hashable {
+        case calculator
+        case map
+        case intel
+    }
+
     @Environment(BackgroundVideoController.self) private var video
     @Environment(LaunchReveal.self) private var launchReveal
     @AppStorage(SettingsKey.videoEnabled) private var videoEnabled = true
+    @State private var selection = AppTab.calculator
+    @State private var importRouter = BuildImportRouter()
 
     var body: some View {
-        TabView {
-            Tab {
+        @Bindable var importRouter = importRouter
+        TabView(selection: $selection) {
+            Tab(value: AppTab.calculator) {
                 NavigationStack {
                     CalculatorScreen()
                         .containerBackground(for: .navigation) { backdrop }
@@ -16,7 +25,7 @@ struct AppTabView: View {
             } label: {
                 Label { Text("Calculator") } icon: { Image(systemName: "scope") }
             }
-            Tab {
+            Tab(value: AppTab.map) {
                 NavigationStack {
                     MapScreen()
                         .containerBackground(for: .navigation) { backdrop }
@@ -25,7 +34,7 @@ struct AppTabView: View {
             } label: {
                 Label { Text("Map") } icon: { Image(systemName: "map") }
             }
-            Tab {
+            Tab(value: AppTab.intel) {
                 NavigationStack {
                     IntelScreen()
                         .containerBackground(for: .navigation) { backdrop }
@@ -33,6 +42,16 @@ struct AppTabView: View {
                 .opaqueTabBarBeforeLiquidGlass()
             } label: {
                 Label { Text("Intel") } icon: { Image(systemName: "info.circle") }
+            }
+        }
+        .environment(importRouter)
+        .onOpenURL { url in
+            launchReveal.reveal()
+            importRouter.request = BuildImportRouter.Request(link: url.absoluteString)
+        }
+        .sheet(item: $importRouter.request) { request in
+            BuildImportSheet(link: request.link) {
+                selection = .calculator
             }
         }
     }
