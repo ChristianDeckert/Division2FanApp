@@ -11,11 +11,22 @@ final class CalculatorStore {
     }
 
     struct RestoreNotice: Equatable {
-        let stateWasReset: Bool
-        let droppedModifierCount: Int
+        var stateWasReset = false
+        var droppedModifierCount = 0
+        /// Saved modifiers that shared a gear slot with an earlier one.
+        var switchedOffModifiers: [String] = []
+        /// A saved gun that is no longer in the gun list. Its values stay in the inputs.
+        var unknownWeaponName: String?
+    }
+
+    /// A modifier switched off because the one just chosen needs its gear slot.
+    struct SlotReplacement: Hashable {
+        let modifierName: String
+        let slot: GearSlot
     }
 
     let catalog: ModifierCatalog
+    let weapons: WeaponCatalog
     private let stateStore: any CalculatorStateStore
     private let logger = Logger(subsystem: "com.christiandeckertapps.dpscalculator", category: "calculator")
     private var saveTask: Task<Void, Never>?
@@ -28,38 +39,59 @@ final class CalculatorStore {
     private(set) var outcome: Outcome
     private(set) var activeModifiers: [ActiveModifier] = []
     var restoreNotice: RestoreNotice?
+    /// What the last modifier switch or variant change switched off, shown in the Modifiers sheet.
+    private(set) var slotReplacements: [SlotReplacement] = []
 
-    init(catalog: ModifierCatalog, stateStore: any CalculatorStateStore) {
+    init(catalog: ModifierCatalog, weapons: WeaponCatalog, stateStore: any CalculatorStateStore) {
         self.catalog = catalog
+        self.weapons = weapons
         self.stateStore = stateStore
 
         var state = CalculatorState.initial
-        var notice: RestoreNotice?
+        var notice = RestoreNotice()
         do {
             if let saved = try stateStore.load() {
                 state = saved
             }
         } catch {
             logger.error("Saved calculator state could not be restored: \(error.localizedDescription, privacy: .public)")
-            notice = RestoreNotice(stateWasReset: true, droppedModifierCount: 0)
+            notice.stateWasReset = true
         }
 
         let resolution = catalog.resolve(state.selections)
         if !resolution.unknown.isEmpty {
             let ids = resolution.unknown.map { "\($0.modifierID)/\($0.variantID)" }.joined(separator: ", ")
             logger.error("Dropped saved modifiers missing from the catalog: \(ids, privacy: .public)")
-            notice = RestoreNotice(stateWasReset: notice?.stateWasReset ?? false,
-                                   droppedModifierCount: resolution.unknown.count)
+            notice.droppedModifierCount = resolution.unknown.count
             state.selections.removeAll { selection in resolution.unknown.contains(selection) }
+        }
+
+        // Builds 11 and 12 let any modifiers be combined.
+        let slotCheck = catalog.removingSlotConflicts(from: state.selections)
+        if !slotCheck.dropped.isEmpty {
+            let ids = slotCheck.dropped.map { "\($0.definition.id) (\($0.slot.rawValue))" }.joined(separator: ", ")
+            logger.error("Switched off saved modifiers that share a gear slot: \(ids, privacy: .public)")
+            notice.switchedOffModifiers = slotCheck.dropped.map(\.definition.name)
+            state.selections = slotCheck.kept
+        }
+
+        if let name = state.input.weaponName, weapons.weapon(named: name, of: state.input.weaponClass) == nil {
+            logger.error("Saved gun \(name, privacy: .public) is not in the gun list")
+            notice.unknownWeaponName = name
+            state.input.weaponName = nil
         }
 
         input = state.input
         selections = state.selections
         options = state.options
         selectedTarget = state.selectedTarget
-        restoreNotice = notice
+        restoreNotice = notice == RestoreNotice() ? nil : notice
         outcome = .invalid([])
         recompute()
+        // Save what was cleaned up so the notice does not come back on every launch.
+        if notice.droppedModifierCount > 0 || !notice.switchedOffModifiers.isEmpty || notice.unknownWeaponName != nil {
+            saveNow()
+        }
     }
 
     var report: DamageReport? {
@@ -86,23 +118,46 @@ final class CalculatorStore {
         if isActive {
             guard selection(for: modifier) == nil else { return }
             let variant = modifier.defaultVariant
-            selections.append(ModifierSelection(modifierID: modifier.id, variantID: variant.id,
-                                                stacks: modifier.initialStacks(for: variant)))
+            select(ModifierSelection(modifierID: modifier.id, variantID: variant.id,
+                                     stacks: modifier.initialStacks(for: variant)),
+                   of: modifier, variant: variant)
         } else {
             selections.removeAll { $0.modifierID == modifier.id }
         }
     }
 
     func setVariant(_ variantID: String, for modifier: ModifierDefinition) {
-        guard let index = selections.firstIndex(where: { $0.modifierID == modifier.id }),
+        guard var selection = selection(for: modifier),
               let variant = modifier.variant(id: variantID) else { return }
-        var selection = selections[index]
         let previousMaximum = modifier.variant(id: selection.variantID)?.maxStacks ?? variant.maxStacks
         // A maxed-out 4-piece should become a maxed-out "+ chest", or the upgrade adds nothing.
         let wasAtMaximum = selection.stacks >= previousMaximum
         selection.variantID = variantID
         selection.stacks = wasAtMaximum ? variant.maxStacks : min(selection.stacks, variant.maxStacks)
-        selections[index] = selection
+        select(selection, of: modifier, variant: variant)
+    }
+
+    /// Modifiers that switching `modifier` on would switch off, because they share a gear slot.
+    func modifiersReplaced(byActivating modifier: ModifierDefinition) -> [ModifierDefinition] {
+        catalog.slotConflicts(of: modifier, variant: modifier.defaultVariant, with: selections).map(\.definition)
+    }
+
+    func dismissSlotReplacements() {
+        slotReplacements = []
+    }
+
+    /// Adds or updates `selection` and switches off every modifier that shares a slot with it.
+    private func select(_ selection: ModifierSelection, of modifier: ModifierDefinition, variant: ModifierVariant) {
+        let conflicts = catalog.slotConflicts(of: modifier, variant: variant, with: selections)
+        let replacedIDs = Set(conflicts.map(\.selection.modifierID))
+        var updated = selections.filter { !replacedIDs.contains($0.modifierID) }
+        if let index = updated.firstIndex(where: { $0.modifierID == modifier.id }) {
+            updated[index] = selection
+        } else {
+            updated.append(selection)
+        }
+        selections = updated
+        slotReplacements = conflicts.map { SlotReplacement(modifierName: $0.definition.name, slot: $0.slot) }
     }
 
     /// Selections for another weapon class stay selected (switching back restores them) but
@@ -118,10 +173,12 @@ final class CalculatorStore {
 
     func clearModifiers() {
         selections.removeAll()
+        slotReplacements = []
     }
 
-    /// Relative change of the selected target's sustained DPS if `modifier` were switched on
-    /// (or, when already on, how much it currently contributes).
+    /// Relative change of the selected target's sustained DPS if `modifier` were switched on,
+    /// including switching off what shares its gear slot (or, when already on, how much it
+    /// currently contributes).
     func dpsGain(of modifier: ModifierDefinition) -> Double? {
         guard case let .report(current) = outcome, isApplicable(modifier) else { return nil }
         let others = activeModifiers.filter { $0.definition.id != modifier.id }
@@ -135,8 +192,10 @@ final class CalculatorStore {
                 let variant = modifier.defaultVariant
                 let added = ActiveModifier(definition: modifier, variant: variant,
                                            stacks: modifier.initialStacks(for: variant))
+                let replacedIDs = Set(modifiersReplaced(byActivating: modifier).map(\.id))
+                let kept = others.filter { !replacedIDs.contains($0.definition.id) }
                 without = current
-                with = try DamageEngine.evaluate(input, modifiers: others + [added], options: options)
+                with = try DamageEngine.evaluate(input, modifiers: kept + [added], options: options)
             }
             let before = without[selectedTarget].sustainedDPS
             guard before > 0 else { return nil }
@@ -153,10 +212,36 @@ final class CalculatorStore {
         let profile = weaponClass.profile
         var updated = input
         updated.weaponClass = weaponClass
+        updated.weaponName = nil
         updated.rpm = profile.rpm
         updated.magazineSize = profile.magazineSize
         updated.reloadSeconds = profile.reloadSeconds
         input = updated
+    }
+
+    /// Fills class, rate of fire, magazine and reload from `weapon`; other stats stay as entered.
+    func applyWeapon(_ weapon: Weapon) {
+        var updated = input
+        updated.weaponClass = weapon.weaponClass
+        updated.weaponName = weapon.name
+        updated.rpm = weapon.rpm
+        updated.magazineSize = weapon.magazineSize
+        updated.reloadSeconds = weapon.reloadSeconds
+        input = updated
+    }
+
+    func clearWeapon() {
+        input.weaponName = nil
+    }
+
+    var selectedWeapon: Weapon? {
+        input.weaponName.flatMap { weapons.weapon(named: $0, of: input.weaponClass) }
+    }
+
+    /// Base stats of the picked gun that were changed by hand afterwards.
+    var editedWeaponFields: [InputField] {
+        guard let selectedWeapon else { return [] }
+        return selectedWeapon.editedFields(in: input)
     }
 
     func reset() {
@@ -165,6 +250,7 @@ final class CalculatorStore {
         selections = initial.selections
         options = initial.options
         selectedTarget = initial.selectedTarget
+        slotReplacements = []
     }
 
     // MARK: - Evaluation and saving

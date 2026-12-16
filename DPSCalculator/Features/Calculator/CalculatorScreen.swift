@@ -31,6 +31,7 @@ struct CalculatorScreen: View {
                         .revealOnLaunch(order: 4)
                 }
                 InputGroup(title: "Weapon", fields: InputField.weaponGroup, focusedField: $focusedField) {
+                    GunPickerRow()
                     WeaponClassPicker()
                 }
                 .revealOnLaunch(order: 5)
@@ -186,6 +187,12 @@ private struct RestoreNoticeBanner: View {
                 }
                 if notice.droppedModifierCount > 0 {
                     Text("\(notice.droppedModifierCount) saved modifiers no longer exist and were removed.")
+                }
+                if !notice.switchedOffModifiers.isEmpty {
+                    Text("Only one modifier fits each gear slot, so these saved ones were switched off: \(notice.switchedOffModifiers.formatted(.list(type: .and)))")
+                }
+                if let name = notice.unknownWeaponName {
+                    Text("The saved gun \(name) is no longer in the gun list. Its values were kept.")
                 }
             }
             .font(.hudLabel)

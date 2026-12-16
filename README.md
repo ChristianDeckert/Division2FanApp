@@ -26,7 +26,8 @@ cross-check against djtickle's calculator.
 
 The talent, gear set and exotic values live in
 `Packages/DamageEngine/Sources/DamageEngine/Resources/modifiers.json` and were checked against
-[div2hub/game-data](https://github.com/div2hub/game-data) (CC BY 4.0).
+[div2hub/game-data](https://github.com/div2hub/game-data) (CC BY 4.0). The gun list
+(`weapons.json` next to it) is generated from the same dataset by `Scripts/import_weapons.py`.
 
 ## Building
 
@@ -52,7 +53,8 @@ DPSCalculator/                 SwiftUI app (Swift 6, iOS 18+, Liquid Glass on iO
   DesignSystem/                colors with tested contrast, Borda typography, HUD panels
   Media/                       background video and audio
   Persistence/                 saved inputs and settings
-Packages/DamageEngine/         pure-Swift damage engine and modifier data, with tests
+Packages/DamageEngine/         pure-Swift damage engine, modifier data and gun list, with tests
+Scripts/                       data import (gun list from div2hub/game-data)
 DPSCalculatorTests/            unit tests (Swift Testing)
 DPSCalculatorUITests/          screen tour and App Store screenshots
 Docs/                          damage model, validation, App Store metadata, plan

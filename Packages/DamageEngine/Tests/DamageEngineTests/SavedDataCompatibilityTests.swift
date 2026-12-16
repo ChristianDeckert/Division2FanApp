@@ -14,6 +14,7 @@ struct SavedDataCompatibilityTests {
         """
         let input = try JSONDecoder().decode(DamageInput.self, from: Data(json.utf8))
         #expect(input.accuracy == 100)
+        #expect(input.weaponName == nil)
         #expect(input == .example)
     }
 
@@ -42,6 +43,7 @@ struct SavedDataCompatibilityTests {
 
         var input = DamageInput.example
         input.accuracy = 65
+        input.weaponName = "Eagle Bearer"
         let decodedInput = try JSONDecoder().decode(DamageInput.self, from: JSONEncoder().encode(input))
         #expect(decodedInput == input)
     }

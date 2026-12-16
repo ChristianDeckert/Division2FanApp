@@ -33,6 +33,7 @@ struct CatalogTests {
         for variant in modifier.variants {
             #expect(variant.maxStacks >= 1)
             #expect(!variant.effects.isEmpty)
+            #expect(Set(variant.occupies).count == variant.occupies.count, "\(modifier.id)/\(variant.id) repeats a slot")
             if variant.isStacking {
                 #expect(modifier.stackLabel != nil, "\(modifier.id) stacks but has no stack label")
             }
@@ -42,6 +43,77 @@ struct CatalogTests {
                     #expect(effect.condition == .always, "\(modifier.id): \(effect.bucket) cannot be conditional")
                 }
             }
+        }
+    }
+
+    @Test(arguments: try ModifierCatalog.bundled().modifiers)
+    func slotsFitTheKind(_ modifier: ModifierDefinition) {
+        for variant in modifier.variants {
+            let slots = Set(variant.occupies)
+            let label = "\(modifier.id)/\(variant.id): \(variant.occupies)"
+            switch modifier.kind {
+            case .weaponTalent, .exoticWeapon:
+                #expect(slots == [.weaponTalent], "\(label)")
+            case .gearTalent:
+                #expect(slots == [.chest] || slots == [.backpack], "\(label)")
+            case .gearSet where modifier.id == "eclipse-protocol-backpack":
+                #expect(slots == [.backpack], "\(label)")
+            case .gearSet:
+                let expected: [String: Set<GearSlot>] = [
+                    "four": [.gearSet], "chest": [.gearSet, .chest],
+                    "backpack": [.gearSet, .backpack], "both": [.gearSet, .chest, .backpack],
+                ]
+                #expect(expected[variant.id] == slots, "\(label)")
+            case .exoticGear:
+                #expect(slots.contains(.exoticArmor), "\(label)")
+                #expect(slots.isSubset(of: [.exoticArmor, .chest, .backpack]), "\(label)")
+            case .augment:
+                #expect(slots.isEmpty, "\(label)")
+            }
+        }
+    }
+
+    @Test func slotValuesOutsideTheFiveSlotsAreRejected() {
+        let variant = #"{"id":"normal","label":"Normal","effects":[{"bucket":"weaponDamage","value":1}],"maxStacks":1"#
+        let gloves = variant + #","occupies":["gloves"]}"#
+        let missing = variant + "}"
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(ModifierVariant.self, from: Data(gloves.utf8))
+        }
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(ModifierVariant.self, from: Data(missing.utf8))
+        }
+    }
+
+    @Test func combiningEntriesPointAtEachOtherAndShareTheirSlots() throws {
+        let combining = catalog.modifiers.filter { $0.combinesWith != nil }
+        #expect(combining.map(\.id).sorted() == ["memento-short-term", "memento-trophies"])
+        for modifier in combining {
+            for partnerID in modifier.combinesWith ?? [] {
+                let partner = try #require(catalog.definition(id: partnerID), "unknown \(partnerID) in \(modifier.id)")
+                #expect(partner.id != modifier.id)
+                #expect(partner.combines(with: modifier), "\(partnerID) does not combine back with \(modifier.id)")
+                #expect(Set(partner.variants.flatMap(\.occupies)) == Set(modifier.variants.flatMap(\.occupies)))
+            }
+        }
+    }
+
+    /// Chest or backpack as listed in div2hub/game-data gear_talents.csv (Perfect Companion only
+    /// exists on the Henri chest).
+    @Test func gearTalentSlotsFollowTheDataset() throws {
+        let expected: [String: (normal: GearSlot, perfect: GearSlot?)] = [
+            "glass-cannon": (.chest, .chest), "spotter": (.chest, .chest), "intimidate": (.chest, .chest),
+            "focus": (.chest, .chest), "obliterate": (.chest, .chest), "spark": (.chest, .chest),
+            "gunslinger": (.chest, .chest), "overwatch": (.chest, .chest),
+            "opportunistic": (.backpack, .backpack), "vigilance": (.backpack, nil), "composure": (.backpack, .backpack),
+            "companion": (.backpack, .chest), "concussion": (.backpack, .backpack), "wicked": (.backpack, nil),
+        ]
+        let gearTalents = catalog.modifiers.filter { $0.kind == .gearTalent }
+        #expect(Set(gearTalents.map(\.id)) == Set(expected.keys))
+        for talent in gearTalents {
+            let slots = try #require(expected[talent.id])
+            #expect(talent.variant(id: "normal")?.occupies == [slots.normal], "\(talent.id)")
+            #expect(talent.variant(id: "perfect")?.occupies == slots.perfect.map { [$0] }, "\(talent.id)")
         }
     }
 

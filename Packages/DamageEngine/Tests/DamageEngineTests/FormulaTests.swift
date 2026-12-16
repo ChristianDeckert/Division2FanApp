@@ -23,10 +23,10 @@ private let base = DamageInput(
 )
 
 private func modifier(_ effects: [Effect], maxStacks: Int = 1, stacks: Int = 1, id: String = "test") -> ActiveModifier {
-    let variant = ModifierVariant(id: "normal", label: "Normal", effects: effects, maxStacks: maxStacks)
+    let variant = ModifierVariant(id: "normal", label: "Normal", effects: effects, maxStacks: maxStacks, occupies: [])
     let definition = ModifierDefinition(
         id: id, name: id, kind: .gearTalent, summary: "", stackLabel: nil, defaultStacks: nil, variants: [variant],
-        weaponClasses: nil, patch: "test", sourceIDs: [], confidence: .community, note: nil
+        weaponClasses: nil, patch: "test", sourceIDs: [], confidence: .community, note: nil, combinesWith: nil
     )
     return ActiveModifier(definition: definition, variant: variant, stacks: stacks)
 }

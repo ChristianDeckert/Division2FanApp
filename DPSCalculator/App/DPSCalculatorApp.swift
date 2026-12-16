@@ -12,10 +12,11 @@ struct DPSCalculatorApp: App {
     init() {
         do {
             let catalog = try ModifierCatalog.bundled()
-            launch = .ready(CalculatorStore(catalog: catalog, stateStore: UserDefaultsCalculatorStateStore()))
+            let weapons = try WeaponCatalog.bundled()
+            launch = .ready(CalculatorStore(catalog: catalog, weapons: weapons, stateStore: UserDefaultsCalculatorStateStore()))
         } catch {
             Logger(subsystem: "com.christiandeckertapps.dpscalculator", category: "launch")
-                .fault("Modifier catalog failed to load: \(error.localizedDescription, privacy: .public)")
+                .fault("Bundled game data failed to load: \(error.localizedDescription, privacy: .public)")
             launch = .failed(error.localizedDescription)
         }
     }

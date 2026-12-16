@@ -5,6 +5,8 @@ import Foundation
 /// already includes the 25 % base, and headshot damage includes the weapon's built-in bonus.
 public struct DamageInput: Codable, Sendable, Hashable {
     public var weaponClass: WeaponClass
+    /// The gun from `WeaponCatalog` whose base stats were filled in, `nil` when none was picked.
+    public var weaponName: String?
     public var weaponDamage: Double
     public var rpm: Double
     public var magazineSize: Double
@@ -31,6 +33,7 @@ public struct DamageInput: Codable, Sendable, Hashable {
 
     public init(
         weaponClass: WeaponClass,
+        weaponName: String? = nil,
         weaponDamage: Double,
         rpm: Double,
         magazineSize: Double,
@@ -50,6 +53,7 @@ public struct DamageInput: Codable, Sendable, Hashable {
         outOfCoverShare: Double = 70
     ) {
         self.weaponClass = weaponClass
+        self.weaponName = weaponName
         self.weaponDamage = weaponDamage
         self.rpm = rpm
         self.magazineSize = magazineSize
@@ -91,6 +95,8 @@ public struct DamageInput: Codable, Sendable, Hashable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         weaponClass = try container.decode(WeaponClass.self, forKey: .weaponClass)
+        // Builds 11 and 12 had no gun picker: their state means no gun was picked.
+        weaponName = try container.decodeIfPresent(String.self, forKey: .weaponName)
         weaponDamage = try container.decode(Double.self, forKey: .weaponDamage)
         rpm = try container.decode(Double.self, forKey: .rpm)
         magazineSize = try container.decode(Double.self, forKey: .magazineSize)

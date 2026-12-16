@@ -119,6 +119,18 @@ struct HUDSectionHeader: View {
     }
 }
 
+/// Section header inside a sheet's list, where the list already provides the solid background.
+struct SheetSectionHeader: View {
+    let title: LocalizedStringResource
+
+    var body: some View {
+        Text(title)
+            .font(.hudHeadline)
+            .tracking(1)
+            .foregroundStyle(Color.hudTextPrimary)
+    }
+}
+
 /// Selectable chip: orange fill with black bold label when selected (white on orange fails
 /// contrast), glass with white label otherwise.
 struct HUDChip: View {

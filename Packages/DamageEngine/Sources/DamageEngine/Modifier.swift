@@ -67,12 +67,16 @@ public struct ModifierVariant: Codable, Sendable, Hashable, Identifiable {
     public let label: String
     public let effects: [Effect]
     public let maxStacks: Int
+    /// The loadout slots this variant takes. Variants of one modifier can differ: a gear set's
+    /// "+ chest" also takes the chest talent slot.
+    public let occupies: [GearSlot]
 
-    public init(id: String, label: String, effects: [Effect], maxStacks: Int = 1) {
+    public init(id: String, label: String, effects: [Effect], maxStacks: Int = 1, occupies: [GearSlot]) {
         self.id = id
         self.label = label
         self.effects = effects
         self.maxStacks = maxStacks
+        self.occupies = occupies
     }
 
     public var isStacking: Bool { maxStacks > 1 }
@@ -108,6 +112,9 @@ public struct ModifierDefinition: Codable, Sendable, Hashable, Identifiable {
     public let sourceIDs: [String]
     public let confidence: Confidence
     public let note: String?
+    /// Entries for other parts of the same item that are active at the same time (Memento's
+    /// trophies and its short-term buff). They share slots without replacing each other.
+    public let combinesWith: [String]?
 
     public var defaultVariant: ModifierVariant { variants[0] }
 
@@ -123,6 +130,10 @@ public struct ModifierDefinition: Codable, Sendable, Hashable, Identifiable {
 
     public func applies(to weaponClass: WeaponClass) -> Bool {
         weaponClasses?.contains(weaponClass) ?? true
+    }
+
+    public func combines(with other: ModifierDefinition) -> Bool {
+        combinesWith?.contains(other.id) == true
     }
 }
 

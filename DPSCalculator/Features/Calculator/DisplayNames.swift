@@ -237,6 +237,39 @@ extension ModifierDefinition.Kind {
     }
 }
 
+extension GearSlot {
+    /// Why a modifier had to make way, as in "Vigilance was switched off: one backpack talent".
+    var limit: LocalizedStringResource {
+        switch self {
+        case .exoticArmor: "one exotic armor piece"
+        case .gearSet: "one 4-piece gear set"
+        case .weaponTalent: "one talent per weapon"
+        case .chest: "one chest talent"
+        case .backpack: "one backpack talent"
+        }
+    }
+}
+
+extension CalculatorStore.SlotReplacement {
+    var message: LocalizedStringResource {
+        "\(modifierName) was switched off: \(slot.limit)"
+    }
+}
+
+extension Weapon.Rarity {
+    // Keep the statement form with `return`; see `InputField.hint`.
+    var badgeTitle: LocalizedStringResource? {
+        switch self {
+        case .regular:
+            return nil
+        case .named:
+            return "Named"
+        case .exotic:
+            return "Exotic"
+        }
+    }
+}
+
 extension BreakdownStep.Kind {
     var title: LocalizedStringResource {
         switch self {
@@ -271,5 +304,10 @@ extension Double {
 
     var secondsText: String {
         formatted(.number.precision(.fractionLength(1))) + "\u{00A0}s"
+    }
+
+    /// Gun reload times have up to two decimals (1.91 s).
+    var reloadText: String {
+        formatted(.number.precision(.fractionLength(0...2))) + "\u{00A0}s"
     }
 }

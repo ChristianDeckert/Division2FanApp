@@ -22,13 +22,19 @@ struct VideoRotationTests {
 @Suite("Calculator store")
 struct CalculatorStoreTests {
     let catalog: ModifierCatalog
+    let weapons: WeaponCatalog
 
     init() throws {
         catalog = try ModifierCatalog.bundled()
+        weapons = try WeaponCatalog.bundled()
+    }
+
+    private func makeStore(_ stateStore: any CalculatorStateStore = InMemoryCalculatorStateStore()) -> CalculatorStore {
+        CalculatorStore(catalog: catalog, weapons: weapons, stateStore: stateStore)
     }
 
     @Test func startsWithTheExampleBuild() throws {
-        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+        let store = makeStore()
         #expect(store.input == .example)
         #expect(store.restoreNotice == nil)
         let report = try #require(store.report)
@@ -36,14 +42,14 @@ struct CalculatorStoreTests {
     }
 
     @Test func invalidInputProducesIssuesInsteadOfNumbers() {
-        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+        let store = makeStore()
         store.input.weaponDamage = 0
         #expect(store.report == nil)
         #expect(store.issues.map(\.field) == [.weaponDamage])
     }
 
     @Test func glassCannonRaisesEveryTargetByTwentyFivePercent() throws {
-        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+        let store = makeStore()
         let before = try #require(store.report)
         let glassCannon = try #require(catalog.definition(id: "glass-cannon"))
         store.setActive(true, modifier: glassCannon)
@@ -55,7 +61,7 @@ struct CalculatorStoreTests {
     }
 
     @Test func activatingAStackingModifierStartsAtMaxStacks() throws {
-        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+        let store = makeStore()
         let striker = try #require(catalog.definition(id: "strikers-gamble"))
         store.setActive(true, modifier: striker)
         #expect(store.selection(for: striker)?.stacks == 100)
@@ -66,7 +72,7 @@ struct CalculatorStoreTests {
     }
 
     @Test func weaponPresetFillsOnlyFireRateMagazineAndReload() {
-        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+        let store = makeStore()
         store.applyPreset(.rifle)
         #expect(store.input.weaponClass == .rifle)
         #expect(store.input.rpm == 320)
@@ -77,7 +83,7 @@ struct CalculatorStoreTests {
 
     @Test func unreadableSavedStateIsResetAndReported() {
         struct Broken: Error {}
-        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore(loadError: Broken()))
+        let store = makeStore(InMemoryCalculatorStateStore(loadError: Broken()))
         #expect(store.input == .example)
         #expect(store.restoreNotice == CalculatorStore.RestoreNotice(stateWasReset: true, droppedModifierCount: 0))
     }
@@ -88,7 +94,7 @@ struct CalculatorStoreTests {
             ModifierSelection(modifierID: "glass-cannon", variantID: "normal", stacks: 1),
             ModifierSelection(modifierID: "removed-talent", variantID: "normal", stacks: 1),
         ]
-        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore(state: state))
+        let store = makeStore(InMemoryCalculatorStateStore(state: state))
         #expect(store.selections.map(\.modifierID) == ["glass-cannon"])
         #expect(store.restoreNotice == CalculatorStore.RestoreNotice(stateWasReset: false, droppedModifierCount: 1))
     }
@@ -98,7 +104,7 @@ struct CalculatorStoreTests {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
 
-        let first = CalculatorStore(catalog: catalog, stateStore: UserDefaultsCalculatorStateStore(defaults: defaults))
+        let first = makeStore(UserDefaultsCalculatorStateStore(defaults: defaults))
         first.input.critChance = 42
         first.input.accuracy = 75
         first.options.overdrive = .deadeye
@@ -106,7 +112,7 @@ struct CalculatorStoreTests {
         first.setActive(true, modifier: try #require(catalog.definition(id: "vigilance")))
         first.saveNow()
 
-        let second = CalculatorStore(catalog: catalog, stateStore: UserDefaultsCalculatorStateStore(defaults: defaults))
+        let second = makeStore(UserDefaultsCalculatorStateStore(defaults: defaults))
         #expect(second.input.critChance == 42)
         #expect(second.input.accuracy == 75)
         #expect(second.options.overdrive == .deadeye)
@@ -130,7 +136,7 @@ struct CalculatorStoreTests {
         """
         defaults.set(Data(saved.utf8), forKey: UserDefaultsCalculatorStateStore.key)
 
-        let store = CalculatorStore(catalog: catalog, stateStore: UserDefaultsCalculatorStateStore(defaults: defaults))
+        let store = makeStore(UserDefaultsCalculatorStateStore(defaults: defaults))
         #expect(store.restoreNotice == nil)
         #expect(store.input.weaponClass == .rifle)
         #expect(store.input.critChance == 42)
@@ -142,7 +148,7 @@ struct CalculatorStoreTests {
     }
 
     @Test func overdriveEventAndAccuracyReachTheReport() throws {
-        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+        let store = makeStore()
         let plain = try #require(store.report)
         store.options.overdrive = .vanguard
         #expect(abs(try #require(store.report).effectiveReloadSeconds - plain.effectiveReloadSeconds / 1.5) < 1e-9)
@@ -158,7 +164,7 @@ struct CalculatorStoreTests {
         defer { defaults.removePersistentDomain(forName: suite) }
         defaults.set(Data("not json".utf8), forKey: UserDefaultsCalculatorStateStore.key)
 
-        let store = CalculatorStore(catalog: catalog, stateStore: UserDefaultsCalculatorStateStore(defaults: defaults))
+        let store = makeStore(UserDefaultsCalculatorStateStore(defaults: defaults))
         #expect(store.restoreNotice?.stateWasReset == true)
     }
 }
@@ -184,13 +190,19 @@ struct LaunchRevealTests {
 @Suite("Modifier selection rules")
 struct ModifierSelectionRuleTests {
     let catalog: ModifierCatalog
+    let weapons: WeaponCatalog
 
     init() throws {
         catalog = try ModifierCatalog.bundled()
+        weapons = try WeaponCatalog.bundled()
+    }
+
+    private func makeStore(_ stateStore: any CalculatorStateStore = InMemoryCalculatorStateStore()) -> CalculatorStore {
+        CalculatorStore(catalog: catalog, weapons: weapons, stateStore: stateStore)
     }
 
     @Test func upgradingAMaxedGearSetKeepsItMaxed() throws {
-        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+        let store = makeStore()
         let striker = try #require(catalog.definition(id: "strikers-gamble"))
         store.setActive(true, modifier: striker)
         let fourPiece = try #require(store.report)[.mixed].sustainedDPS
@@ -200,7 +212,7 @@ struct ModifierSelectionRuleTests {
     }
 
     @Test func partialStacksAreKeptWhenSwitchingVariant() throws {
-        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+        let store = makeStore()
         let optimist = try #require(catalog.definition(id: "optimist"))
         store.setActive(true, modifier: optimist)
         #expect(store.selection(for: optimist)?.stacks == 5)
@@ -209,9 +221,9 @@ struct ModifierSelectionRuleTests {
     }
 
     @Test func modifiersForAnotherWeaponClassAreLeftOut() throws {
-        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+        let store = makeStore()
         let plainSMG = try {
-            let probe = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+            let probe = makeStore()
             probe.applyPreset(.submachineGun)
             return try #require(probe.report)[.mixed].sustainedDPS
         }()

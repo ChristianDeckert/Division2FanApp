@@ -54,6 +54,8 @@ final class ScreenTourUITests: XCTestCase {
             app.swipeDown()
         }
 
+        pickGun(app, prefix: prefix)
+
         app.swipeUp()
         app.swipeUp()
         capture(app, "\(prefix)-04-inputs-bottom")
@@ -69,6 +71,7 @@ final class ScreenTourUITests: XCTestCase {
         // SwiftUI toggles in a List only flip when the switch itself is hit, not the label.
         glassCannon.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
         capture(app, "\(prefix)-06-modifier-active")
+        replaceGlassCannonWithSpotter(app, search: search, prefix: prefix)
 
         let closeLabels = NSPredicate(format: "label ==[c] %@ OR label ==[c] %@ OR label == %@", "close", "cancel", "Schließen")
         let closeSearch = app.buttons.matching(closeLabels).firstMatch
@@ -92,6 +95,40 @@ final class ScreenTourUITests: XCTestCase {
         capture(app, "\(prefix)-10-intel")
         app.swipeUp()
         capture(app, "\(prefix)-11-intel-sources")
+    }
+
+    @MainActor
+    private func pickGun(_ app: XCUIApplication, prefix: String) {
+        let gunLabels = NSPredicate(format: "label BEGINSWITH 'Gun' OR label BEGINSWITH 'Waffenmodell'")
+        let gunRow = app.buttons.matching(gunLabels).firstMatch
+        XCTAssertTrue(gunRow.waitForExistence(timeout: 5))
+        gunRow.tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        capture(app, "\(prefix)-03a-gun-picker")
+        search.tap()
+        search.typeText("Eagle")
+        let eagleBearer = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Eagle Bearer'")).firstMatch
+        XCTAssertTrue(eagleBearer.waitForExistence(timeout: 5))
+        eagleBearer.tap()
+        let pickedRow = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Eagle Bearer'")).firstMatch
+        XCTAssertTrue(pickedRow.waitForExistence(timeout: 5))
+        capture(app, "\(prefix)-03b-gun-picked")
+    }
+
+    /// Spotter is a chest talent like Glass Cannon, so switching it on replaces Glass Cannon.
+    @MainActor
+    private func replaceGlassCannonWithSpotter(_ app: XCUIApplication, search: XCUIElement, prefix: String) {
+        search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "Glass".count) + "Spotter")
+        let spotter = app.switches.matching(NSPredicate(format: "label BEGINSWITH 'Spotter'")).firstMatch
+        XCTAssertTrue(spotter.waitForExistence(timeout: 5))
+        spotter.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+        let notice = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Glass Cannon'")).firstMatch
+        XCTAssertTrue(notice.waitForExistence(timeout: 5))
+        capture(app, "\(prefix)-06b-slot-replaced")
+        // The banner's button comes before the search field's close button, which shares the German label.
+        app.buttons.matching(NSPredicate(format: "label IN %@", ["Dismiss", "Schließen"])).firstMatch.tap()
+        XCTAssertTrue(notice.waitForNonExistence(timeout: 5))
     }
 
     @MainActor
