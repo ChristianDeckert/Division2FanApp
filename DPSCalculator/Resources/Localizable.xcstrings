@@ -41,6 +41,16 @@
         }
       }
     },
+    "Adds the event bonuses: +25 % crit chance, +50 % crit damage, +25 % magazine size and reload speed, crit chance cap 85 %. Enter your stats without them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt die Event-Boni hinzu: +25 % krit. Trefferchance, +50 % krit. Trefferschaden, +25 % Magazingröße und Nachladegeschwindigkeit, Obergrenze der krit. Trefferchance 85 %. Gib deine Werte ohne diese Boni ein."
+          }
+        }
+      }
+    },
     "All targets": {
       "localizations": {
         "de": {
@@ -927,16 +937,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vorheriges Feld"
-          }
-        }
-      }
-    },
-    "Raises the crit chance cap from 60 % to 85 %.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hebt die Obergrenze der krit. Trefferchance von 60 % auf 85 %."
           }
         }
       }

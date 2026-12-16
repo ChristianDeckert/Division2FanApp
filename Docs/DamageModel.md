@@ -61,8 +61,12 @@ avg = (1−c)(1−h)·body + c(1−h)·critBody + (1−c)h·head + c·h·critHea
 ```
 
 This equals `body × (1 + c·CHD + h·HSD)` when nothing is conditional, and stays exact for
-conditional effects (e.g. Mantis amplifies headshots only). The crit chance cap is 60 %; the
-Redline overdrive raises it to 85 %.
+conditional effects (e.g. Mantis amplifies headshots only). The crit chance cap is 60 %.
+
+The *Redline overdrive* setting applies the whole event, as djtickle's calculator does: +25 %
+crit chance, +50 % crit damage, +25 % magazine size, +25 % reload speed and a crit chance cap of
+85 %. Stats are entered without these bonuses. Whether the in-game Weapon Stats page shows them
+during the event is not documented.
 
 Damage per second:
 
@@ -181,7 +185,7 @@ optional `note`. Values are percent points per stack. `CatalogTests` checks ever
 - shd.gg Prototype rolls and augments — https://shd.gg/prototype
 
 **Validation reference**
-- djtickle DPS & Build Calculator, v469 (Red Horizon), beta, cites no sources — https://djtickle.com/calculator — see [Validation.md](Validation.md)
+- djtickle DPS & Build Calculator, v473 (Red Horizon), beta, cites no sources — https://djtickle.com/calculator — all 12 scenarios match, see [Validation.md](Validation.md)
 
 **Lower confidence, cross-checks only**: mx-division-builds (2020 data), itemlevel.net and
 grindout.com guides (2026), raigulus patch summaries, LFCarry (boost seller).

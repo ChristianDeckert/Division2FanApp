@@ -2,9 +2,8 @@ import Foundation
 import Testing
 @testable import DamageEngine
 
-/// The cross-check scenarios from Docs/Validation.md. Each scenario holds the values djtickle's
-/// calculator reports for the same build; while a value is still `nil` the scenario only records
-/// our own numbers (printed in the test log) and asserts nothing about djtickle.
+/// The cross-check scenarios from Docs/Validation.md with the values djtickle's calculator v473
+/// (Red Horizon) reported for the same builds on 2026-12-16. A `nil` reference asserts nothing.
 struct ValidationScenario: Sendable, CustomTestStringConvertible {
     struct Reference: Sendable {
         var hitVsArmor: Double?
@@ -36,51 +35,63 @@ struct ValidationScenario: Sendable, CustomTestStringConvertible {
 
     static let none = Reference()
 
+    /// Body hit vs armor, body hit vs health, burst DPS, sustained DPS as djtickle shows them.
+    static func ref(_ armor: Double, _ health: Double, _ burst: Double, _ sustained: Double) -> Reference {
+        Reference(hitVsArmor: armor, hitVsHealth: health, burstDPS: burst, sustainedDPS: sustained)
+    }
+
     static let all: [ValidationScenario] = [
         ValidationScenario(id: "S1 plain AR", input: baseAR, modifiers: [], options: ModelOptions(),
-                           target: .healthInCover, djtickle: none),
+                           target: .healthInCover, djtickle: ref(84800, 96800, 1_300_000, 769_562)),
         ValidationScenario(id: "S2 crit chance 70 % capped",
                            input: with(baseAR) { $0.critChance = 70 }, modifiers: [], options: ModelOptions(),
-                           target: .healthInCover, djtickle: none),
-        ValidationScenario(id: "S3 Redline cap 85 %",
+                           target: .healthInCover, djtickle: ref(84800, 96800, 1_550_000, 918_510)),
+        ValidationScenario(id: "S3 Redline overdrive",
                            input: with(baseAR) { $0.critChance = 70 }, modifiers: [],
-                           options: ModelOptions(redlineOverdrive: true), target: .healthInCover, djtickle: none),
+                           options: ModelOptions(redlineOverdrive: true), target: .healthInCover,
+                           djtickle: ref(84800, 96800, 2_210_000, 1_530_000)),
         ValidationScenario(id: "S4 MMR 100 % headshots",
                            input: DamageInput(weaponClass: .marksmanRifle, weaponDamage: 400_000, rpm: 60,
                                               magazineSize: 7, reloadSeconds: 3.98, critChance: 20, critDamage: 60,
                                               headshotDamage: 171, damageToArmor: 6, damageToHealth: 0,
                                               headshotRate: 100),
-                           modifiers: [], options: ModelOptions(), target: .armorInCover, djtickle: none),
+                           modifiers: [], options: ModelOptions(), target: .armorInCover,
+                           djtickle: ref(424_000, 400_000, 1_200_000, 764_976)),
         ValidationScenario(id: "S5 shotgun vs armor",
                            input: DamageInput(weaponClass: .shotgun, weaponDamage: 150_000, rpm: 160,
                                               magazineSize: 7, reloadSeconds: 3.34, critChance: 15, critDamage: 50,
                                               headshotDamage: 45, damageToArmor: 18, headshotRate: 0),
-                           modifiers: [], options: ModelOptions(), target: .armorInCover, djtickle: none),
+                           modifiers: [], options: ModelOptions(), target: .armorInCover,
+                           djtickle: ref(177_000, 150_000, 507_400, 223_290)),
         ValidationScenario(id: "S6 LMG out of cover",
                            input: DamageInput(weaponClass: .lightMachineGun, weaponDamage: 70000, rpm: 700,
                                               magazineSize: 100, reloadSeconds: 3.85, critChance: 25,
                                               critDamage: 60, headshotDamage: 65, damageToArmor: 6,
                                               damageToTargetOutOfCover: 22, headshotRate: 0),
-                           modifiers: [], options: ModelOptions(), target: .healthOutOfCover, djtickle: none),
+                           modifiers: [], options: ModelOptions(), target: .healthOutOfCover,
+                           djtickle: ref(90524, 85400, 1_150_000, 790_650)),
         ValidationScenario(id: "S7 Vigilance + Composure", input: baseAR,
                            modifiers: [.init(modifierID: "vigilance", variantID: "normal", stacks: 1),
                                        .init(modifierID: "composure", variantID: "normal", stacks: 1)],
-                           options: ModelOptions(), target: .healthInCover, djtickle: none),
+                           options: ModelOptions(), target: .healthInCover,
+                           djtickle: ref(118_720, 135_520, 1_820_000, 1_080_000)),
         ValidationScenario(id: "S8 Glass Cannon + Spotter", input: baseAR,
                            modifiers: [.init(modifierID: "glass-cannon", variantID: "normal", stacks: 1),
                                        .init(modifierID: "spotter", variantID: "normal", stacks: 1)],
-                           options: ModelOptions(), target: .healthInCover, djtickle: none),
+                           options: ModelOptions(), target: .healthInCover,
+                           djtickle: ref(121_900, 139_150, 1_870_000, 1_110_000)),
         ValidationScenario(id: "S9 Striker 100 stacks", input: baseAR,
                            modifiers: [.init(modifierID: "strikers-gamble", variantID: "four", stacks: 100)],
-                           options: ModelOptions(), target: .healthInCover, djtickle: none),
+                           options: ModelOptions(), target: .healthInCover,
+                           djtickle: ref(139_920, 159_720, 2_150_000, 1_270_000)),
         ValidationScenario(id: "S10a mag 30 / reload 1.91", input: baseAR, modifiers: [], options: ModelOptions(),
-                           target: .healthInCover, djtickle: none),
+                           target: .healthInCover, djtickle: ref(84800, 96800, 1_300_000, 769_562)),
         ValidationScenario(id: "S10b mag 45 / reload 2.5",
                            input: with(baseAR) { $0.magazineSize = 45; $0.reloadSeconds = 2.5 }, modifiers: [],
-                           options: ModelOptions(), target: .healthInCover, djtickle: none),
+                           options: ModelOptions(), target: .healthInCover, djtickle: ref(84800, 96800, 1_300_000, 811_777)),
         ValidationScenario(id: "S10c mag 60 / reload 3.5",
                            input: with(baseAR) { $0.magazineSize = 60; $0.reloadSeconds = 3.5 }, modifiers: [],
-                           options: ModelOptions(), target: .healthInCover, djtickle: none),
+                           options: ModelOptions(), target: .healthInCover, djtickle: ref(84800, 96800, 1_300_000, 796_808)),
     ]
 }
 
@@ -107,7 +118,10 @@ struct ValidationScenarioTests {
         let reference = scenario.djtickle
         func check(_ ours: Double, _ theirs: Double?, _ label: String) {
             guard let theirs else { return }
-            #expect(abs(ours / theirs - 1) <= Self.tolerance, "\(scenario.id) \(label): ours \(ours), djtickle \(theirs)")
+            // djtickle shows values of 1M and more rounded to 0.01M ("1.30M").
+            let displayRounding = theirs >= 1_000_000 ? 5_000 / theirs : 0
+            #expect(abs(ours / theirs - 1) <= Self.tolerance + displayRounding,
+                    "\(scenario.id) \(label): ours \(ours), djtickle \(theirs)")
         }
         check(armor.body, reference.hitVsArmor, "hit vs armor")
         check(health.body, reference.hitVsHealth, "hit vs health")
