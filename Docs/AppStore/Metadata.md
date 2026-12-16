@@ -1,4 +1,4 @@
-# App Store metadata — DPS Calculator 1.1.0 (11)
+# App Store metadata — DPS Calculator 1.1.0 (12)
 
 Bundle ID `com.christiandeckertapps.dpscalculator` · App Store ID 1456609348 · previous release
 1.0.5 (10) · iPhone · iOS 18.0+ · English, German.
