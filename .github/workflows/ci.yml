@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_26.app
+      - name: Damage engine tests
+        run: swift test --package-path Packages/DamageEngine
+      - name: Lint
+        run: swiftlint --strict
+      - name: App tests
+        run: |
+          xcodebuild test \
+            -project DPSCalculator.xcodeproj \
+            -scheme DPSCalculator \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+            -skip-testing:DPSCalculatorUITests \
+            CODE_SIGNING_ALLOWED=NO

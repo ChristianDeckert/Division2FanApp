@@ -1,0 +1,2487 @@
+{
+  "gameVersion": "Y8S3 · Red Horizon",
+  "dataDate": "2026-11-27",
+  "sources": [
+    {
+      "id": "vikeman-bullet-damage",
+      "title": "Vikeman45 – Weapon Damage 101: Bullet Damage (r/thedivision)",
+      "url": "https://www.reddit.com/r/thedivision/comments/gi0uel/",
+      "date": "2020-05-12",
+      "kind": "community"
+    },
+    {
+      "id": "vikeman-reload",
+      "title": "Vikeman45 – Understanding Weapon Reload (r/thedivision)",
+      "url": "https://www.reddit.com/r/thedivision/comments/1ifnayx/",
+      "date": "2025-02-02",
+      "kind": "community"
+    },
+    {
+      "id": "meinmmo-equation",
+      "title": "MeinMMO – Attribute erklärt: die Schadens-Gleichung",
+      "url": "https://mein-mmo.de/the-division-2-attribute-erklaert-schadens-gleichung/",
+      "date": "2020-04-25",
+      "kind": "community"
+    },
+    {
+      "id": "hutchler-video",
+      "title": "Hutchler – How To Calculate Damage In The Division 2",
+      "url": "https://www.youtube.com/watch?v=nzEqgWOGezQ",
+      "date": "2023-03-27",
+      "kind": "community"
+    },
+    {
+      "id": "gear-spreadsheet",
+      "title": "Division 2 Gear Spreadsheet (#build-advice)",
+      "url": "https://docs.google.com/spreadsheets/d/1nrPBmOrtpkEW1j5fbcRT7L-AXgsGOqMqxXoVtopsiGM/",
+      "date": "2026-08-27",
+      "kind": "community"
+    },
+    {
+      "id": "div2hub-game-data",
+      "title": "div2hub/game-data (CC BY 4.0)",
+      "url": "https://github.com/div2hub/game-data",
+      "date": "2026-11-27",
+      "kind": "data"
+    },
+    {
+      "id": "shdgg-prototype",
+      "title": "shd.gg – Prototype rolls and augments",
+      "url": "https://shd.gg/prototype",
+      "date": "2026",
+      "kind": "data"
+    },
+    {
+      "id": "ubi-tu8",
+      "title": "Ubisoft – Title Update 8 patch notes (Damage to Elites removed)",
+      "url": "https://devtrackers.gg/the-division/p/af52c147-the-division-2-title-update-8-warlords-of-new-york-patch-notes",
+      "date": "2020-03-03",
+      "kind": "official"
+    },
+    {
+      "id": "ubi-expertise",
+      "title": "Ubisoft – Intelligence Annex: Expertise",
+      "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3Eqa62fOd4sDI1hqjSVdI2/intelligence-annex-expertise",
+      "date": "2021-11-30",
+      "kind": "official"
+    },
+    {
+      "id": "ubi-red-horizon-gear",
+      "title": "Ubisoft – Red Horizon gear changes (PDF)",
+      "url": "https://ubi.li/4Yvr2",
+      "date": "2026-08-24",
+      "kind": "official"
+    },
+    {
+      "id": "ubi-y8s32",
+      "title": "Ubisoft – TU Y8S3.2 notes (Rifle changes)",
+      "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/7uzKuy4iB0MtOJfsXAr3TO/tuy8s32-red-moon-unleashed-creator-collaboration-escalation-updates-more",
+      "date": "2026-10-13",
+      "kind": "official"
+    },
+    {
+      "id": "ubi-echoes",
+      "title": "Ubisoft – Echoes of Central Park showcase",
+      "url": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/2o0p19fLQGze5j7h3iEXTN/the-division-2-echoes-of-central-park-showcase-everything-you-need-to-know",
+      "date": "2026-10-13",
+      "kind": "official"
+    },
+    {
+      "id": "djtickle-calculator",
+      "title": "DJTICKLE – Division 2 DPS & Build Calculator (validation reference, v469)",
+      "url": "https://djtickle.com/calculator",
+      "date": "2026-11-30",
+      "kind": "validation"
+    }
+  ],
+  "modifiers": [
+    {
+      "id": "optimist",
+      "name": "Optimist",
+      "kind": "weaponTalent",
+      "summary": "+3.5 % weapon damage per 10 % of the magazine missing.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 3.5
+            }
+          ],
+          "maxStacks": 10
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 4.5
+            }
+          ],
+          "maxStacks": 10
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "10 % steps of ammo missing",
+      "note": "Scales over the magazine; about 5 steps on average.",
+      "defaultStacks": 5
+    },
+    {
+      "id": "close-and-personal",
+      "name": "Close & Personal",
+      "kind": "weaponTalent",
+      "summary": "Kill within 7 m: +30 % weapon damage for 10 s.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 30
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 38
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "streamline",
+      "name": "Streamline",
+      "kind": "weaponTalent",
+      "summary": "No skills deployed or on cooldown: +42 % weapon damage.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 42
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 47
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "rifleman",
+      "name": "Rifleman",
+      "kind": "weaponTalent",
+      "summary": "Headshots add +10 % weapon damage stacks (max 5).",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 10
+            }
+          ],
+          "maxStacks": 5
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 11
+            }
+          ],
+          "maxStacks": 6
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "headshot stacks"
+    },
+    {
+      "id": "overwhelm",
+      "name": "Overwhelm",
+      "kind": "weaponTalent",
+      "summary": "Suppressing a new enemy: +10 % weapon damage, max 4 stacks.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 10
+            }
+          ],
+          "maxStacks": 4
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 12
+            }
+          ],
+          "maxStacks": 4
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "suppression stacks"
+    },
+    {
+      "id": "in-sync",
+      "name": "In Sync",
+      "kind": "weaponTalent",
+      "summary": "Skill use: +15 % weapon damage; doubled while both buffs are active.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 15
+            }
+          ],
+          "maxStacks": 2
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 20
+            }
+          ],
+          "maxStacks": 2
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "buffs active"
+    },
+    {
+      "id": "pummel",
+      "name": "Pummel",
+      "kind": "weaponTalent",
+      "summary": "3 consecutive kills: +40 % weapon damage for 10 s.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 40
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "pumped-up",
+      "name": "Pumped Up",
+      "kind": "weaponTalent",
+      "summary": "Reloading grants +1.2 % weapon damage, max 25 stacks.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 1.2
+            }
+          ],
+          "maxStacks": 25
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 6
+            }
+          ],
+          "maxStacks": 5
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "reload stacks"
+    },
+    {
+      "id": "back-and-forth",
+      "name": "Back and Forth",
+      "kind": "weaponTalent",
+      "summary": "Swapping to this weapon: +9 % weapon damage and +10 % rate of fire for 10 s.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 9
+            },
+            {
+              "bucket": "rateOfFire",
+              "value": 10
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 12
+            },
+            {
+              "bucket": "rateOfFire",
+              "value": 13
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "ranger",
+      "name": "Ranger",
+      "kind": "weaponTalent",
+      "summary": "Amplifies weapon damage by 2 % per 4 m distance (Perfect: per 3 m).",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 2
+            }
+          ],
+          "maxStacks": 15
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 2
+            }
+          ],
+          "maxStacks": 20
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "distance steps",
+      "note": "One step is 4 m (Perfect: 3 m). Starts at 5 steps (20 m).",
+      "defaultStacks": 5
+    },
+    {
+      "id": "sadist",
+      "name": "Sadist",
+      "kind": "weaponTalent",
+      "summary": "Amplifies weapon damage by 30 % against bleeding enemies.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 30
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 35
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "eyeless",
+      "name": "Eyeless",
+      "kind": "weaponTalent",
+      "summary": "Amplifies weapon damage by 30 % against blinded enemies.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 30
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 35
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "ignited",
+      "name": "Ignited",
+      "kind": "weaponTalent",
+      "summary": "Amplifies weapon damage by 25 % against burning enemies.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 25
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 30
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "flatline",
+      "name": "Flatline",
+      "kind": "weaponTalent",
+      "summary": "Amplifies weapon damage by 15 % against pulsed enemies.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 15
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 20
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "thunder-strike",
+      "name": "Thunder Strike",
+      "kind": "weaponTalent",
+      "summary": "Amplifies weapon damage by 30 % against shocked enemies.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 30
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 35
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "head-scratcher",
+      "name": "Head Scratcher",
+      "kind": "weaponTalent",
+      "summary": "Amplifies weapon damage by 30 % against confused enemies.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 30
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 35
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "precision-strike",
+      "name": "Precision Strike",
+      "kind": "weaponTalent",
+      "summary": "Long-range kills build stacks; each gives 20 % amplified damage within 20 m.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 20
+            }
+          ],
+          "maxStacks": 3
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 35
+            }
+          ],
+          "maxStacks": 2
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "stacks"
+    },
+    {
+      "id": "technophobia",
+      "name": "Technophobia",
+      "kind": "weaponTalent",
+      "summary": "Amplified damage against skill proxies and mechanical enemies.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 30
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 50
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "note": "Only against robots, drones and skill proxies."
+    },
+    {
+      "id": "killer",
+      "name": "Killer",
+      "kind": "weaponTalent",
+      "summary": "Critical kill: +70 % critical hit damage for 10 s.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "critDamage",
+              "value": 70
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "critDamage",
+              "value": 90
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "strained",
+      "name": "Strained",
+      "kind": "weaponTalent",
+      "summary": "+10 % critical hit damage per 0.5 s of firing, max 5 stacks.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "critDamage",
+              "value": 10
+            }
+          ],
+          "maxStacks": 5
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "critDamage",
+              "value": 10
+            }
+          ],
+          "maxStacks": 8
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "firing stacks"
+    },
+    {
+      "id": "vindictive",
+      "name": "Vindictive",
+      "kind": "weaponTalent",
+      "summary": "Kill with a status effect: +16 % crit chance and crit damage for 20 s.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "critChance",
+              "value": 16
+            },
+            {
+              "bucket": "critDamage",
+              "value": 16
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "critChance",
+              "value": 21
+            },
+            {
+              "bucket": "critDamage",
+              "value": 21
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "breadbasket",
+      "name": "Breadbasket",
+      "kind": "weaponTalent",
+      "summary": "Body shots add +55 % headshot damage to the next headshot (max 3).",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "headshotDamage",
+              "value": 55,
+              "condition": "headshotOnly"
+            }
+          ],
+          "maxStacks": 3
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "headshotDamage",
+              "value": 70,
+              "condition": "headshotOnly"
+            }
+          ],
+          "maxStacks": 2
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "body-shot stacks",
+      "note": "Consumed by one headshot; over a whole magazine the real gain is lower."
+    },
+    {
+      "id": "naked",
+      "name": "Naked",
+      "kind": "weaponTalent",
+      "summary": "Hitting an enemy without armor: +50 % headshot damage.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "headshotDamage",
+              "value": 50,
+              "condition": "vsHealth"
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "lucky-shot",
+      "name": "Lucky Shot",
+      "kind": "weaponTalent",
+      "summary": "+20 % magazine capacity.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "magazineSize",
+              "value": 20
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "magazineSize",
+              "value": 30
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "fast-hands",
+      "name": "Fast Hands",
+      "kind": "weaponTalent",
+      "summary": "Crits add +3 % reload speed, max 40 stacks.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "reloadSpeed",
+              "value": 3
+            }
+          ],
+          "maxStacks": 40
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "reloadSpeed",
+              "value": 5
+            }
+          ],
+          "maxStacks": 40
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "crit stacks"
+    },
+    {
+      "id": "glass-cannon",
+      "name": "Glass Cannon",
+      "kind": "gearTalent",
+      "summary": "All damage you deal is amplified by 25 % (you take 50 % more).",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 25
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 30
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "spotter",
+      "name": "Spotter",
+      "kind": "gearTalent",
+      "summary": "Amplifies weapon and skill damage by 15 % against pulsed enemies.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 15
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 20
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "intimidate",
+      "name": "Intimidate",
+      "kind": "gearTalent",
+      "summary": "With bonus armor: 4 % amplified damage per stack within 10 m.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 4
+            }
+          ],
+          "maxStacks": 9
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 4
+            }
+          ],
+          "maxStacks": 10
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "stacks"
+    },
+    {
+      "id": "opportunistic",
+      "name": "Opportunistic",
+      "kind": "gearTalent",
+      "summary": "Shotgun and MMR hits: target takes 10 % more damage from all sources.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 10
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 15
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "weaponClasses": [
+        "shotgun",
+        "marksmanRifle"
+      ]
+    },
+    {
+      "id": "vigilance",
+      "name": "Vigilance",
+      "kind": "gearTalent",
+      "summary": "+25 % total weapon damage; taking damage disables it for 4 s.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 25
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "composure",
+      "name": "Composure",
+      "kind": "gearTalent",
+      "summary": "In cover: +15 % total weapon damage.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 15
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 20
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "focus",
+      "name": "Focus",
+      "kind": "gearTalent",
+      "summary": "Scoped 8x+: +5 % total weapon damage per second aiming, max 50 %.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 5
+            }
+          ],
+          "maxStacks": 10
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 6
+            }
+          ],
+          "maxStacks": 10
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "seconds aiming"
+    },
+    {
+      "id": "obliterate",
+      "name": "Obliterate",
+      "kind": "gearTalent",
+      "summary": "Crits add +1 % total weapon damage, max 20 stacks.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 1
+            }
+          ],
+          "maxStacks": 20
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 1
+            }
+          ],
+          "maxStacks": 24
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "crit stacks"
+    },
+    {
+      "id": "spark",
+      "name": "Spark",
+      "kind": "gearTalent",
+      "summary": "Skill damage: +15 % total weapon damage for 15 s.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 15
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 18
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "companion",
+      "name": "Companion",
+      "kind": "gearTalent",
+      "summary": "Near an ally or skill: +15 % total weapon damage.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 15
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 20
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "gunslinger",
+      "name": "Gunslinger",
+      "kind": "gearTalent",
+      "summary": "Weapon swap: +23 % total weapon damage for 5 s.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 23
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 28
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "concussion",
+      "name": "Concussion",
+      "kind": "gearTalent",
+      "summary": "Headshot and headshot-kill buffs together: +25 % total weapon damage.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 25
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 35
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "wicked",
+      "name": "Wicked",
+      "kind": "gearTalent",
+      "summary": "Applying a status effect: +18 % total weapon damage for 20 s.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 18
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "overwatch",
+      "name": "Overwatch",
+      "kind": "gearTalent",
+      "summary": "10 s in cover: +12 % total weapon damage for you and allies.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 12
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "perfect",
+          "label": "Perfect",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 14
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "strikers-gamble",
+      "name": "Striker's Battlegear",
+      "kind": "gearSet",
+      "summary": "Weapon hits add 0.65 % total weapon damage per stack.",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 0.65
+            }
+          ],
+          "maxStacks": 100
+        },
+        {
+          "id": "chest",
+          "label": "+ chest",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 0.65
+            }
+          ],
+          "maxStacks": 200
+        },
+        {
+          "id": "backpack",
+          "label": "+ backpack",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 0.9
+            }
+          ],
+          "maxStacks": 100
+        },
+        {
+          "id": "both",
+          "label": "+ chest & backpack",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 0.9
+            }
+          ],
+          "maxStacks": 200
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "disputed",
+      "stackLabel": "hit stacks",
+      "note": "Tooltip says 'amplify total weapon damage'. Sources disagree whether it is total weapon damage or its own amplifier; modeled as total weapon damage."
+    },
+    {
+      "id": "heartbreaker",
+      "name": "Heartbreaker",
+      "kind": "gearSet",
+      "summary": "Hits on pulsed enemies: +1.1 % amplified weapon damage per stack.",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 1.1
+            }
+          ],
+          "maxStacks": 50
+        },
+        {
+          "id": "chest",
+          "label": "+ chest",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 1.1
+            }
+          ],
+          "maxStacks": 100
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "stacks"
+    },
+    {
+      "id": "hunters-fury",
+      "name": "Hunter's Fury",
+      "kind": "gearSet",
+      "summary": "Enemies within 15 m: 35 % amplified damage; kills add 5 % per stack.",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 35,
+              "scalesWithStacks": false
+            },
+            {
+              "bucket": "amplified",
+              "value": 5
+            }
+          ],
+          "maxStacks": 5
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "kill stacks"
+    },
+    {
+      "id": "aces-and-eights",
+      "name": "Aces & Eights",
+      "kind": "gearSet",
+      "summary": "After 5 flipped cards the next shots are amplified by 75 %.",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 75
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "chest",
+          "label": "+ chest",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 100
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "weaponClasses": [
+        "rifle",
+        "marksmanRifle"
+      ],
+      "note": "Only the enhanced shots get the bonus, not the whole magazine."
+    },
+    {
+      "id": "tipping-scales",
+      "name": "Tipping Scales",
+      "kind": "gearSet",
+      "summary": "Shooting builds stacks of +5 % critical hit damage.",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "critDamage",
+              "value": 5
+            }
+          ],
+          "maxStacks": 50
+        },
+        {
+          "id": "chest",
+          "label": "+ chest",
+          "effects": [
+            {
+              "bucket": "critDamage",
+              "value": 5
+            }
+          ],
+          "maxStacks": 75
+        },
+        {
+          "id": "backpack",
+          "label": "+ backpack",
+          "effects": [
+            {
+              "bucket": "critDamage",
+              "value": 8
+            }
+          ],
+          "maxStacks": 50
+        },
+        {
+          "id": "both",
+          "label": "+ chest & backpack",
+          "effects": [
+            {
+              "bucket": "critDamage",
+              "value": 8
+            }
+          ],
+          "maxStacks": 75
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "shooting stacks"
+    },
+    {
+      "id": "umbra-initiative",
+      "name": "Umbra Initiative",
+      "kind": "gearSet",
+      "summary": "In cover: +1.2 % crit damage and +0.4 % rate of fire per stack.",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "critDamage",
+              "value": 1.2
+            },
+            {
+              "bucket": "rateOfFire",
+              "value": 0.4
+            }
+          ],
+          "maxStacks": 50
+        },
+        {
+          "id": "chest",
+          "label": "+ chest",
+          "effects": [
+            {
+              "bucket": "critDamage",
+              "value": 1.2
+            },
+            {
+              "bucket": "rateOfFire",
+              "value": 0.4
+            }
+          ],
+          "maxStacks": 100
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "stacks"
+    },
+    {
+      "id": "negotiators-dilemma",
+      "name": "Negotiator's Dilemma",
+      "kind": "gearSet",
+      "summary": "Marked kills: +10 % critical hit damage per stack.",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "critDamage",
+              "value": 10
+            }
+          ],
+          "maxStacks": 10
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "kill stacks",
+      "note": "Damage spread to other marked enemies is not modeled."
+    },
+    {
+      "id": "concentrated-company",
+      "name": "Concentrated Company",
+      "kind": "gearSet",
+      "summary": "Assisted kills: +4 % weapon damage and +3 % crit damage per stack.",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 4
+            },
+            {
+              "bucket": "critDamage",
+              "value": 3
+            }
+          ],
+          "maxStacks": 35
+        },
+        {
+          "id": "backpack",
+          "label": "+ backpack",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 7
+            },
+            {
+              "bucket": "critDamage",
+              "value": 3
+            }
+          ],
+          "maxStacks": 35
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "stacks"
+    },
+    {
+      "id": "breaking-point",
+      "name": "Breaking Point",
+      "kind": "gearSet",
+      "summary": "Reload with stacks: +4 % weapon damage per stack (max = magazine size).",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 4
+            }
+          ],
+          "maxStacks": 30
+        },
+        {
+          "id": "backpack",
+          "label": "+ backpack",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 9
+            }
+          ],
+          "maxStacks": 30
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "stacks",
+      "weaponClasses": [
+        "rifle",
+        "marksmanRifle"
+      ],
+      "note": "Max stacks equal the weapon's magazine size.",
+      "defaultStacks": 20
+    },
+    {
+      "id": "true-patriot",
+      "name": "True Patriot",
+      "kind": "gearSet",
+      "summary": "Red debuff: target takes 15 % more damage.",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 15
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "backpack",
+          "label": "+ backpack",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 30
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "ongoing-directive",
+      "name": "Ongoing Directive",
+      "kind": "gearSet",
+      "summary": "Hollow-point ammo amplifies weapon damage by 40 %.",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 40
+            }
+          ],
+          "maxStacks": 1
+        },
+        {
+          "id": "chest",
+          "label": "+ chest",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 60
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "eclipse-protocol-backpack",
+      "name": "Eclipse Protocol backpack",
+      "kind": "gearSet",
+      "summary": "Amplifies all damage to status-affected targets by 30 %.",
+      "variants": [
+        {
+          "id": "backpack",
+          "label": "Backpack",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 30
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "future-initiative",
+      "name": "Future Initiative",
+      "kind": "gearSet",
+      "summary": "At full armor: +15 % total weapon damage for you and allies.",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 15
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "system-corruption",
+      "name": "System Corruption",
+      "kind": "gearSet",
+      "summary": "+2 % total weapon damage per 5 % bonus armor, max 20 %.",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "totalWeaponDamage",
+              "value": 2
+            }
+          ],
+          "maxStacks": 10
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "community",
+      "stackLabel": "5 % bonus armor steps"
+    },
+    {
+      "id": "apex-protocol",
+      "name": "Apex Protocol",
+      "kind": "gearSet",
+      "summary": "Every 50 hits grant a stack of +65 % weapon damage (max 3).",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 65
+            }
+          ],
+          "maxStacks": 3
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-echoes"
+      ],
+      "confidence": "disputed",
+      "stackLabel": "bonus stacks",
+      "note": "New in Echoes of Central Park; whether the +65 % stacks is not confirmed."
+    },
+    {
+      "id": "hotshot",
+      "name": "Hotshot",
+      "kind": "gearSet",
+      "summary": "First MMR headshot: next headshot +80 %.",
+      "variants": [
+        {
+          "id": "four",
+          "label": "4-piece",
+          "effects": [
+            {
+              "bucket": "headshotDamage",
+              "value": 80,
+              "condition": "headshotOnly"
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "ubi-red-horizon-gear",
+        "gear-spreadsheet"
+      ],
+      "confidence": "disputed",
+      "weaponClasses": [
+        "marksmanRifle"
+      ],
+      "note": "Wording does not say which bucket; modeled as headshot damage."
+    },
+    {
+      "id": "scorpio",
+      "name": "Scorpio",
+      "kind": "exoticWeapon",
+      "summary": "9 venom stacks: target takes 20 % more damage from all sources.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Exotic",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 20
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community",
+      "weaponClasses": [
+        "shotgun"
+      ]
+    },
+    {
+      "id": "lady-death",
+      "name": "Lady Death",
+      "kind": "exoticWeapon",
+      "summary": "Each stacked round amplifies damage by 120 %.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Exotic",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 120
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community",
+      "weaponClasses": [
+        "submachineGun"
+      ],
+      "note": "Only rounds fired while stacks remain; stacks build while moving."
+    },
+    {
+      "id": "mantis",
+      "name": "Mantis",
+      "kind": "exoticWeapon",
+      "summary": "Headshots on enemies not targeting you are amplified by 65 %.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Exotic",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 65,
+              "condition": "headshotOnly"
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community",
+      "weaponClasses": [
+        "marksmanRifle"
+      ]
+    },
+    {
+      "id": "strega",
+      "name": "Strega",
+      "kind": "exoticWeapon",
+      "summary": "Kills mark nearby enemies: +25 % amplified damage per mark (max 5).",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Exotic",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 25
+            }
+          ],
+          "maxStacks": 5
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community",
+      "stackLabel": "marks",
+      "weaponClasses": [
+        "assaultRifle"
+      ]
+    },
+    {
+      "id": "agitator",
+      "name": "Agitator",
+      "kind": "exoticWeapon",
+      "summary": "Primed swap: +30 % weapon damage and +30 % rate of fire for 20 s.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Exotic",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 30
+            },
+            {
+              "bucket": "rateOfFire",
+              "value": 30
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community",
+      "weaponClasses": [
+        "assaultRifle"
+      ]
+    },
+    {
+      "id": "whiplash",
+      "name": "Whiplash",
+      "kind": "exoticWeapon",
+      "summary": "Primed swap: +50 % weapon damage and +20 % rate of fire for one magazine.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Exotic",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 50
+            },
+            {
+              "bucket": "rateOfFire",
+              "value": 20
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community",
+      "weaponClasses": [
+        "pistol"
+      ]
+    },
+    {
+      "id": "memento-trophies",
+      "name": "Memento (trophies)",
+      "kind": "exoticGear",
+      "summary": "+1 % weapon damage per trophy, max 30.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Exotic",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 1
+            }
+          ],
+          "maxStacks": 30
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community",
+      "stackLabel": "trophies"
+    },
+    {
+      "id": "memento-short-term",
+      "name": "Memento (short-term)",
+      "kind": "exoticGear",
+      "summary": "Trophy pickup: +5 % weapon damage per red core for 10 s.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Exotic",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 5
+            }
+          ],
+          "maxStacks": 6
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community",
+      "stackLabel": "red cores"
+    },
+    {
+      "id": "coyotes-mask-close",
+      "name": "Coyote's Mask 0–15 m",
+      "kind": "exoticGear",
+      "summary": "Group buff: +25 % critical hit damage.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Exotic",
+          "effects": [
+            {
+              "bucket": "critDamage",
+              "value": 25
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "coyotes-mask-mid",
+      "name": "Coyote's Mask 15–25 m",
+      "kind": "exoticGear",
+      "summary": "Group buff: +10 % crit chance and +10 % crit damage.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Exotic",
+          "effects": [
+            {
+              "bucket": "critChance",
+              "value": 10
+            },
+            {
+              "bucket": "critDamage",
+              "value": 10
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "coyotes-mask-far",
+      "name": "Coyote's Mask 25 m+",
+      "kind": "exoticGear",
+      "summary": "Group buff: +25 % critical hit chance.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Exotic",
+          "effects": [
+            {
+              "bucket": "critChance",
+              "value": 25
+            }
+          ],
+          "maxStacks": 1
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community"
+    },
+    {
+      "id": "catalyst",
+      "name": "Catalyst",
+      "kind": "exoticGear",
+      "summary": "Status effects build stacks of +2 % weapon damage (max 12).",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Exotic",
+          "effects": [
+            {
+              "bucket": "weaponDamage",
+              "value": 2
+            }
+          ],
+          "maxStacks": 12
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community",
+      "stackLabel": "Catalysis stacks"
+    },
+    {
+      "id": "sarru",
+      "name": "Sarru",
+      "kind": "exoticGear",
+      "summary": "Moon phases amplify weapon damage from 5 % up to 25 %.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Exotic",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 5
+            }
+          ],
+          "maxStacks": 5
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community",
+      "stackLabel": "moon phase (1 = new, 5 = full)",
+      "note": "Averages 15 % over a full moon cycle.",
+      "defaultStacks": 3
+    },
+    {
+      "id": "echo",
+      "name": "Echo augment",
+      "kind": "augment",
+      "summary": "Each bullet has a 1.2–3 % chance to deal its damage twice.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Prototype",
+          "effects": [
+            {
+              "bucket": "amplified",
+              "value": 0.1
+            }
+          ],
+          "maxStacks": 30
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data",
+        "shdgg-prototype"
+      ],
+      "confidence": "community",
+      "stackLabel": "chance in 0.1 % steps",
+      "note": "Modeled as the expected value: a p % chance of double damage is ×(1 + p)."
+    }
+  ]
+}
