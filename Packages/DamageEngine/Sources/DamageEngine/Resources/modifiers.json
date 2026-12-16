@@ -265,7 +265,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "headshot stacks"
+      "stackLabel": "headshot stacks",
+      "ramp": {
+        "per": "headshot",
+        "amount": 1
+      }
     },
     {
       "id": "overwhelm",
@@ -422,7 +426,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "reload stacks"
+      "stackLabel": "reload stacks",
+      "ramp": {
+        "per": "reload",
+        "amount": 1
+      }
     },
     {
       "id": "back-and-forth",
@@ -940,7 +948,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "firing stacks"
+      "stackLabel": "firing stacks",
+      "ramp": {
+        "per": "firingSecond",
+        "amount": 2
+      }
     },
     {
       "id": "vindictive",
@@ -1150,7 +1162,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "crit stacks"
+      "stackLabel": "crit stacks",
+      "ramp": {
+        "per": "crit",
+        "amount": 1
+      }
     },
     {
       "id": "glass-cannon",
@@ -1277,7 +1293,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "stacks"
+      "stackLabel": "stacks",
+      "ramp": {
+        "per": "second",
+        "amount": 3
+      }
     },
     {
       "id": "opportunistic",
@@ -1436,7 +1456,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "seconds aiming"
+      "stackLabel": "seconds aiming",
+      "ramp": {
+        "per": "second",
+        "amount": 1
+      }
     },
     {
       "id": "obliterate",
@@ -1479,7 +1503,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "crit stacks"
+      "stackLabel": "crit stacks",
+      "ramp": {
+        "per": "crit",
+        "amount": 1
+      }
     },
     {
       "id": "spark",
@@ -1795,6 +1823,10 @@
       ],
       "confidence": "disputed",
       "stackLabel": "hit stacks",
+      "ramp": {
+        "per": "hit",
+        "amount": 1
+      },
       "note": "Tooltip says 'amplify total weapon damage'. Sources disagree whether it is total weapon damage or its own amplifier; modeled as total weapon damage."
     },
     {
@@ -1840,7 +1872,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "stacks"
+      "stackLabel": "stacks",
+      "ramp": {
+        "per": "hit",
+        "amount": 1
+      }
     },
     {
       "id": "hunters-fury",
@@ -2000,7 +2036,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "shooting stacks"
+      "stackLabel": "shooting stacks",
+      "ramp": {
+        "per": "shot",
+        "amount": 1
+      }
     },
     {
       "id": "umbra-initiative",
@@ -2188,7 +2228,11 @@
         "marksmanRifle"
       ],
       "note": "Max stacks equal the weapon's magazine size.",
-      "defaultStacks": 20
+      "defaultStacks": 20,
+      "ramp": {
+        "per": "reloadedHit",
+        "amount": 1
+      }
     },
     {
       "id": "true-patriot",
@@ -2394,6 +2438,10 @@
       ],
       "confidence": "disputed",
       "stackLabel": "bonus stacks",
+      "ramp": {
+        "per": "hit",
+        "amount": 0.02
+      },
       "note": "New in Echoes of Central Park; whether the +65 % stacks is not confirmed."
     },
     {

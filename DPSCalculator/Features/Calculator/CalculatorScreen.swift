@@ -29,20 +29,22 @@ struct CalculatorScreen: View {
                         .revealOnLaunch(order: 2)
                     DamageBreakdownView(steps: report.breakdown(for: store.selectedTarget), averageHit: result.averageHit)
                         .revealOnLaunch(order: 3)
-                    TargetMatrixView(report: report)
+                    DPSTimelineView()
                         .revealOnLaunch(order: 4)
+                    TargetMatrixView(report: report)
+                        .revealOnLaunch(order: 5)
                 }
                 InputGroup(title: "Weapon", fields: InputField.weaponGroup, focusedField: $focusedField) {
                     GunPickerRow()
                     WeaponClassPicker()
                 }
-                .revealOnLaunch(order: 5)
+                .revealOnLaunch(order: 6)
                 InputGroup(title: "Crits & headshots", fields: InputField.critGroup, focusedField: $focusedField)
-                    .revealOnLaunch(order: 6)
-                InputGroup(title: "Bonuses", fields: InputField.bonusGroup, focusedField: $focusedField)
                     .revealOnLaunch(order: 7)
-                InputGroup(title: "Fight scenario", fields: InputField.scenarioGroup, focusedField: $focusedField)
+                InputGroup(title: "Bonuses", fields: InputField.bonusGroup, focusedField: $focusedField)
                     .revealOnLaunch(order: 8)
+                InputGroup(title: "Fight scenario", fields: InputField.scenarioGroup, focusedField: $focusedField)
+                    .revealOnLaunch(order: 9)
             }
             .padding(.horizontal, Theme.Spacing.m)
             .padding(.vertical, Theme.Spacing.m)

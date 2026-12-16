@@ -42,16 +42,27 @@ private struct Hit {
     }
 }
 
-private struct Evaluation {
+struct Evaluation {
     let input: DamageInput
     let modifiers: [ActiveModifier]
     let options: ModelOptions
+    /// Stacks of each modifier, in the order of `modifiers`.
+    let stacks: [Double]
+
+    /// Evaluates with `stacks` in place of the selected stacks (`nil` keeps the selected ones).
+    init(input: DamageInput, modifiers: [ActiveModifier], options: ModelOptions, stacks: [Double]? = nil) {
+        self.input = input
+        self.modifiers = modifiers
+        self.options = options
+        self.stacks = stacks ?? modifiers.map { Double($0.stacks) }
+        precondition(self.stacks.count == modifiers.count, "One stack count per modifier")
+    }
 
     private func effectValues(_ bucket: Bucket, where include: (HitCondition) -> Bool) -> [Double] {
-        let fromModifiers = modifiers.flatMap { modifier in
+        let fromModifiers = zip(modifiers, stacks).flatMap { modifier, stacks in
             modifier.variant.effects
                 .filter { $0.bucket == bucket && include($0.condition) }
-                .map { modifier.value(of: $0) }
+                .map { modifier.value(of: $0, stacks: stacks) }
         }
         let fromEvent = options.overdrive.bonuses.filter { $0.key == bucket && include(.always) }.map(\.value)
         return fromModifiers + fromEvent
@@ -77,7 +88,7 @@ private struct Evaluation {
         amplifiers.reduce(1 + input.amplifiedDamage / 100) { $0 * (1 + $1 / 100) }
     }
 
-    func damage(of hit: Hit) -> Double {
+    private func damage(of hit: Hit) -> Double {
         let factors = weaponFactors(
             conditionalWD: sum(.weaponDamage, for: hit),
             twd: input.totalWeaponDamage + sum(.totalWeaponDamage, for: hit)
@@ -133,6 +144,14 @@ private struct Evaluation {
         let sustained = magazineDamage / (timeToEmptySeconds + reloadSeconds)
         return TargetResult(body: body, critBody: critBody, head: head, critHead: critHead, averageHit: average,
                             burstDPS: burst, sustainedDPS: sustained, magazineDamage: magazineDamage)
+    }
+
+    /// The average hit on `target`; Mixed fight weights the fixed targets like `report()`.
+    func averageHit(on target: Target) -> Double {
+        if let layer = target.layer, let isOutOfCover = target.isOutOfCover {
+            return result(layer: layer, isOutOfCover: isOutOfCover).averageHit
+        }
+        return mixedWeights.reduce(0) { $0 + averageHit(on: $1.target) * $1.weight }
     }
 
     /// Probability of each fixed target inside the "mixed fight" scenario. An array, not a

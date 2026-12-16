@@ -22,7 +22,8 @@ an additive weapon damage pool, total weapon damage and every amplified source a
 multipliers, crit and headshot damage adding together, and damage to armor *or* health per hit.
 [Docs/DamageModel.md](Docs/DamageModel.md) explains the formula, the bucket of every bonus, the
 open questions and all sources. [Docs/Validation.md](Docs/Validation.md) describes the
-cross-check against djtickle's calculator.
+cross-check against djtickle's calculator. The *DPS over time* panel charts nonstop fire with
+reloads and stacking talents building up; the same document lists how each one gains stacks.
 
 The talent, gear set and exotic values live in
 `Packages/DamageEngine/Sources/DamageEngine/Resources/modifiers.json` and were checked against

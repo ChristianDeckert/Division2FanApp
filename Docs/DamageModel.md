@@ -115,6 +115,78 @@ probability-weighted average using *hits on armor* (default 60 %) and *target ou
 burst DPS, sustained DPS and the damage of a full magazine. Time to empty is the same for every
 target.
 
+## DPS over time
+
+`DamageEngine.timeline` (`DamageTimeline.swift`) simulates nonstop fire at one target for a chosen
+number of seconds (default 30; the app offers 15, 30 and 60). The calculator shows it in the
+collapsible *DPS over time* panel.
+
+- A shot every `60 / RPM` seconds and, after each effective magazine, a reload of the effective
+  reload time. A fractional magazine (Paradox, Redline) ends with a partial shot. The magazine
+  size is fixed when the magazine is loaded; rate of fire and reload time use the stacks at that
+  moment.
+- Each shot deals the expected damage `a × avg`, with crit chance and headshot rate as
+  probabilities as in the formula above. Its damage is spread over its firing interval, so a
+  second of firing deals burst DPS and the long-run average equals sustained DPS.
+- Output per second: the damage dealt in that second, the rolling DPS and the cumulative damage,
+  plus the reload intervals. Rolling DPS averages over one magazine cycle at the selected stacks
+  (`timeToEmpty + reload`), or over the time since the first shot while that is shorter; once the
+  stacks are full it equals sustained DPS.
+- The summary "Reaches 95 % of sustained DPS after N s" names the first second from which the
+  rolling DPS stays at or above 95 % of sustained DPS until the end.
+
+### Stack build-up
+
+Modifiers with a `ramp` in `modifiers.json` start at 0 stacks and gain `amount` stacks per
+trigger, capped at the stacks selected in the Modifiers sheet. Triggers are expected values (a
+30 % crit chance adds 0.3 crits per hit), so stacks can be fractional. The shot that triggers a
+stack does not benefit from it yet. **Stacks are kept through reloads; decay and expiry are not
+modeled** (Striker's Gamble losing stacks per second, Obliterate's 10 s duration, Pumped Up's 10 s
+buff, Breaking Point's 20 s bonus), so during uninterrupted fire the timeline shows the fastest
+possible build-up.
+
+| Trigger | Counts |
+|---|---|
+| `shot` | every shot fired, misses included |
+| `hit` | every shot that hits (`a` per shot) |
+| `crit` | every critical hit (`a × c` per shot) |
+| `headshot` | every headshot (`a × h` per shot) |
+| `reload` | every completed reload |
+| `reloadedHit` | every hit before the last completed reload |
+| `second` | seconds since the first shot, reloads included |
+| `firingSecond` | seconds spent firing; reloads pause it |
+
+Each ramp follows the talent text in div2hub/game-data (`gear/gear_talents.csv`,
+`weapons/weapon_talents.csv`); `CatalogTests.rampsFollowTheTalentText` lists them:
+
+| Modifier | Ramp | Talent text | Assumption |
+|---|---|---|---|
+| Striker's Gamble | 1 per hit | "Weapon hits amplify total weapon damage by 0.65%, stacking up to 100 times" | |
+| Heartbreaker | 1 per hit | "Weapon hits on pulsed enemies add and refresh a stack" | Target pulsed from the first hit |
+| Tipping Scales | 1 per shot | "Shooting builds stacks to a max of 50" | One stack per shot |
+| Obliterate | 1 per crit | "Critical hits increase total weapon damage by 1% for 10s. Stacks up to 20 times" | |
+| Fast Hands | 1 per crit | "Critical hits add a stack of 3% reload speed bonus" | Later reloads get shorter |
+| Rifleman | 1 per headshot | "Landing headshots adds a stack of bonus +10% weapon damage" | |
+| Strained | 2 per second of firing | "Gain 10% critical hit damage for every 0.5s you are firing" | |
+| Focus | 1 per second | "Increases total weapon damage by 5% every second you are aiming" | Aiming starts with the first shot and holds through reloads |
+| Intimidate | 3 per second | "While you have bonus armour, gain 3 stacks each second" | Bonus armor from the first shot |
+| Pumped Up | 1 per reload | "Reloading grants +1.2% weapon damage for 10s" | |
+| Breaking Point | 1 per hit, paid out on reload | "Hitting a shot with a Rifle or MMR grants a stack. ... Reloading will grant +2% Weapon Handling and +4% Weapon Damage per stack, for 20s" | No bonus before the first reload; the 20 s bonus window and "no stacks are acquired while the bonuses are active" are not modeled, so hits of later magazines keep adding stacks up to the selected count |
+| Apex Protocol | 1/50 per hit | "Weapon hits build stacks. Upon reaching 50 stacks, ... grant ... a stack of ... +65% Weapon Damage" | Each bonus stack is spread evenly over its 50 hits |
+
+Every other stacking modifier applies at its selected stacks from the first shot:
+
+- its stacks come from kills, suppression, skill use, distance, cover, bonus armor amount, status
+  effects or the magazine position (Optimist), none of which nonstop fire at one target
+  describes;
+- its stacks rise and fall during the fight instead of building up, so the selected stacks stand
+  for an average (Breadbasket's body-shot stacks are spent on the next headshot, Sarru's moon
+  phases cycle every 5 s);
+- its stack count picks a roll, not a build-up (Echo, Paradox).
+
+A Rifleman build with a headshot rate of 0 never gains a stack, so its timeline stays below the
+sustained DPS that assumes the selected stacks.
+
 ## Bucket table
 
 | Bucket | Examples |
@@ -243,8 +315,9 @@ rename), a `kind`, the official English `name`, a short `summary`, one or more `
 (Normal/Perfect for talents, 4-piece/+ chest/+ backpack for gear sets, each with its own
 `effects`, `maxStacks` and the gear slots it `occupies`), optional `defaultStacks`,
 `weaponClasses`, `combinesWith`, `patch`, `sourceIDs` pointing into the `sources` list, a
-`confidence` (`official`, `community`, `disputed`) and an optional `note`. Values are percent
-points per stack. `CatalogTests` checks every entry, including that every slot is one of the five
+`confidence` (`official`, `community`, `disputed`), an optional `note` and, for stacking entries
+whose text says how they gain stacks, an optional `ramp` (`per` trigger and `amount`, see *Stack
+build-up*). Values are percent points per stack. `CatalogTests` checks every entry, including that every slot is one of the five
 and fits the entry's kind.
 
 ## Maintaining the gun list

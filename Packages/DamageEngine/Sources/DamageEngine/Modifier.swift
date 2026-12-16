@@ -115,6 +115,9 @@ public struct ModifierDefinition: Codable, Sendable, Hashable, Identifiable {
     /// Entries for other parts of the same item that are active at the same time (Memento's
     /// trophies and its short-term buff). They share slots without replacing each other.
     public let combinesWith: [String]?
+    /// How the stacks build up during continuous fire, for `DamageTimeline`. Without one, the
+    /// selected stacks apply from the first shot.
+    public let ramp: StackRamp?
 
     public var defaultVariant: ModifierVariant { variants[0] }
 
@@ -164,7 +167,38 @@ public struct ActiveModifier: Sendable, Hashable {
         self.stacks = variant.isStacking ? min(max(stacks, 0), variant.maxStacks) : 1
     }
 
-    func value(of effect: Effect) -> Double {
-        effect.scalesWithStacks ? effect.value * Double(stacks) : effect.value
+    /// `stacks` can be fractional: the timeline uses the expected stack count while it builds up.
+    func value(of effect: Effect, stacks: Double) -> Double {
+        effect.scalesWithStacks ? effect.value * stacks : effect.value
+    }
+}
+
+/// How a stacking modifier gains stacks while firing. The timeline caps the stacks at the ones
+/// the user selected and keeps them through reloads (decay is not modeled).
+public struct StackRamp: Codable, Sendable, Hashable {
+    public enum Trigger: String, Codable, Sendable, CaseIterable {
+        /// Every shot fired, hit or miss.
+        case shot
+        case hit
+        case crit
+        case headshot
+        /// Every completed reload.
+        case reload
+        /// Every hit before the last completed reload: stacks gathered while firing that only pay
+        /// out on reload (Breaking Point).
+        case reloadedHit
+        /// Every second since the first shot, reloads included.
+        case second
+        /// Every second spent firing; reloads pause it.
+        case firingSecond
+    }
+
+    public let per: Trigger
+    /// Stacks gained per trigger. Below 1 when several triggers make one stack.
+    public let amount: Double
+
+    public init(per: Trigger, amount: Double) {
+        self.per = per
+        self.amount = amount
     }
 }

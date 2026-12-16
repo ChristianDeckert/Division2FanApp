@@ -26,7 +26,8 @@ private func modifier(_ effects: [Effect], maxStacks: Int = 1, stacks: Int = 1, 
     let variant = ModifierVariant(id: "normal", label: "Normal", effects: effects, maxStacks: maxStacks, occupies: [])
     let definition = ModifierDefinition(
         id: id, name: id, kind: .gearTalent, summary: "", stackLabel: nil, defaultStacks: nil, variants: [variant],
-        weaponClasses: nil, patch: "test", sourceIDs: [], confidence: .community, note: nil, combinesWith: nil
+        weaponClasses: nil, patch: "test", sourceIDs: [], confidence: .community, note: nil, combinesWith: nil,
+        ramp: nil
     )
     return ActiveModifier(definition: definition, variant: variant, stacks: stacks)
 }

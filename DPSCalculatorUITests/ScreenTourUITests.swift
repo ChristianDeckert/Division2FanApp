@@ -44,6 +44,7 @@ final class ScreenTourUITests: XCTestCase {
         resetIfPossible(app)
         capture(app, "\(prefix)-01-calculator")
         tourBuilds(app, prefix: prefix)
+        tourTimeline(app, prefix: prefix)
 
         app.swipeUp()
         capture(app, "\(prefix)-02-inputs")
@@ -184,6 +185,26 @@ final class ScreenTourUITests: XCTestCase {
         capture(app, "\(prefix)-01f-opened-link")
         app.buttons["cancelImport"].tap()
         XCTAssertTrue(confirm.waitForNonExistence(timeout: 5))
+    }
+
+    @MainActor
+    private func tourTimeline(_ app: XCUIApplication, prefix: String) {
+        let header = app.buttons["dpsOverTime"]
+        XCTAssertTrue(header.waitForExistence(timeout: 5))
+        if !header.isHittable { app.swipeUp() }
+        header.tap()
+        let chart = app.descendants(matching: .any)["dpsOverTimeChart"]
+        XCTAssertTrue(chart.waitForExistence(timeout: 5))
+        // A short drag along the right edge, beside the chart, so it neither selects nor overshoots.
+        let lower = app.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.8))
+        let upper = app.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.62))
+        lower.press(forDuration: 0.05, thenDragTo: upper)
+        capture(app, "\(prefix)-01g-dps-over-time")
+        upper.press(forDuration: 0.05, thenDragTo: lower)
+        // The header button's frame spans the whole expanded panel; tap its title row.
+        header.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0)).withOffset(CGVector(dx: 0, dy: 38)).tap()
+        XCTAssertTrue(chart.waitForNonExistence(timeout: 5))
+        app.swipeDown()
     }
 
     /// Spotter is a chest talent like Glass Cannon, so switching it on replaces Glass Cannon.
