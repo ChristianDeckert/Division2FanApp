@@ -1,6 +1,6 @@
 import XCTest
 
-/// Produces the App Store screenshots. Run on an iPhone 17 Pro Max simulator (6.9", 1320 × 2868)
+/// Produces the App Store screenshots. Run on an iPhone 17 Pro simulator (6.3", 1206 × 2622)
 /// with a clean status bar, then export the attachments (see Docs/AppStore/Metadata.md).
 final class AppStoreScreenshotTests: XCTestCase {
     override func setUp() {
@@ -24,11 +24,14 @@ final class AppStoreScreenshotTests: XCTestCase {
         let allTargets: String
         let intel: String
         let modifiers: String
+        let weaponClass: String
 
         static let english = Labels(reset: "Reset", done: "Done", whyThisNumber: "Why this number",
-                                    allTargets: "All targets", intel: "Intel", modifiers: "Modifiers")
+                                    allTargets: "All targets", intel: "Intel", modifiers: "Modifiers",
+                                    weaponClass: "Weapon class")
         static let german = Labels(reset: "Zurücksetzen", done: "Fertig", whyThisNumber: "Wie die Zahl entsteht",
-                                   allTargets: "Alle Ziele", intel: "Intel", modifiers: "Modifikatoren")
+                                   allTargets: "Alle Ziele", intel: "Intel", modifiers: "Modifikatoren",
+                                   weaponClass: "Waffenklasse")
     }
 
     @MainActor
@@ -59,22 +62,41 @@ final class AppStoreScreenshotTests: XCTestCase {
 
         capture(app, language, "01-calculator")
 
-        app.swipeUp()
-        app.buttons[labels.whyThisNumber].firstMatch.tap()
-        app.buttons[labels.allTargets].firstMatch.tap()
+        let whyThisNumber = app.buttons[labels.whyThisNumber].firstMatch
+        scroll(app, toTop: whyThisNumber)
+        whyThisNumber.tap()
+        let allTargets = app.buttons[labels.allTargets].firstMatch
+        XCTAssertTrue(allTargets.waitForExistence(timeout: 3))
+        if !allTargets.isHittable { scroll(app, toTop: allTargets, at: 0.5) }
+        allTargets.tap()
+        scroll(app, toTop: whyThisNumber)
         capture(app, language, "02-breakdown")
 
-        app.swipeUp()
-        app.swipeUp()
+        scroll(app, toTop: app.buttons[labels.weaponClass].firstMatch, at: 0.2)
         capture(app, language, "03-inputs")
 
-        app.swipeUp()
+        for _ in 0..<4 { app.swipeUp() }
         capture(app, language, "05-scenario")
 
         app.tabBars.buttons[labels.intel].tap()
         app.swipeUp()
         app.swipeUp()
         capture(app, language, "06-sources")
+    }
+
+    /// Drags slowly (no momentum) until `element` sits at `fraction` of the screen height, so the
+    /// screenshots frame the same content on every screen size.
+    @MainActor
+    private func scroll(_ app: XCUIApplication, toTop element: XCUIElement, at fraction: CGFloat = 0.14) {
+        let height = app.frame.height
+        for _ in 0..<15 {
+            let delta = element.frame.minY - height * fraction
+            if abs(delta) < 24 { return }
+            let distance = min(abs(delta), height * 0.4) / height
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: delta > 0 ? 0.65 : 0.25))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: delta > 0 ? 0.65 - distance : 0.25 + distance))
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
+        }
     }
 
     @MainActor

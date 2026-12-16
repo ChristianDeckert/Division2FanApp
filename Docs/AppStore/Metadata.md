@@ -145,8 +145,9 @@ Erfordert iOS 18 oder neuer.
 
 ## Screenshots
 
-6.9" iPhone (1320 × 2868, iPhone 17 Pro Max simulator, status bar 9:41). App Store Connect
-scales these down for the smaller iPhone sizes.
+6.3" iPhone, portrait 1206 × 2622 (iPhone 17 Pro simulator, status bar 9:41). App Store Connect
+accepts 1206 × 2622 and 1179 × 2556 for this display size. If it also asks for 6.9" screenshots,
+run the same test on the iPhone 17 Pro Max.
 
 | # | File | Shows |
 |---|---|---|
@@ -162,11 +163,11 @@ scales these down for the smaller iPhone sizes.
 Regenerate:
 
 ```sh
-xcrun simctl status_bar "iPhone 17 Pro Max" override --time 9:41 --dataNetwork wifi \
+xcrun simctl status_bar "iPhone 17 Pro" override --time 9:41 --dataNetwork wifi \
   --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 \
   --batteryState charged --batteryLevel 100
 xcodebuild test -project DPSCalculator.xcodeproj -scheme DPSCalculator \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -only-testing:DPSCalculatorUITests/AppStoreScreenshotTests -resultBundlePath build/appstore.xcresult
 xcrun xcresulttool export attachments --path build/appstore.xcresult --output-path build/appstore
 ```
