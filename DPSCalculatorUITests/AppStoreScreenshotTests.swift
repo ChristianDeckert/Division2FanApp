@@ -47,12 +47,16 @@ final class AppStoreScreenshotTests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 1).tap()
         let search = app.searchFields.firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 5))
+        let sheetBar = app.navigationBars[labels.modifiers]
+        for _ in 0..<3 where sheetBar.frame.minY > app.frame.height * 0.2 {
+            sheetBar.swipeUp()
+            sleep(1)
+        }
         enableModifier(named: "Glass Cannon", app: app, search: search)
         enableModifier(named: "Vigilance", app: app, search: search)
         let closeLabels = NSPredicate(format: "label ==[c] %@ OR label ==[c] %@ OR label == %@", "close", "cancel", "Schließen")
         let closeSearch = app.buttons.matching(closeLabels).firstMatch
         if closeSearch.exists { closeSearch.tap() }
-        let sheetBar = app.navigationBars[labels.modifiers]
         for _ in 0..<3 where sheetBar.frame.minY > app.frame.height * 0.2 {
             sheetBar.swipeUp()
             sleep(1)
@@ -102,12 +106,18 @@ final class AppStoreScreenshotTests: XCTestCase {
     @MainActor
     private func enableModifier(named name: String, app: XCUIApplication, search: XCUIElement) {
         search.tap()
+        // An empty search field reports its placeholder as its value.
         let current = (search.value as? String) ?? ""
-        search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count) + name)
-        let toggle = app.switches.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
-        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
-        // SwiftUI toggles in a List only flip when the switch itself is hit, not the label.
-        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+        let typed = current == (search.placeholderValue ?? "") ? 0 : current.count
+        search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: typed) + name)
+        let row = app.switches.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        // Tap the switch control itself: XCUITest scrolls it clear of the keyboard and search
+        // field first, and a List row only flips when the control is hit, not the label.
+        let control = row.switches.firstMatch
+        if control.exists { control.tap() } else { row.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap() }
+        let switchedOn = expectation(for: NSPredicate(format: "value == '1'"), evaluatedWith: row)
+        wait(for: [switchedOn], timeout: 3)
     }
 
     @MainActor
