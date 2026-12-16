@@ -1,3 +1,4 @@
+import OSLog
 import SwiftUI
 import WebKit
 
@@ -94,6 +95,7 @@ private struct WebPageView: UIViewRepresentable {
 
     final class Coordinator: NSObject, WKNavigationDelegate {
         var phase: Binding<WebPagePhase>
+        private let logger = Logger(subsystem: "com.christiandeckertapps.dpscalculator", category: "map")
 
         init(phase: Binding<WebPagePhase>) {
             self.phase = phase
@@ -104,19 +106,34 @@ private struct WebPageView: UIViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: any Error) {
-            phase.wrappedValue = .failed(error.localizedDescription)
+            fail(error.localizedDescription, error: error)
         }
 
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!,
                      withError error: any Error) {
-            phase.wrappedValue = .failed(error.localizedDescription)
+            fail(error.localizedDescription, error: error)
+        }
+
+        private func fail(_ message: String, error: (any Error)?) {
+            if let error = error as NSError? {
+                // -999: a newer navigation replaced this one. WebKit 102: our own policy cancel
+                // below, which already reported the precise HTTP failure.
+                if error.domain == NSURLErrorDomain, error.code == NSURLErrorCancelled { return }
+                if error.domain == "WebKitErrorDomain", error.code == 102 { return }
+            }
+            // Once the map is up, a failing link inside the site keeps the map on screen.
+            guard phase.wrappedValue != .loaded else {
+                logger.error("Map navigation failed after load: \(message, privacy: .public)")
+                return
+            }
+            phase.wrappedValue = .failed(message)
         }
 
         func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse) async
             -> WKNavigationResponsePolicy {
             if let response = navigationResponse.response as? HTTPURLResponse,
                navigationResponse.isForMainFrame, response.statusCode >= 400 {
-                phase.wrappedValue = .failed(HTTPURLResponse.localizedString(forStatusCode: response.statusCode))
+                fail(HTTPURLResponse.localizedString(forStatusCode: response.statusCode), error: nil)
                 return .cancel
             }
             return .allow

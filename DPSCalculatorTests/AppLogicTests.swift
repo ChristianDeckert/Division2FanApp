@@ -139,3 +139,49 @@ struct LaunchRevealTests {
         #expect(launchReveal.isRevealed)
     }
 }
+
+@Suite("Modifier selection rules")
+struct ModifierSelectionRuleTests {
+    let catalog: ModifierCatalog
+
+    init() throws {
+        catalog = try ModifierCatalog.bundled()
+    }
+
+    @Test func upgradingAMaxedGearSetKeepsItMaxed() throws {
+        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+        let striker = try #require(catalog.definition(id: "strikers-gamble"))
+        store.setActive(true, modifier: striker)
+        let fourPiece = try #require(store.report)[.mixed].sustainedDPS
+        store.setVariant("chest", for: striker)
+        #expect(store.selection(for: striker)?.stacks == 200)
+        #expect(try #require(store.report)[.mixed].sustainedDPS > fourPiece)
+    }
+
+    @Test func partialStacksAreKeptWhenSwitchingVariant() throws {
+        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+        let optimist = try #require(catalog.definition(id: "optimist"))
+        store.setActive(true, modifier: optimist)
+        #expect(store.selection(for: optimist)?.stacks == 5)
+        store.setVariant("perfect", for: optimist)
+        #expect(store.selection(for: optimist)?.stacks == 5)
+    }
+
+    @Test func modifiersForAnotherWeaponClassAreLeftOut() throws {
+        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+        let plainSMG = try {
+            let probe = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+            probe.applyPreset(.submachineGun)
+            return try #require(probe.report)[.mixed].sustainedDPS
+        }()
+        let strega = try #require(catalog.definition(id: "strega"))
+        store.setActive(true, modifier: strega)
+        store.applyPreset(.submachineGun)
+        #expect(store.isActive(strega))
+        #expect(!store.isApplicable(strega))
+        #expect(store.dpsGain(of: strega) == nil)
+        #expect(try #require(store.report)[.mixed].sustainedDPS == plainSMG)
+        store.applyPreset(.assaultRifle)
+        #expect((store.dpsGain(of: strega) ?? 0) > 0)
+    }
+}

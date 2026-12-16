@@ -821,6 +821,16 @@
         }
       }
     },
+    "Must be at least %lld.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muss mindestens %lld sein."
+          }
+        }
+      }
+    },
     "Must be between %lld and %lld.": {
       "localizations": {
         "de": {
@@ -847,6 +857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nächstes Feld"
+          }
+        }
+      }
+    },
+    "Not active for %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht aktiv für %@"
           }
         }
       }

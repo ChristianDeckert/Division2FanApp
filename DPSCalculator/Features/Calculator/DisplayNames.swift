@@ -89,6 +89,8 @@ extension InputIssue.Problem {
     var message: LocalizedStringResource {
         switch self {
         case .mustBePositive: "Must be greater than 0."
+        case let .outOfRange(range) where range.upperBound >= Double(Int.max):
+            "Must be at least \(Int(range.lowerBound))."
         case let .outOfRange(range): "Must be between \(Int(range.lowerBound)) and \(Int(range.upperBound))."
         case .notANumber: "Enter a number."
         }

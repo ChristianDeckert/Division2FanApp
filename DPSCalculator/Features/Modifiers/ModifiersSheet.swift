@@ -147,7 +147,15 @@ struct ModifierRow: View {
                     Text(verbatim: modifier.summary)
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.hudTextSecondary)
-                    if let gain = store.dpsGain(of: modifier) {
+                    if !store.isApplicable(modifier) {
+                        Label {
+                            Text("Not active for \(store.input.weaponClass.title)")
+                        } icon: {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                        }
+                        .font(.hudCaption)
+                        .foregroundStyle(Color.hudWarning)
+                    } else if let gain = store.dpsGain(of: modifier) {
                         Text("\(gain.percentChangeText) DPS")
                             .font(.hudSmallValue)
                             .foregroundStyle(store.isActive(modifier) ? Color.shdOrange : Color.hudTextPrimary)

@@ -96,8 +96,19 @@ final class CalculatorStore {
     func setVariant(_ variantID: String, for modifier: ModifierDefinition) {
         guard let index = selections.firstIndex(where: { $0.modifierID == modifier.id }),
               let variant = modifier.variant(id: variantID) else { return }
-        selections[index].variantID = variantID
-        selections[index].stacks = min(selections[index].stacks, variant.maxStacks)
+        var selection = selections[index]
+        let previousMaximum = modifier.variant(id: selection.variantID)?.maxStacks ?? variant.maxStacks
+        // A maxed-out 4-piece should become a maxed-out "+ chest", or the upgrade adds nothing.
+        let wasAtMaximum = selection.stacks >= previousMaximum
+        selection.variantID = variantID
+        selection.stacks = wasAtMaximum ? variant.maxStacks : min(selection.stacks, variant.maxStacks)
+        selections[index] = selection
+    }
+
+    /// Selections for another weapon class stay selected (switching back restores them) but
+    /// are left out of the calculation.
+    func isApplicable(_ modifier: ModifierDefinition) -> Bool {
+        modifier.applies(to: input.weaponClass)
     }
 
     func setStacks(_ stacks: Int, for modifier: ModifierDefinition) {
@@ -112,7 +123,7 @@ final class CalculatorStore {
     /// Relative change of the selected target's sustained DPS if `modifier` were switched on
     /// (or, when already on, how much it currently contributes).
     func dpsGain(of modifier: ModifierDefinition) -> Double? {
-        guard case let .report(current) = outcome else { return nil }
+        guard case let .report(current) = outcome, isApplicable(modifier) else { return nil }
         let others = activeModifiers.filter { $0.definition.id != modifier.id }
         do {
             let without: DamageReport
@@ -164,7 +175,7 @@ final class CalculatorStore {
     }
 
     private func recompute() {
-        activeModifiers = catalog.resolve(selections).active
+        activeModifiers = catalog.resolve(selections).active.filter { $0.definition.applies(to: input.weaponClass) }
         do {
             outcome = .report(try DamageEngine.evaluate(input, modifiers: activeModifiers, options: options))
         } catch {
