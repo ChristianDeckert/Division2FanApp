@@ -27,6 +27,9 @@ final class UserDefaultsCalculatorStateStore: CalculatorStateStore {
     /// Builds 11 and 12 saved here. Migrated into build A as long as there is no v2 document, and
     /// left in place so an older build still finds its state.
     static let legacyKey = "calculatorState.v1"
+    /// A document that could not be read is copied here before `load()` throws, so saving the
+    /// reset state can't destroy builds that, for example, a newer app version wrote.
+    static let unreadableKey = "calculatorBuilds.v2.unreadable"
 
     private struct VersionProbe: Decodable {
         let version: Int
@@ -41,9 +44,16 @@ final class UserDefaultsCalculatorStateStore: CalculatorStateStore {
     func load() throws -> BuildsDocument? {
         let decoder = JSONDecoder()
         if let data = defaults.data(forKey: Self.key) {
-            let version = try decoder.decode(VersionProbe.self, from: data).version
-            guard version == BuildsDocument.currentVersion else { throw UnsupportedStateVersionError(version: version) }
-            return try decoder.decode(BuildsDocument.self, from: data)
+            do {
+                let version = try decoder.decode(VersionProbe.self, from: data).version
+                guard version == BuildsDocument.currentVersion else {
+                    throw UnsupportedStateVersionError(version: version)
+                }
+                return try decoder.decode(BuildsDocument.self, from: data)
+            } catch {
+                defaults.set(data, forKey: Self.unreadableKey)
+                throw error
+            }
         }
         guard let legacyData = defaults.data(forKey: Self.legacyKey) else { return nil }
         let legacy = try decoder.decode(CalculatorState.self, from: legacyData)

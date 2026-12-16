@@ -272,6 +272,21 @@ struct BuildSlotTests {
         #expect(makeStore(UserDefaultsCalculatorStateStore(defaults: defaults)).restoreNotice?.stateWasReset == true)
     }
 
+    @Test func unreadableDocumentIsKeptWhenTheResetStateIsSaved() throws {
+        let suite = "BuildSlotTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let newer = Data(#"{"version":3,"slots":[]}"#.utf8)
+        defaults.set(newer, forKey: UserDefaultsCalculatorStateStore.key)
+
+        let store = makeStore(UserDefaultsCalculatorStateStore(defaults: defaults))
+        store.rename(.a, to: "After reset")
+        store.saveNow()
+
+        #expect(defaults.data(forKey: UserDefaultsCalculatorStateStore.key) != newer)
+        #expect(defaults.data(forKey: UserDefaultsCalculatorStateStore.unreadableKey) == newer)
+    }
+
     @Test func everySavedBuildIsCleanedUpOnLaunch() {
         var withUnknownModifier = Build.example
         withUnknownModifier.selections = [ModifierSelection(modifierID: "removed-talent", variantID: "normal", stacks: 1)]
