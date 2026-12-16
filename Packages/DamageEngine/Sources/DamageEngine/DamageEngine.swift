@@ -80,7 +80,7 @@ private struct Evaluation {
             twd: input.totalWeaponDamage + sum(.totalWeaponDamage, for: hit)
         )
         let amplified = amplifiedFactor(effectValues(.amplified, where: hit.satisfies))
-        let critDamage = input.critDamage + sum(.critDamage, for: hit)
+        let critDamage = input.critDamage + sum(.critDamage, for: hit) + options.eventBonus(.critDamage)
         let headshotDamage = input.headshotDamage + sum(.headshotDamage, for: hit)
         let precision = 1 + (hit.isCrit ? critDamage : 0) / 100 + (hit.isHeadshot ? headshotDamage : 0) / 100
         let layer = switch hit.layer {
@@ -93,12 +93,17 @@ private struct Evaluation {
         return input.weaponDamage * factors.weapon * factors.total * amplified * precision * layer * cover
     }
 
-    var uncappedCritChance: Double { input.critChance + alwaysSum(.critChance) }
+    var uncappedCritChance: Double { input.critChance + alwaysSum(.critChance) + options.eventBonus(.critChance) }
     var critChance: Double { min(uncappedCritChance, options.critChanceCap) / 100 }
     var headshotRate: Double { input.headshotRate / 100 }
     var rpm: Double { input.rpm * (1 + alwaysSum(.rateOfFire) / 100) }
-    var magazineSize: Double { input.magazineSize * (1 + alwaysSum(.magazineSize) / 100) }
-    var reloadSeconds: Double { input.reloadSeconds / (1 + alwaysSum(.reloadSpeed) / 100) }
+    var magazineSize: Double {
+        input.magazineSize * (1 + (alwaysSum(.magazineSize) + options.eventBonus(.magazineSize)) / 100)
+    }
+
+    var reloadSeconds: Double {
+        input.reloadSeconds / (1 + (alwaysSum(.reloadSpeed) + options.eventBonus(.reloadSpeed)) / 100)
+    }
 
     func result(layer: Layer, isOutOfCover: Bool) -> TargetResult {
         func hit(crit: Bool, head: Bool) -> Double {

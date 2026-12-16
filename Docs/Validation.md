@@ -6,21 +6,29 @@ difference must be explained here. djtickle is in beta and cites no sources, so 
 sanity check, not proof. The scenarios also live in code:
 `Packages/DamageEngine/Tests/DamageEngineTests/ValidationScenarioTests.swift`.
 
-**Status: our values recorded; djtickle values pending.** djtickle renders its results with
-JavaScript, so the comparison needs a real browser (manual entry, or a browser-automation run).
+**Status: done on 2026-12-16 against djtickle v473 ("Red Horizon, Year 8, Season 3").** All
+scenarios match within ±0.5 % (plus djtickle's display rounding above 1M). S3 matches since the
+Redline toggle was aligned with djtickle (see below). `ValidationScenarioTests` asserts every
+value.
 
-## How to run a scenario
+## How a scenario was run
 
-1. Open https://djtickle.com/calculator. Note the calculator version (v469 when this was written).
-2. Weapon: any gun of the scenario's class. Enter the scenario's values in the Weapon Stats
-   fields — Weapon Damage, Crit Chance, Crit Damage, Headshot Damage, Armor Damage, Health
-   Damage, RPM, Mag Size, Reload Time — and the out-of-cover value.
-3. Set accuracy to 100 % and the headshot rate to the scenario's value. No gear set, talent or
-   exotic unless the scenario lists one.
-4. Read "Damage per hit vs Armor / vs Health", Burst DPS and Sustain DPS.
-5. Use "Copy build link" and paste the link into the table.
-6. Put djtickle's numbers into `ValidationScenario.all` (`djtickle:` field). The test then
-   asserts ±0.5 %.
+djtickle computes on its server behind a Cloudflare bot check, so the scenarios were run in a
+normal Chrome session (driven with the Claude in Chrome extension), not headless.
+
+1. Open https://djtickle.com/calculator and note the calculator version.
+2. Pick the weapon class and a gun of that class (ACR, Adrestia for the MMR, ACS-12 for the
+   shotgun, Black Market M60 E6 for the LMG). Every stat is entered directly, so the gun choice
+   doesn't matter.
+3. Fill the Weapon Stats fields: Weapon Damage, Crit Chance, Crit Damage, Headshot Damage, Armor
+   Damage, Health Damage, Reload Time, Mag Size, RPM. No talents, sets or exotics unless listed.
+4. Untick "Target is out of cover" for in-cover targets. djtickle takes out-of-cover damage only
+   from the gun attribute, Fox's Prayer or the extra "OOC %" field; S6 uses the extra field.
+5. Set accuracy to 100 % and the headshot rate to the scenario's value.
+6. Read "Damage per hit vs Armor / vs Health" (body shot), Burst DPS and Sustain DPS.
+7. Put the numbers into `ValidationScenario.all`; the test asserts ±0.5 %.
+
+djtickle shows values of 1M and more rounded to 0.01M ("1.30M"); the test allows for that.
 
 ## Classifying a mismatch
 
@@ -38,20 +46,38 @@ Shared AR build (`baseAR`): weapon damage 80,000 · 650 RPM · 30 rounds · 1.91
 chance 30 % · crit damage 80 % · headshot damage 110 % · damage to armor 6 % · damage to health
 21 % · out of cover 10 % · headshot rate 0 %.
 
-| # | Build | Target | Ours: hit vs armor | Ours: hit vs health | Ours: burst | Ours: sustained | djtickle | Link |
-|---|---|---|---|---|---|---|---|---|
-| S1 | baseAR | health, in cover | 84,800 | 96,800 | 1,300,347 | 769,562 | pending | — |
-| S2 | baseAR, crit chance 70 % (capped at 60) | health, in cover | 84,800 | 96,800 | 1,552,027 | 918,510 | pending | — |
-| S3 | S2 + Redline (cap 85 %) | health, in cover | 84,800 | 96,800 | 1,635,920 | 968,159 | pending | — |
-| S4 | MMR 400,000 · 60 RPM · 7 rounds · 3.98 s · CHC 20 · CHD 60 · HSD 171 · DtA 6 · 100 % headshots | armor, in cover | 424,000 | 400,000 | 1,199,920 | 764,976 | pending | — |
-| S5 | Shotgun 150,000 · 160 RPM · 7 rounds · 3.34 s · CHC 15 · CHD 50 · HSD 45 · DtA 18 | armor, in cover | 177,000 | 150,000 | 507,400 | 223,290 | pending | — |
-| S6 | LMG 70,000 · 700 RPM · 100 rounds · 3.85 s · CHC 25 · CHD 60 · HSD 65 · DtA 6 · DtTOC 22 | health, out of cover | 90,524 | 85,400 | 1,145,783 | 790,650 | pending | — |
-| S7 | baseAR + Vigilance + Composure | health, in cover | 118,720 | 135,520 | 1,820,485 | 1,077,387 | pending | — |
-| S8 | baseAR + Glass Cannon + Spotter | health, in cover | 121,900 | 139,150 | 1,869,248 | 1,106,246 | pending | — |
-| S9 | baseAR + Striker's Gamble 100 stacks | health, in cover | 139,920 | 159,720 | 2,145,572 | 1,269,778 | pending | — |
-| S10a | baseAR | health, in cover | — | — | 1,300,347 | 769,562 | pending | — |
-| S10b | baseAR, 45 rounds, 2.5 s | health, in cover | — | — | 1,300,347 | 811,777 | pending | — |
-| S10c | baseAR, 60 rounds, 3.5 s | health, in cover | — | — | 1,300,347 | 796,808 | pending | — |
+| # | Build | Target | Hit vs armor (ours / djtickle) | Hit vs health | Burst DPS | Sustained DPS | Result |
+|---|---|---|---|---|---|---|---|
+| S1 | baseAR | health, in cover | 84,800 / 84,800 | 96,800 / 96,800 | 1,300,347 / 1.30M | 769,562 / 769,562 | match |
+| S2 | baseAR, crit chance 70 % (capped at 60) | health, in cover | 84,800 / 84,800 | 96,800 / 96,800 | 1,552,027 / 1.55M | 918,510 / 918,510 | match |
+| S3 | S2 + Redline overdrive | health, in cover | 84,800 / 84,800 | 96,800 / 96,800 | 2,207,443 / 2.21M | 1,531,434 / 1.53M | match (after alignment) |
+| S4 | MMR 400,000 · 60 RPM · 7 rounds · 3.98 s · CHC 20 · CHD 60 · HSD 171 · DtA 6 · 100 % headshots | armor, in cover | 424,000 / 424,000 | 400,000 / 400,000 | 1,199,920 / 1.20M | 764,976 / 764,976 | match |
+| S5 | Shotgun 150,000 · 160 RPM · 7 rounds · 3.34 s · CHC 15 · CHD 50 · HSD 45 · DtA 18 | armor, in cover | 177,000 / 177,000 | 150,000 / 150,000 | 507,400 / 507,400 | 223,290 / 223,290 | match |
+| S6 | LMG 70,000 · 700 RPM · 100 rounds · 3.85 s · CHC 25 · CHD 60 · HSD 65 · DtA 6 · DtTOC 22 | health, out of cover | 90,524 / 90,524 | 85,400 / 85,400 | 1,145,783 / 1.15M | 790,650 / 790,650 | match |
+| S7 | baseAR + Vigilance + Composure ¹ | health, in cover | 118,720 / 118,720 | 135,520 / 135,520 | 1,820,485 / 1.82M | 1,077,387 / 1.08M | match |
+| S8 | baseAR + Glass Cannon + Spotter ² | health, in cover | 121,900 / 121,900 | 139,150 / 139,150 | 1,869,248 / 1.87M | 1,106,246 / 1.11M | match |
+| S9 | baseAR + Striker's Gamble 100 stacks | health, in cover | 139,920 / 139,920 | 159,720 / 159,720 | 2,145,572 / 2.15M | 1,269,778 / 1.27M | match |
+| S10a | baseAR | health, in cover | — | — | 1,300,347 / 1.30M | 769,562 / 769,562 | match |
+| S10b | baseAR, 45 rounds, 2.5 s | health, in cover | — | — | 1,300,347 / 1.30M | 811,777 / 811,777 | match |
+| S10c | baseAR, 60 rounds, 3.5 s | health, in cover | — | — | 1,300,347 / 1.30M | 796,808 / 796,808 | match |
+
+¹ Vigilance and Composure are both backpack talents, so djtickle offers only one: S7 used
+Vigilance plus 15 % in its extra "Total WD %" field. ² Glass Cannon and Spotter are both chest
+talents: S8 used Glass Cannon plus 15 % in the extra "Amplified %" field.
+
+Also confirmed: crit headshots are `body × (1 + CHD + HSD)` in djtickle too (S1 crit head
+280,720 = 96,800 × 2.9), and Striker's Gamble at 100 stacks is a ×1.65 factor in both.
+
+### S3: Redline
+
+djtickle's Redline option applies the whole event: +25 % crit chance, +50 % crit damage, +25 %
+magazine size and +25 % reload speed, and the 85 % cap. Our toggle originally only raised the
+cap (1,635,920 burst / 968,159 sustained). With the bonuses entered by hand our engine already
+reproduced djtickle's numbers, so the formula agreed; the toggle now applies the event bonuses
+the same way, and stats are entered without them.
+
+S7 does not settle whether total weapon damage is its own multiplier: with "weapon damage bonus
+on card" at 0, both models give ×1.40.
 
 "Hit vs armor/health" is a body shot without crit, matching djtickle's per-hit display. S5 shows
 the full shell; djtickle also shows a single pellet in brackets.

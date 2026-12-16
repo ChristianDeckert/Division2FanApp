@@ -174,6 +174,15 @@ public struct ModelOptions: Codable, Sendable, Hashable {
     public static let standardCritChanceCap: Double = 60
     public static let redlineCritChanceCap: Double = 85
 
+    /// The Redline overdrive event's bonuses. Like djtickle's calculator, they are applied on
+    /// top of the entered stats, so stats are entered without them.
+    public static let redlineBonuses: [Bucket: Double] = [
+        .critChance: 25,
+        .critDamage: 50,
+        .magazineSize: 25,
+        .reloadSpeed: 25,
+    ]
+
     public var redlineOverdrive: Bool
     /// Most community sources multiply total weapon damage separately; some fold it into the
     /// weapon damage pool. Kept switchable until the game settles it.
@@ -186,5 +195,9 @@ public struct ModelOptions: Codable, Sendable, Hashable {
 
     public var critChanceCap: Double {
         redlineOverdrive ? Self.redlineCritChanceCap : Self.standardCritChanceCap
+    }
+
+    func eventBonus(_ bucket: Bucket) -> Double {
+        redlineOverdrive ? Self.redlineBonuses[bucket, default: 0] : 0
     }
 }

@@ -14,6 +14,10 @@ struct ModifiersSheet: View {
         }
     }
 
+    private var isSearching: Bool {
+        !searchText.trimmingCharacters(in: .whitespaces).isEmpty
+    }
+
     private var active: [ModifierDefinition] {
         matching.filter(store.isActive)
     }
@@ -26,25 +30,29 @@ struct ModifiersSheet: View {
         @Bindable var store = store
         NavigationStack {
             List {
-                Section {
-                    Toggle(isOn: $store.options.redlineOverdrive) {
-                        Text("Redline overdrive")
-                            .font(.hudBody)
-                        Text("Raises the crit chance cap from 60\u{00A0}% to 85\u{00A0}%.")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(Color.hudTextSecondary)
+                // Hidden while searching: on small screens the tall settings would push the
+                // results behind the keyboard and search field.
+                if !isSearching {
+                    Section {
+                        Toggle(isOn: $store.options.redlineOverdrive) {
+                            Text("Redline overdrive")
+                                .font(.hudBody)
+                            Text("Adds the event bonuses: +25\u{00A0}% crit chance, +50\u{00A0}% crit damage, +25\u{00A0}% magazine size and reload speed, crit chance cap 85\u{00A0}%. Enter your stats without them.")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(Color.hudTextSecondary)
+                        }
+                        Toggle(isOn: $store.options.totalWeaponDamageIsSeparateMultiplier) {
+                            Text("Total weapon damage as its own multiplier")
+                                .font(.hudBody)
+                            Text("Most community sources say yes; some calculators add it to the weapon damage pool.")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(Color.hudTextSecondary)
+                        }
+                    } header: {
+                        SheetSectionHeader(title: "Model")
                     }
-                    Toggle(isOn: $store.options.totalWeaponDamageIsSeparateMultiplier) {
-                        Text("Total weapon damage as its own multiplier")
-                            .font(.hudBody)
-                        Text("Most community sources say yes; some calculators add it to the weapon damage pool.")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(Color.hudTextSecondary)
-                    }
-                } header: {
-                    SheetSectionHeader(title: "Model")
+                    .listRowBackground(Color.white.opacity(0.06))
                 }
-                .listRowBackground(Color.white.opacity(0.06))
 
                 if !active.isEmpty {
                     Section {

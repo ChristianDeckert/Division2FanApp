@@ -73,12 +73,19 @@ struct CritCapTests {
         #expect(report.critChanceIsCapped)
     }
 
-    @Test func redlineRaisesCapToEightyFive() throws {
+    @Test func redlineAddsTheEventBonusesAndRaisesTheCap() throws {
         var input = base
-        input.critChance = 70
+        input.critChance = 50
         let redline = ModelOptions(redlineOverdrive: true)
-        #expect(try DamageEngine.evaluate(input, options: redline).effectiveCritChance == 70)
-        input.critChance = 95
+        let report = try DamageEngine.evaluate(input, options: redline)
+        // 50 + 25 event bonus = 75, under the raised cap of 85
+        #expect(report.effectiveCritChance == 75)
+        #expect(report.critChanceCap == 85)
+        // crit damage 50 + 50 event bonus
+        #expect(isClose(report[.healthInCover].critBody, 1200 * 2.0))
+        #expect(isClose(report.effectiveMagazineSize, 37.5))
+        #expect(isClose(report.effectiveReloadSeconds, 1.6))
+        input.critChance = 70
         #expect(try DamageEngine.evaluate(input, options: redline).effectiveCritChance == 85)
     }
 
