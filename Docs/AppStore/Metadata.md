@@ -1,4 +1,4 @@
-# App Store metadata — DPS Calculator 1.1.0 (12)
+# App Store metadata — DPS Calculator 1.1.0 (13)
 
 Bundle ID `com.christiandeckertapps.dpscalculator` · App Store ID 1456609348 · previous release
 1.0.5 (10) · iPhone · iOS 18.0+ · English, German.
@@ -32,7 +32,7 @@ Notes before submitting:
 **Promotional text** (170):
 
 ```
-Rebuilt for Year 8: the current damage formula, 69 talents, gear sets and exotics, and a breakdown that shows exactly where your DPS comes from.
+Rebuilt for Year 8: the current damage formula, 70 talents, gear sets and exotics, and a breakdown that shows exactly where your DPS comes from.
 ```
 
 **Keywords** (100):
@@ -50,15 +50,18 @@ UP TO DATE WITH THE CURRENT GAME
 The calculator uses the community damage model for Tom Clancy's The Division 2, Year 8 (Red Horizon): an additive weapon damage pool, total weapon damage and every amplified bonus as their own multipliers, critical and headshot damage adding together, and damage to armor or to health per hit. The crit chance cap of 60 % — 85 % during the Redline overdrive — is applied automatically.
 
 TALENTS, GEAR SETS AND EXOTICS
-Switch on 69 combat effects — Glass Cannon, Vigilance, Striker's Battlegear, Heartbreaker, Hunter's Fury, Aces & Eights, Coyote's Mask, Lady Death and many more. Set stacks, pick Perfect variants or chest and backpack upgrades, and see right away how much each one adds to your DPS.
+Switch on 70 combat effects — Glass Cannon, Vigilance, Striker's Battlegear, Heartbreaker, Hunter's Fury, Aces & Eights, Coyote's Mask, Lady Death and many more. Set stacks, pick Perfect variants or chest and backpack upgrades, and see right away how much each one adds to your DPS. Like in the game, each gear slot holds one talent.
 
 SEE WHERE THE NUMBER COMES FROM
 "Why this number" lists every multiplier, from weapon damage to crits and headshots. Compare all targets at a glance, or use the Mixed fight view with your own headshot rate, armor share and time out of cover.
 
 MADE FOR PLAYERS
+• Scan your Weapon Stats page with the camera or from a screenshot, and check every value before it is applied
 • Enter values exactly as the game shows them — in English or German number format
-• Weapon class presets for rate of fire, magazine and reload
-• Your build is saved automatically
+• Pick your gun from 292 weapons to fill rate of fire, magazine and reload
+• Four build slots to compare side by side, share as a link, or import from a djtickle calculator link
+• DPS over time: watch stacking talents build up and reloads dip
+• Accuracy, full-magazine damage, and the Redline, Deadeye and Vanguard overdrive events
 • Map of Washington DC
 • Every formula source linked in the app
 • Bold, high-contrast design over atmospheric gameplay videos, with Dynamic Type, VoiceOver and Reduce Motion support
@@ -72,9 +75,14 @@ DPS Calculator is a free fan project and open source. It is not affiliated with 
 DPS Calculator has been rebuilt from the ground up.
 
 • Current damage model (Year 8, Red Horizon): crit and headshot damage add up, damage to armor and to health apply per hit, total weapon damage and amplified damage are separate multipliers. "Damage to elites" no longer exists in the game and was removed.
-• 69 talents, gear sets, exotics and augments to switch on — with stacks, Perfect variants and chest/backpack upgrades — and the DPS gain of each.
-• Sustained and burst DPS, all hit types, all targets at a glance and a breakdown of every multiplier.
-• Weapon class presets, English and German number entry, and your build is saved.
+• 70 talents, gear sets, exotics and augments to switch on — with stacks, Perfect variants and chest/backpack upgrades — and the DPS gain of each. Each gear slot holds one talent, like in the game.
+• Scan your Weapon Stats page with the camera or from a screenshot. You check every value before it is applied.
+• Four build slots: compare them side by side, share a build as a link, or import a djtickle calculator link.
+• Pick your gun from 292 weapons to fill rate of fire, magazine and reload.
+• DPS over time shows stacking talents building up and every reload.
+• Sustained and burst DPS, all hit types, damage per full magazine, all targets at a glance and a breakdown of every multiplier.
+• Accuracy, and the Redline, Deadeye and Vanguard overdrive events.
+• English and German number entry, and your builds are saved.
 • New look: bold, high-contrast panels over the gameplay videos, Liquid Glass on iOS 26.
 • New Intel page with every formula source.
 
@@ -92,7 +100,7 @@ Requires iOS 18 or later.
 **Werbetext** (170):
 
 ```
-Neu gebaut für Jahr 8: aktuelle Schadensformel, 69 Talente, Ausrüstungssets und Exotics und eine Aufschlüsselung, woher dein DPS kommt.
+Neu gebaut für Jahr 8: aktuelle Schadensformel, 70 Talente, Ausrüstungssets und Exotics und eine Aufschlüsselung, woher dein DPS kommt.
 ```
 
 **Schlüsselwörter** (100):
@@ -110,15 +118,18 @@ AUF DEM STAND DES AKTUELLEN SPIELS
 Der Rechner nutzt das Community-Schadensmodell für Tom Clancy's The Division 2, Jahr 8 (Red Horizon): ein additiver Waffenschaden-Pool, Gesamtwaffenschaden und jeder verstärkte Bonus als eigener Multiplikator, kritischer und Kopfschussschaden addieren sich, und pro Treffer zählt Schaden an Rüstung oder an Gesundheit. Die Obergrenze der krit. Trefferchance von 60 % – 85 % während des Redline-Overdrives – wird automatisch berücksichtigt.
 
 TALENTE, AUSRÜSTUNGSSETS UND EXOTICS
-Schalte 69 Kampfeffekte ein – Glass Cannon, Vigilance, Striker's Battlegear, Heartbreaker, Hunter's Fury, Aces & Eights, Coyote's Mask, Lady Death und viele mehr. Stelle Stapel ein, wähle Perfect-Varianten oder Brust- und Rucksack-Upgrades und sieh sofort, wie viel jeder Effekt zu deinem DPS beiträgt.
+Schalte 70 Kampfeffekte ein – Glass Cannon, Vigilance, Striker's Battlegear, Heartbreaker, Hunter's Fury, Aces & Eights, Coyote's Mask, Lady Death und viele mehr. Stelle Stapel ein, wähle Perfect-Varianten oder Brust- und Rucksack-Upgrades und sieh sofort, wie viel jeder Effekt zu deinem DPS beiträgt. Wie im Spiel trägt jeder Ausrüstungsplatz ein Talent.
 
 SIEH, WIE DIE ZAHL ENTSTEHT
 „Wie die Zahl entsteht“ zeigt jeden Multiplikator, vom Waffenschaden bis zu Krits und Kopfschüssen. Vergleiche alle Ziele auf einen Blick oder nutze den gemischten Kampf mit deiner Kopfschussquote, deinem Rüstungsanteil und der Zeit außerhalb der Deckung.
 
 FÜR SPIELERINNEN UND SPIELER GEMACHT
+• Waffenwerte-Seite mit der Kamera oder aus einem Screenshot scannen und jeden Wert vor dem Übernehmen prüfen
 • Werte genau so eingeben, wie das Spiel sie zeigt – im deutschen oder englischen Zahlenformat
-• Voreinstellungen je Waffenklasse für Feuerrate, Magazin und Nachladezeit
-• Dein Build wird automatisch gespeichert
+• Waffe aus 292 Modellen wählen, um Feuerrate, Magazin und Nachladezeit auszufüllen
+• Vier Build-Plätze zum direkten Vergleich, als Link teilen oder aus einem djtickle-Rechner-Link importieren
+• DPS im Zeitverlauf: sieh, wie sich Stapel-Talente aufbauen und wo das Nachladen einbricht
+• Trefferquote, Schaden pro volles Magazin und die Overdrive-Events Redline, Deadeye und Vanguard
 • Karte von Washington DC
 • Alle Quellen der Formel direkt in der App verlinkt
 • Kräftiges Design mit hohem Kontrast über stimmungsvollen Gameplay-Videos, mit Unterstützung für Dynamische Schrift, VoiceOver und „Bewegung reduzieren“
@@ -132,9 +143,14 @@ DPS Calculator ist ein kostenloses Fanprojekt und Open Source. Es steht in keine
 DPS Calculator wurde von Grund auf neu gebaut.
 
 • Aktuelles Schadensmodell (Jahr 8, Red Horizon): Krit- und Kopfschussschaden addieren sich, Schaden an Rüstung und an Gesundheit gelten pro Treffer, Gesamtwaffenschaden und verstärkter Schaden sind eigene Multiplikatoren. „Schaden gegen Elitegegner“ gibt es im Spiel nicht mehr und wurde entfernt.
-• 69 Talente, Ausrüstungssets, Exotics und Augments zum Einschalten – mit Stapeln, Perfect-Varianten und Brust-/Rucksack-Upgrades – samt DPS-Gewinn für jeden Effekt.
-• Dauer- und Burst-DPS, alle Trefferarten, alle Ziele auf einen Blick und eine Aufschlüsselung jedes Multiplikators.
-• Voreinstellungen je Waffenklasse, Zahleneingabe im deutschen und englischen Format, und dein Build wird gespeichert.
+• 70 Talente, Ausrüstungssets, Exotics und Augments zum Einschalten – mit Stapeln, Perfect-Varianten und Brust-/Rucksack-Upgrades – samt DPS-Gewinn für jeden Effekt. Wie im Spiel trägt jeder Ausrüstungsplatz ein Talent.
+• Waffenwerte-Seite mit der Kamera oder aus einem Screenshot scannen. Du prüfst jeden Wert, bevor er übernommen wird.
+• Vier Build-Plätze: direkt vergleichen, einen Build als Link teilen oder einen djtickle-Rechner-Link importieren.
+• Waffe aus 292 Modellen wählen, um Feuerrate, Magazin und Nachladezeit auszufüllen.
+• DPS im Zeitverlauf zeigt, wie sich Stapel-Talente aufbauen, und jedes Nachladen.
+• Dauer- und Burst-DPS, alle Trefferarten, Schaden pro volles Magazin, alle Ziele auf einen Blick und eine Aufschlüsselung jedes Multiplikators.
+• Trefferquote und die Overdrive-Events Redline, Deadeye und Vanguard.
+• Zahleneingabe im deutschen und englischen Format, und deine Builds werden gespeichert.
 • Neuer Look: kräftige Panels mit hohem Kontrast über den Gameplay-Videos, Liquid Glass unter iOS 26.
 • Neue Intel-Seite mit allen Quellen der Formel.
 
@@ -177,5 +193,5 @@ The attachments are named `appstore-<lang>-<nn>-<name>`.
 ## App Review notes
 
 ```
-No account or login. The app works offline except for the Map tab, which shows the community website division2map.com, and outbound links. DPS Calculator is a free, open-source fan project for Tom Clancy's The Division 2 (source: https://github.com/ChristianDeckert/Division2FanApp) and is not affiliated with Ubisoft. All values are entered by the user; nothing is collected or transmitted.
+No account or login. The app works offline except for the Map tab, which shows the community website division2map.com, and outbound links. The camera is only used on request to read the in-game Weapon Stats page; text recognition runs on the device and no image is stored or sent. DPS Calculator is a free, open-source fan project for Tom Clancy's The Division 2 (source: https://github.com/ChristianDeckert/Division2FanApp) and is not affiliated with Ubisoft. All values are entered by the user; nothing is collected or transmitted.
 ```
