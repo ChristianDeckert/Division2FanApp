@@ -73,8 +73,9 @@ Also confirmed: crit headshots are `body × (1 + CHD + HSD)` in djtickle too (S1
 djtickle's Redline option applies the whole event: +25 % crit chance, +50 % crit damage, +25 %
 magazine size and +25 % reload speed, and the 85 % cap. Our toggle originally only raised the
 cap (1,635,920 burst / 968,159 sustained). With the bonuses entered by hand our engine already
-reproduced djtickle's numbers, so the formula agreed; the toggle now applies the event bonuses
-the same way, and stats are entered without them.
+reproduced djtickle's numbers, so the formula agreed; the toggle then applied the event bonuses
+the same way, and stats are entered without them. The toggle has since become the Overdrive
+event setting (Redline, Deadeye, Vanguard); S3 uses Redline.
 
 S7 does not settle whether total weapon damage is its own multiplier: with "weapon damage bonus
 on card" at 0, both models give ×1.40.

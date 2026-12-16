@@ -3,6 +3,8 @@ import SwiftUI
 
 struct ShotBreakdownView: View {
     let result: TargetResult
+    let magazineSize: Double
+    let timeToEmptySeconds: Double
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var cells: [(title: LocalizedStringResource, value: Double)] {
@@ -25,8 +27,33 @@ struct ShotBreakdownView: View {
                     HitCell(title: cells[index].title, value: cells[index].value, fraction: cells[index].value / maximum)
                 }
             }
+            Divider().overlay(Color.hudHairline)
+            LazyVGrid(columns: columns, alignment: .leading, spacing: Theme.Spacing.m) {
+                MagazineCell(title: "Full magazine (\(magazineSize.roundsText) rounds)",
+                             value: result.magazineDamage.damageText)
+                MagazineCell(title: "Time to empty", value: timeToEmptySeconds.secondsText)
+            }
         }
         .hudPanel()
+    }
+}
+
+private struct MagazineCell: View {
+    let title: LocalizedStringResource
+    let value: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            Text(title)
+                .font(.hudLabel)
+                .foregroundStyle(Color.hudTextSecondary)
+            Text(value)
+                .font(.hudValue)
+                .foregroundStyle(Color.hudTextPrimary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

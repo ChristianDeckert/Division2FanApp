@@ -48,7 +48,7 @@ struct ValidationScenario: Sendable, CustomTestStringConvertible {
                            target: .healthInCover, djtickle: ref(84800, 96800, 1_550_000, 918_510)),
         ValidationScenario(id: "S3 Redline overdrive",
                            input: with(baseAR) { $0.critChance = 70 }, modifiers: [],
-                           options: ModelOptions(redlineOverdrive: true), target: .healthInCover,
+                           options: ModelOptions(overdrive: .redline), target: .healthInCover,
                            djtickle: ref(84800, 96800, 2_210_000, 1_530_000)),
         ValidationScenario(id: "S4 MMR 100 % headshots",
                            input: DamageInput(weaponClass: .marksmanRifle, weaponDamage: 400_000, rpm: 60,

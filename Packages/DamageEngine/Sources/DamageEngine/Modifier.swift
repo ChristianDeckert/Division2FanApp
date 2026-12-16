@@ -13,12 +13,14 @@ public enum Bucket: String, Codable, Sendable, CaseIterable {
     case rateOfFire
     case magazineSize
     case reloadSpeed
+    /// Chance in percent that a fired bullet puts two rounds back into the magazine (Paradox).
+    case magazineRefillChance
 
     /// Buckets that change how often or how long you fire, not what a single hit deals.
     /// A per-hit condition cannot apply to them.
     public var isPerHit: Bool {
         switch self {
-        case .critChance, .rateOfFire, .magazineSize, .reloadSpeed: false
+        case .critChance, .rateOfFire, .magazineSize, .reloadSpeed, .magazineRefillChance: false
         default: true
         }
     }

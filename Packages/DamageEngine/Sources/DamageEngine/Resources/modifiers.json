@@ -2482,6 +2482,32 @@
       "confidence": "community",
       "stackLabel": "chance in 0.1 % steps",
       "note": "Modeled as the expected value: a p % chance of double damage is ×(1 + p)."
+    },
+    {
+      "id": "paradox",
+      "name": "Paradox augment",
+      "kind": "augment",
+      "summary": "Each bullet has a 1.5–6 % chance to refill 2 rounds.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Prototype",
+          "effects": [
+            {
+              "bucket": "magazineRefillChance",
+              "value": 0.5
+            }
+          ],
+          "maxStacks": 12
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community",
+      "stackLabel": "chance in 0.5 % steps",
+      "note": "Modeled as the expected value: with a p chance to refill 2 rounds, each shot uses 1 − 2p rounds, so the magazine lasts 1 / (1 − 2p) times as many shots."
     }
   ]
 }

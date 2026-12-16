@@ -100,15 +100,56 @@ struct CalculatorStoreTests {
 
         let first = CalculatorStore(catalog: catalog, stateStore: UserDefaultsCalculatorStateStore(defaults: defaults))
         first.input.critChance = 42
+        first.input.accuracy = 75
+        first.options.overdrive = .deadeye
         first.selectedTarget = .armorOutOfCover
         first.setActive(true, modifier: try #require(catalog.definition(id: "vigilance")))
         first.saveNow()
 
         let second = CalculatorStore(catalog: catalog, stateStore: UserDefaultsCalculatorStateStore(defaults: defaults))
         #expect(second.input.critChance == 42)
+        #expect(second.input.accuracy == 75)
+        #expect(second.options.overdrive == .deadeye)
         #expect(second.selectedTarget == .armorOutOfCover)
         #expect(second.selections.map(\.modifierID) == ["vigilance"])
         #expect(second.restoreNotice == nil)
+    }
+
+    @Test func restoresStateSavedByBuild12() throws {
+        let suite = "CalculatorStoreTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let saved = """
+        {"version":1,"input":{"weaponClass":"rifle","weaponDamage":90000,"rpm":320,"magazineSize":20,
+        "reloadSeconds":2.45,"critChance":42,"critDamage":120,"headshotDamage":80,"damageToArmor":6,
+        "damageToHealth":0,"damageToTargetOutOfCover":0,"weaponDamageBonusOnCard":0,"totalWeaponDamage":0,
+        "amplifiedDamage":0,"headshotRate":30,"armorShare":60,"outOfCoverShare":70},
+        "selections":[{"modifierID":"vigilance","variantID":"normal","stacks":1}],
+        "options":{"redlineOverdrive":true,"totalWeaponDamageIsSeparateMultiplier":true},
+        "selectedTarget":"armorOutOfCover"}
+        """
+        defaults.set(Data(saved.utf8), forKey: UserDefaultsCalculatorStateStore.key)
+
+        let store = CalculatorStore(catalog: catalog, stateStore: UserDefaultsCalculatorStateStore(defaults: defaults))
+        #expect(store.restoreNotice == nil)
+        #expect(store.input.weaponClass == .rifle)
+        #expect(store.input.critChance == 42)
+        #expect(store.input.accuracy == 100)
+        #expect(store.options.overdrive == .redline)
+        #expect(store.selectedTarget == .armorOutOfCover)
+        #expect(store.selections.map(\.modifierID) == ["vigilance"])
+        #expect(try #require(store.report).critChanceCap == 85)
+    }
+
+    @Test func overdriveEventAndAccuracyReachTheReport() throws {
+        let store = CalculatorStore(catalog: catalog, stateStore: InMemoryCalculatorStateStore())
+        let plain = try #require(store.report)
+        store.options.overdrive = .vanguard
+        #expect(abs(try #require(store.report).effectiveReloadSeconds - plain.effectiveReloadSeconds / 1.5) < 1e-9)
+        store.input.accuracy = 50
+        let halved = try #require(store.report)[.healthInCover]
+        #expect(halved.averageHit == plain[.healthInCover].averageHit)
+        #expect(abs(halved.burstDPS - plain[.healthInCover].burstDPS / 2) < 1e-6)
     }
 
     @Test func corruptUserDefaultsDataIsReported() throws {

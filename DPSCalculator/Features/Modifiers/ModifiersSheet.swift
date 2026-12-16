@@ -34,13 +34,18 @@ struct ModifiersSheet: View {
                 // results behind the keyboard and search field.
                 if !isSearching {
                     Section {
-                        Toggle(isOn: $store.options.redlineOverdrive) {
-                            Text("Redline overdrive")
+                        Picker(selection: $store.options.overdrive) {
+                            ForEach(OverdriveEvent.allCases) { event in
+                                Text(event.title).tag(event)
+                            }
+                        } label: {
+                            Text("Overdrive event")
                                 .font(.hudBody)
-                            Text("Adds the event bonuses: +25\u{00A0}% crit chance, +50\u{00A0}% crit damage, +25\u{00A0}% magazine size and reload speed, crit chance cap 85\u{00A0}%. Enter your stats without them.")
+                            Text(store.options.overdrive.summary)
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(Color.hudTextSecondary)
                         }
+                        .pickerStyle(.menu)
                         Toggle(isOn: $store.options.totalWeaponDamageIsSeparateMultiplier) {
                             Text("Total weapon damage as its own multiplier")
                                 .font(.hudBody)

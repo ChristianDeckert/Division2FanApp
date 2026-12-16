@@ -17,6 +17,7 @@ extension InputField {
         case .weaponDamageBonusOnCard: "Weapon damage bonus on card"
         case .totalWeaponDamage: "Extra total weapon damage"
         case .amplifiedDamage: "Extra amplified damage"
+        case .accuracy: "Accuracy"
         case .headshotRate: "Headshot rate"
         case .armorShare: "Hits on armor"
         case .outOfCoverShare: "Target out of cover"
@@ -50,6 +51,8 @@ extension InputField {
             return "Anything not in the modifier list."
         case .amplifiedDamage:
             return "Anything not in the modifier list."
+        case .accuracy:
+            return "Share of shots that hit."
         case .headshotRate:
             return "Share of hits that are headshots."
         case .armorShare:
@@ -63,7 +66,7 @@ extension InputField {
 
     var sliderRange: ClosedRange<Double>? {
         switch self {
-        case .critChance, .headshotRate, .armorShare, .outOfCoverShare: 0...100
+        case .critChance, .accuracy, .headshotRate, .armorShare, .outOfCoverShare: 0...100
         default: nil
         }
     }
@@ -81,7 +84,7 @@ extension InputField {
         .damageToArmor, .damageToHealth, .damageToTargetOutOfCover,
         .totalWeaponDamage, .amplifiedDamage, .weaponDamageBonusOnCard,
     ]
-    static let scenarioGroup: [InputField] = [.headshotRate, .armorShare, .outOfCoverShare]
+    static let scenarioGroup: [InputField] = [.accuracy, .headshotRate, .armorShare, .outOfCoverShare]
     static let displayOrder = weaponGroup + critGroup + bonusGroup + scenarioGroup
 }
 
@@ -174,6 +177,7 @@ extension Bucket {
         case .rateOfFire: "RoF"
         case .magazineSize: "MAG"
         case .reloadSpeed: "RLD"
+        case .magazineRefillChance: "REFILL"
         }
     }
 
@@ -191,6 +195,31 @@ extension Bucket {
         case .rateOfFire: "Rate of fire"
         case .magazineSize: "Magazine size"
         case .reloadSpeed: "Reload speed"
+        case .magazineRefillChance: "Chance to refill 2 rounds"
+        }
+    }
+}
+
+extension OverdriveEvent {
+    var title: LocalizedStringResource {
+        switch self {
+        case .none: "No event"
+        case .redline: "Redline"
+        case .deadeye: "Deadeye"
+        case .vanguard: "Vanguard"
+        }
+    }
+
+    var summary: LocalizedStringResource {
+        switch self {
+        case .none:
+            "Pick the overdrive event that is running to add its bonuses."
+        case .redline:
+            "Adds the event bonuses: +25\u{00A0}% crit chance, +50\u{00A0}% crit damage, +25\u{00A0}% magazine size and reload speed, crit chance cap 85\u{00A0}%. Enter your stats without them."
+        case .deadeye:
+            "Adds the event bonuses: +60\u{00A0}% headshot damage, +30\u{00A0}% weapon damage. Enter your stats without them."
+        case .vanguard:
+            "Adds the event bonus: +50\u{00A0}% reload speed. Enter your stats without it."
         }
     }
 }
@@ -233,5 +262,14 @@ extension Double {
 
     var percentChangeText: String {
         formatted(.percent.precision(.fractionLength(1)).sign(strategy: .always()))
+    }
+
+    /// Effective magazines can be fractional (e.g. 37.5 rounds with Redline).
+    var roundsText: String {
+        formatted(.number.precision(.fractionLength(0...1)))
+    }
+
+    var secondsText: String {
+        formatted(.number.precision(.fractionLength(1))) + "\u{00A0}s"
     }
 }

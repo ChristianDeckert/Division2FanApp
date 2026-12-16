@@ -56,6 +56,32 @@ struct CatalogTests {
         #expect(resolution.unknown.count == 2)
     }
 
+    /// The engine requires this: at a 50 % chance to refill 2 rounds the magazine never empties.
+    @Test func refillSourcesTogetherStayBelowFiftyPercent() {
+        let maximum = catalog.modifiers.map { modifier in
+            modifier.variants.map { variant in
+                variant.effects
+                    .filter { $0.bucket == .magazineRefillChance }
+                    .map { $0.scalesWithStacks ? $0.value * Double(variant.maxStacks) : $0.value }
+                    .reduce(0, +)
+            }
+            .reduce(0, max)
+        }
+        .reduce(0, +)
+        #expect(maximum > 0)
+        #expect(maximum < 50)
+    }
+
+    @Test func paradoxAtSixPercentStretchesTheMagazine() throws {
+        let paradox = try #require(catalog.definition(id: "paradox"))
+        let stacks = paradox.initialStacks(for: paradox.defaultVariant)
+        #expect(stacks == 12)
+        let resolution = catalog.resolve([ModifierSelection(modifierID: "paradox", variantID: "normal", stacks: stacks)])
+        let report = try DamageEngine.evaluate(.example, modifiers: resolution.active)
+        // 6 % chance to refill 2 rounds: each shot uses 0.88 rounds
+        #expect(abs(report.effectiveMagazineSize - 30 / 0.88) < 1e-9)
+    }
+
     @Test func glassCannonPerfectIsThirtyPercent() throws {
         let resolution = catalog.resolve([ModifierSelection(modifierID: "glass-cannon", variantID: "perfect", stacks: 1)])
         let plain = try DamageEngine.evaluate(.example)

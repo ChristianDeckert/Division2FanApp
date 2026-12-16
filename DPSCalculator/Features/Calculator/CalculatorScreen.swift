@@ -22,7 +22,8 @@ struct CalculatorScreen: View {
                     .revealOnLaunch(order: 1)
                 if let report = store.report {
                     let result = report[store.selectedTarget]
-                    ShotBreakdownView(result: result)
+                    ShotBreakdownView(result: result, magazineSize: report.effectiveMagazineSize,
+                                      timeToEmptySeconds: report.timeToEmptySeconds)
                         .revealOnLaunch(order: 2)
                     DamageBreakdownView(steps: report.breakdown(for: store.selectedTarget), averageHit: result.averageHit)
                         .revealOnLaunch(order: 3)

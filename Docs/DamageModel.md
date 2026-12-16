@@ -30,6 +30,7 @@ read outside of combat**:
 - Effects that only apply in combat — talents, gear-set 4-piece bonuses, exotics — are switched
   on in the Modifiers sheet and are **not** part of the stats page values. Brand and gear-set
   2/3-piece bonuses are, so they are not modifiers.
+- *Accuracy* (Fight scenario, default 100 %) is the share of shots that hit.
 
 ## Formula
 
@@ -63,27 +64,54 @@ avg = (1−c)(1−h)·body + c(1−h)·critBody + (1−c)h·head + c·h·critHea
 This equals `body × (1 + c·CHD + h·HSD)` when nothing is conditional, and stays exact for
 conditional effects (e.g. Mantis amplifies headshots only). The crit chance cap is 60 %.
 
-The *Redline overdrive* setting applies the whole event, as djtickle's calculator does: +25 %
-crit chance, +50 % crit damage, +25 % magazine size, +25 % reload speed and a crit chance cap of
-85 %. Stats are entered without these bonuses. Whether the in-game Weapon Stats page shows them
-during the event is not documented.
+### Overdrive events
 
-Damage per second:
+The *Overdrive event* setting applies the whole event on top of the entered stats, as
+djtickle's calculator does, so stats are entered without the event bonuses. Whether the in-game
+Weapon Stats page shows them during the event is not documented.
+
+| Event | Bonuses |
+|---|---|
+| Redline | +25 % crit chance, +50 % crit damage, +25 % magazine size, +25 % reload speed, crit chance cap 85 % |
+| Deadeye | +60 % headshot damage, +30 % weapon damage |
+| Vanguard | +50 % reload speed |
+
+The bonuses count like unconditional modifiers in their buckets. Deadeye's +30 % weapon damage
+therefore joins `WD_conditional` and is rescaled against `WD_card` like Optimist.
+
+### Damage per second and magazine
+
+With accuracy `a` (share of shots that hit) and the effective magazine `mag`:
 
 ```
-burstDPS     = avg × RPM / 60
-sustainedDPS = mag × avg / (mag × 60 / RPM + reload)
+burstDPS       = avg × a × RPM / 60
+timeToEmpty    = mag × 60 / RPM
+magazineDamage = mag × avg × a
+sustainedDPS   = magazineDamage / (timeToEmpty + reload)
 ```
+
+Accuracy only scales DPS and magazine damage; the per-hit values and the average hit are the
+damage of a shot that hits.
 
 Rate of fire, magazine and reload speed modifiers scale the entered values
-(`RPM × (1 + RoF)`, `mag × (1 + mag%)`, `reload / (1 + reload speed)`).
+(`RPM × (1 + RoF)`, `reload / (1 + reload speed)`). The effective magazine also counts magazine
+refills: when each shot has a chance `p` to put 2 rounds back (Paradox), a shot uses `1 − 2p`
+rounds on average, so
+
+```
+mag = magazineSize × (1 + mag%) / (1 − 2p)
+```
+
+`mag` is an average and can be fractional (37.5 rounds for 30 with Redline). The refill chance
+of every source together must stay below 50 %; `CatalogTests` checks that for the bundled data.
 
 ## Targets
 
 Four fixed targets — armor or health, in or out of cover — plus **Mixed fight**, the
 probability-weighted average using *hits on armor* (default 60 %) and *target out of cover*
 (default 70 %). Each target reports body, crit body, head and crit head hits, the average hit,
-burst DPS and sustained DPS.
+burst DPS, sustained DPS and the damage of a full magazine. Time to empty is the same for every
+target.
 
 ## Bucket table
 
@@ -97,6 +125,7 @@ burst DPS and sustained DPS.
 | Damage to armor / health | Shotgun core 12 % DtA, AR core 21 % DtH, minor rolls |
 | Damage to target out of cover | LMG core 12 %, minor rolls |
 | Crit chance (probability, capped) | SMG core 21 %, gear, Vindictive, Coyote's Mask |
+| Magazine refill chance (per shot, 2 rounds) | Paradox augment (1.5–6 % in 0.5 % steps) |
 
 ## Weapon class presets
 
@@ -129,6 +158,8 @@ crit damage 80 %, headshot damage 110 %, damage to armor 8 %, damage to health 5
 | Average hit | 5,250 × (1 + 0.30 × 0.80) | 6,510 |
 | Burst DPS | 6,510 × 650 / 60 | 70,525 |
 | Sustained DPS | 30 × 6,510 / (30 × 60/650 + 2.17) | 39,540.6 |
+| Full magazine | 30 × 6,510 | 195,300 |
+| Time to empty | 30 × 60 / 650 | 2.77 s |
 
 `ReferenceExampleTests.oldExampleBuild` locks these values.
 
