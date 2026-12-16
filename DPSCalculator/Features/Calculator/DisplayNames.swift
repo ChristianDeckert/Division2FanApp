@@ -33,6 +33,12 @@ extension InputField {
         }
     }
 
+    /// A value with its unit, as summaries show it: "30 %", "2.17 s", "650 RPM".
+    func valueText(_ value: Double) -> String {
+        let number = value.formatted(.number.precision(.fractionLength(0...2)))
+        return unit.isEmpty ? number : "\(number)\u{00A0}\(unit)"
+    }
+
     // Keep the statement form with `return`: as a switch expression returning an Optional,
     // string extraction only picks up the first case and the other hints go untranslated.
     var hint: LocalizedStringResource? {

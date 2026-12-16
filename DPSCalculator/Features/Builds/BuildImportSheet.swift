@@ -252,7 +252,7 @@ private struct ImportSummary: View {
             }
             ForEach(InputField.displayOrder.filter { Self.isShown($0, in: input) }) { field in
                 SummaryRow(title: field.title) {
-                    Text(verbatim: Self.valueText(input[field], unit: field.unit))
+                    Text(verbatim: field.valueText(input[field]))
                         .font(.hudSmallValue)
                 }
             }
@@ -283,11 +283,6 @@ private struct ImportSummary: View {
         if alwaysShown.contains(field) { return true }
         if InputField.bonusGroup.contains(field) { return input[field] != 0 }
         return input[field] != DamageInput.example[field]
-    }
-
-    private static func valueText(_ value: Double, unit: String) -> String {
-        let number = value.formatted(.number.precision(.fractionLength(0...2)))
-        return unit.isEmpty ? number : "\(number)\u{00A0}\(unit)"
     }
 
     private static func modifierText(_ modifier: ActiveModifier) -> String {

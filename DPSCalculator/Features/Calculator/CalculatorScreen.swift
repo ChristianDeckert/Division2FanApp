@@ -35,6 +35,7 @@ struct CalculatorScreen: View {
                         .revealOnLaunch(order: 5)
                 }
                 InputGroup(title: "Weapon", fields: InputField.weaponGroup, focusedField: $focusedField) {
+                    ScanStatsButton()
                     GunPickerRow()
                     WeaponClassPicker()
                 }

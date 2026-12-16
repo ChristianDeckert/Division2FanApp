@@ -37,6 +37,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Scans the Weapon Stats page to fill in your values.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Borda-Bold.ttf</string>

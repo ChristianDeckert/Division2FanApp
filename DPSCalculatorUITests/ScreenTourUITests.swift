@@ -27,12 +27,24 @@ final class ScreenTourUITests: XCTestCase {
         capture(app, "xxxl-1-top")
         app.swipeUp()
         capture(app, "xxxl-2-scrolled")
+
+        let scanButton = app.buttons["scanStats"]
+        for _ in 0..<12 where !scanButton.isHittable {
+            app.swipeUp()
+        }
+        scanButton.tap()
+        XCTAssertTrue(app.buttons["applyScan"].waitForExistence(timeout: 5))
+        capture(app, "xxxl-3-scan-review")
+        app.swipeUp()
+        capture(app, "xxxl-4-scan-review-scrolled")
+        app.buttons["cancelScan"].tap()
     }
 
     @MainActor
     private func launch(language: String, locale: String, extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-skipLaunchReveal", "-AppleLanguages", "(\(language))", "-AppleLocale", locale] + extra
+        app.launchArguments = ["-skipLaunchReveal", "-AppleLanguages", "(\(language))", "-AppleLocale", locale,
+                               "-scanStatsSample"] + extra
         app.launch()
         return app
     }
@@ -57,6 +69,7 @@ final class ScreenTourUITests: XCTestCase {
         }
 
         pickGun(app, prefix: prefix)
+        tourScan(app, prefix: prefix)
 
         app.swipeUp()
         app.swipeUp()
@@ -116,6 +129,38 @@ final class ScreenTourUITests: XCTestCase {
         let pickedRow = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Eagle Bearer'")).firstMatch
         XCTAssertTrue(pickedRow.waitForExistence(timeout: 5))
         capture(app, "\(prefix)-03b-gun-picked")
+    }
+
+    /// The scan sheet with the sample scan the app shows for `-scanStatsSample`. Cancel must
+    /// leave the inputs as they were.
+    @MainActor
+    private func tourScan(_ app: XCUIApplication, prefix: String) {
+        let scanButton = app.buttons["scanStats"]
+        XCTAssertTrue(scanButton.waitForExistence(timeout: 5))
+        if !scanButton.isHittable { app.swipeDown() }
+        scanButton.tap()
+        let apply = app.buttons["applyScan"]
+        XCTAssertTrue(apply.waitForExistence(timeout: 5))
+        XCTAssertTrue(apply.isEnabled, "confident values start checked")
+        capture(app, "\(prefix)-03c-scan-review")
+
+        let secondRate = app.buttons["scanChoice-rpm-1"]
+        XCTAssertTrue(secondRate.waitForExistence(timeout: 5))
+        secondRate.tap()
+        let headshot = app.descendants(matching: .any)["scanRow-headshotDamage"]
+        for _ in 0..<4 where !(headshot.exists && headshot.isHittable) {
+            app.swipeUp()
+        }
+        headshot.tap()
+        app.swipeUp()
+        capture(app, "\(prefix)-03d-scan-review-bottom")
+
+        app.buttons["cancelScan"].tap()
+        XCTAssertTrue(apply.waitForNonExistence(timeout: 5))
+        // The first input field is weapon damage; the sample scan read 97,950.
+        let weaponDamage = app.textFields.firstMatch
+        XCTAssertTrue(weaponDamage.waitForExistence(timeout: 5))
+        XCTAssertNotEqual(weaponDamage.value as? String, "97950", "cancel applies nothing")
     }
 
     /// A djtickle link with one build: a talent that maps and a field that doesn't.
