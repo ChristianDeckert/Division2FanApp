@@ -4,51 +4,18 @@ import SwiftUI
 struct CalculatorScreen: View {
     @Environment(CalculatorStore.self) private var store
     @Environment(LaunchReveal.self) private var launchReveal
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @FocusState private var focusedField: InputField?
     @State private var showsModifiers = false
     @State private var confirmsReset = false
     @State private var resetCount = 0
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-                BuildBar()
-                    .revealOnLaunch(order: 0)
-                if let notice = store.restoreNotice {
-                    RestoreNoticeBanner(notice: notice) { store.restoreNotice = nil }
-                        .revealOnLaunch(order: 0)
-                }
-                HeroReadoutView()
-                    .revealOnLaunch(order: 0)
-                TargetSelectorView()
-                    .revealOnLaunch(order: 1)
-                if let report = store.report {
-                    let result = report[store.selectedTarget]
-                    ShotBreakdownView(result: result, magazineSize: report.effectiveMagazineSize,
-                                      timeToEmptySeconds: report.timeToEmptySeconds)
-                        .revealOnLaunch(order: 2)
-                    DamageBreakdownView(steps: report.breakdown(for: store.selectedTarget), averageHit: result.averageHit)
-                        .revealOnLaunch(order: 3)
-                    DPSTimelineView()
-                        .revealOnLaunch(order: 4)
-                    TargetMatrixView(report: report)
-                        .revealOnLaunch(order: 5)
-                }
-                InputGroup(title: "Weapon", fields: InputField.weaponGroup, focusedField: $focusedField) {
-                    ScanStatsButton()
-                    GunPickerRow()
-                    WeaponClassPicker()
-                }
-                .revealOnLaunch(order: 6)
-                InputGroup(title: "Crits & headshots", fields: InputField.critGroup, focusedField: $focusedField)
-                    .revealOnLaunch(order: 7)
-                InputGroup(title: "Bonuses", fields: InputField.bonusGroup, focusedField: $focusedField)
-                    .revealOnLaunch(order: 8)
-                InputGroup(title: "Fight scenario", fields: InputField.scenarioGroup, focusedField: $focusedField)
-                    .revealOnLaunch(order: 9)
-            }
-            .padding(.horizontal, Theme.Spacing.m)
-            .padding(.vertical, Theme.Spacing.m)
+        // The columns are worked out during layout instead of being stored as state: on iPhone Duo
+        // a stored measurement moved the layout by fractions of a point and re-measured endlessly.
+        GeometryReader { proxy in
+            content(columns: columns(in: PaneGeometry(proxy: proxy)))
         }
         .scrollDismissesKeyboard(.interactively)
         .overlay {
@@ -66,6 +33,7 @@ struct CalculatorScreen: View {
                 } label: {
                     Label { Text("Reset") } icon: { Image(systemName: "arrow.counterclockwise") }
                 }
+                .accessibilityIdentifier("resetInputs")
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
@@ -76,6 +44,10 @@ struct CalculatorScreen: View {
                         .font(.hudLabel)
                 }
                 .badge(store.selections.count)
+                .accessibilityIdentifier("openModifiers")
+                // A vertical bar (iPhone Duo) keeps the badge it first showed; a new identity per
+                // count makes it rebuild the item. Looks redundant next to the badge.
+                .id(store.selections.count)
             }
             ToolbarItemGroup(placement: .keyboard) {
                 Button { moveFocus(by: -1) } label: {
@@ -91,12 +63,6 @@ struct CalculatorScreen: View {
             }
         }
         .hudNavigationBar()
-        .safeAreaInset(edge: .bottom) {
-            if focusedField != nil, let report = store.report {
-                LiveDPSPill(value: report[store.selectedTarget].sustainedDPS)
-                    .padding(.bottom, Theme.Spacing.xs)
-            }
-        }
         .sheet(isPresented: $showsModifiers) {
             ModifiersSheet()
         }
@@ -109,6 +75,96 @@ struct CalculatorScreen: View {
             }
         }
         .sensoryFeedback(.success, trigger: resetCount)
+    }
+
+    private func columns(in geometry: PaneGeometry) -> CalculatorColumns? {
+        guard horizontalSizeClass == .regular, verticalSizeClass == .regular else { return nil }
+        return CalculatorColumns(geometry: geometry)
+    }
+
+    /// The results column is the same view in both layouts, so unfolding or rotating keeps its
+    /// scroll position and open panels; only the inputs move to a column of their own.
+    private func content(columns: CalculatorColumns?) -> some View {
+        HStack(alignment: .top, spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+                    results
+                    if columns == nil {
+                        inputs
+                    }
+                }
+                .padding(Theme.Spacing.m)
+                .frame(maxWidth: Theme.readableWidth)
+                .frame(maxWidth: .infinity)
+            }
+            .frame(width: columns?.resultsWidth)
+            .safeAreaInset(edge: .bottom) {
+                if columns == nil { liveDPSPill }
+            }
+            .accessibilityIdentifier("resultsColumn")
+            if let columns {
+                Color.clear
+                    .frame(width: columns.gap)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+                        inputs
+                    }
+                    .padding(Theme.Spacing.m)
+                }
+                .safeAreaInset(edge: .bottom) { liveDPSPill }
+                .accessibilityIdentifier("inputsColumn")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var results: some View {
+        BuildBar()
+            .revealOnLaunch(order: 0)
+        if let notice = store.restoreNotice {
+            RestoreNoticeBanner(notice: notice) { store.restoreNotice = nil }
+                .revealOnLaunch(order: 0)
+        }
+        HeroReadoutView()
+            .revealOnLaunch(order: 0)
+        TargetSelectorView()
+            .revealOnLaunch(order: 1)
+        if let report = store.report {
+            let result = report[store.selectedTarget]
+            ShotBreakdownView(result: result, magazineSize: report.effectiveMagazineSize,
+                              timeToEmptySeconds: report.timeToEmptySeconds)
+                .revealOnLaunch(order: 2)
+            DamageBreakdownView(steps: report.breakdown(for: store.selectedTarget), averageHit: result.averageHit)
+                .revealOnLaunch(order: 3)
+            DPSTimelineView()
+                .revealOnLaunch(order: 4)
+            TargetMatrixView(report: report)
+                .revealOnLaunch(order: 5)
+        }
+    }
+
+    @ViewBuilder
+    private var inputs: some View {
+        InputGroup(title: "Weapon", fields: InputField.weaponGroup, focusedField: $focusedField) {
+            ScanStatsButton()
+            GunPickerRow()
+            WeaponClassPicker()
+        }
+        .revealOnLaunch(order: 6)
+        InputGroup(title: "Crits & headshots", fields: InputField.critGroup, focusedField: $focusedField)
+            .revealOnLaunch(order: 7)
+        InputGroup(title: "Bonuses", fields: InputField.bonusGroup, focusedField: $focusedField)
+            .revealOnLaunch(order: 8)
+        InputGroup(title: "Fight scenario", fields: InputField.scenarioGroup, focusedField: $focusedField)
+            .revealOnLaunch(order: 9)
+    }
+
+    @ViewBuilder
+    private var liveDPSPill: some View {
+        if focusedField != nil, let report = store.report {
+            LiveDPSPill(value: report[store.selectedTarget].sustainedDPS)
+                .padding(.bottom, Theme.Spacing.xs)
+        }
     }
 
     private func moveFocus(by offset: Int) {

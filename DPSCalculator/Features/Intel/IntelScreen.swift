@@ -72,6 +72,8 @@ struct IntelScreen: View {
                 }
             }
             .padding(Theme.Spacing.m)
+            .frame(maxWidth: Theme.readableWidth)
+            .frame(maxWidth: .infinity)
         }
         .hudScreenTitle("Intel")
         .hudNavigationBar()

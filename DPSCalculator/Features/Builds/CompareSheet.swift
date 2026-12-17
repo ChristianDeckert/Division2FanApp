@@ -43,7 +43,7 @@ struct CompareSheet: View {
                     Button {
                         dismiss()
                     } label: {
-                        Text("Done").bold()
+                        BarButtonLabel(title: "Done", systemImage: "checkmark", isProminent: true)
                     }
                 }
             }

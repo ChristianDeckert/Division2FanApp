@@ -60,7 +60,7 @@ struct BuildImportSheet: View {
                     Button {
                         dismiss()
                     } label: {
-                        Text("Cancel")
+                        BarButtonLabel(title: "Cancel", systemImage: "xmark")
                     }
                     .accessibilityIdentifier("cancelImport")
                 }
@@ -68,7 +68,7 @@ struct BuildImportSheet: View {
                     Button {
                         importCandidate()
                     } label: {
-                        Text("Import").bold()
+                        BarButtonLabel(title: "Import", systemImage: "square.and.arrow.down", isProminent: true)
                     }
                     .disabled(candidate == nil || targetSlot == nil)
                     .accessibilityIdentifier("confirmImport")

@@ -67,7 +67,7 @@ struct ScanStatsSheet: View {
                     Button {
                         dismiss()
                     } label: {
-                        Text("Cancel")
+                        BarButtonLabel(title: "Cancel", systemImage: "xmark")
                     }
                     .accessibilityIdentifier("cancelScan")
                 }
@@ -75,7 +75,7 @@ struct ScanStatsSheet: View {
                     Button {
                         apply()
                     } label: {
-                        Text("Apply").bold()
+                        BarButtonLabel(title: "Apply", systemImage: "checkmark", isProminent: true)
                     }
                     .disabled(review?.valuesToApply.isEmpty ?? true)
                     .accessibilityIdentifier("applyScan")

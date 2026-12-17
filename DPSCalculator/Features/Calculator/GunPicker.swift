@@ -115,7 +115,7 @@ struct GunPickerSheet: View {
                     Button {
                         store.clearWeapon()
                     } label: {
-                        Text("Clear")
+                        BarButtonLabel(title: "Clear", systemImage: "minus.circle")
                     }
                     .disabled(store.input.weaponName == nil)
                 }
@@ -123,7 +123,7 @@ struct GunPickerSheet: View {
                     Button {
                         dismiss()
                     } label: {
-                        Text("Done").bold()
+                        BarButtonLabel(title: "Done", systemImage: "checkmark", isProminent: true)
                     }
                 }
             }

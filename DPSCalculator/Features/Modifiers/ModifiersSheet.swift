@@ -111,7 +111,7 @@ struct ModifiersSheet: View {
                     Button {
                         store.clearModifiers()
                     } label: {
-                        Text("Clear all")
+                        BarButtonLabel(title: "Clear all", systemImage: "trash")
                     }
                     .disabled(store.selections.isEmpty)
                 }
@@ -119,7 +119,7 @@ struct ModifiersSheet: View {
                     Button {
                         dismiss()
                     } label: {
-                        Text("Done").bold()
+                        BarButtonLabel(title: "Done", systemImage: "checkmark", isProminent: true)
                     }
                 }
             }
