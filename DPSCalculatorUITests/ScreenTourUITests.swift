@@ -75,10 +75,10 @@ final class ScreenTourUITests: XCTestCase {
         app.swipeUp()
         capture(app, "\(prefix)-04-inputs-bottom")
 
-        app.navigationBars.buttons.element(boundBy: 1).tap()
-        XCTAssertTrue(app.searchFields.firstMatch.waitForExistence(timeout: 5))
+        app.buttons["openModifiers"].tap()
+        let search = app.revealedSearchField()
+        XCTAssertTrue(search.exists)
         capture(app, "\(prefix)-05-modifiers")
-        let search = app.searchFields.firstMatch
         search.tap()
         search.typeText("Glass")
         let glassCannon = app.switches.matching(NSPredicate(format: "label BEGINSWITH 'Glass Cannon'")).firstMatch
@@ -102,11 +102,11 @@ final class ScreenTourUITests: XCTestCase {
         app.swipeDown()
         capture(app, "\(prefix)-08-calculator-with-modifier")
 
-        app.tabBars.buttons.element(boundBy: 1).tap()
+        app.tab(1).tap()
         sleep(8)
         capture(app, "\(prefix)-09-map")
 
-        app.tabBars.buttons.element(boundBy: 2).tap()
+        app.tab(2).tap()
         capture(app, "\(prefix)-10-intel")
         app.swipeUp()
         capture(app, "\(prefix)-11-intel-sources")
@@ -118,8 +118,8 @@ final class ScreenTourUITests: XCTestCase {
         let gunRow = app.buttons.matching(gunLabels).firstMatch
         XCTAssertTrue(gunRow.waitForExistence(timeout: 5))
         gunRow.tap()
-        let search = app.searchFields.firstMatch
-        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        let search = app.revealedSearchField()
+        XCTAssertTrue(search.exists)
         capture(app, "\(prefix)-03a-gun-picker")
         search.tap()
         search.typeText("Eagle")
@@ -269,10 +269,11 @@ final class ScreenTourUITests: XCTestCase {
 
     @MainActor
     private func resetIfPossible(_ app: XCUIApplication) {
-        let reset = app.navigationBars.buttons.element(boundBy: 0)
+        let reset = app.buttons["resetInputs"]
         guard reset.exists else { return }
         reset.tap()
-        let confirm = app.buttons.matching(NSPredicate(format: "label IN %@", ["Reset", "Zurücksetzen"])).firstMatch
+        let confirm = app.buttons.matching(NSPredicate(format: "label IN %@ AND identifier != 'resetInputs'",
+                                                       ["Reset", "Zurücksetzen"])).firstMatch
         if confirm.waitForExistence(timeout: 3) { confirm.tap() }
     }
 

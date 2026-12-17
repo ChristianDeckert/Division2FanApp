@@ -12,8 +12,8 @@ final class BuildLinkUITests: XCTestCase {
     @MainActor
     func testLinkOpenedOverTheModifiersSheetShowsTheImport() {
         let app = launch()
-        app.navigationBars.buttons.element(boundBy: 1).tap()
-        XCTAssertTrue(app.searchFields.firstMatch.waitForExistence(timeout: 5))
+        app.buttons["openModifiers"].tap()
+        XCTAssertTrue(app.revealedSearchField().exists)
 
         app.open(link)
         XCTAssertTrue(app.buttons["cancelImport"].waitForExistence(timeout: 10))
@@ -32,8 +32,9 @@ final class BuildLinkUITests: XCTestCase {
     @MainActor
     func testLinkOpenedOverTheResetDialogShowsTheImport() {
         let app = launch()
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        let confirmReset = app.buttons.matching(NSPredicate(format: "label == 'Reset'")).firstMatch
+        app.buttons["resetInputs"].tap()
+        let dialogButton = NSPredicate(format: "label == 'Reset' AND identifier != 'resetInputs'")
+        let confirmReset = app.buttons.matching(dialogButton).firstMatch
         XCTAssertTrue(confirmReset.waitForExistence(timeout: 5))
 
         app.open(link)
