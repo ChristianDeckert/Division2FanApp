@@ -173,6 +173,7 @@ run the same test on the iPhone 17 Pro Max.
 | 4 | `Screenshots/<lang>/04-modifiers.png` | Modifiers sheet with Glass Cannon and Vigilance active |
 | 5 | `Screenshots/<lang>/05-scenario.png` | Fight scenario sliders |
 | 6 | `Screenshots/<lang>/06-sources.png` | Intel page with formula sources |
+| 7 | `Screenshots/<lang>/07-dps-over-time.png` | DPS over time: Striker's Battlegear stacks building up, reloads, rolling vs. sustained DPS |
 
 `<lang>` is `en` (English U.S.) or `de` (German).
 

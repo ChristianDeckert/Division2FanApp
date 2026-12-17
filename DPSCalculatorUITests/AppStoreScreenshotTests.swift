@@ -22,16 +22,17 @@ final class AppStoreScreenshotTests: XCTestCase {
         let done: String
         let whyThisNumber: String
         let allTargets: String
+        let calculator: String
         let intel: String
         let modifiers: String
         let weaponClass: String
 
         static let english = Labels(reset: "Reset", done: "Done", whyThisNumber: "Why this number",
-                                    allTargets: "All targets", intel: "Intel", modifiers: "Modifiers",
-                                    weaponClass: "Weapon class")
+                                    allTargets: "All targets", calculator: "Calculator", intel: "Intel",
+                                    modifiers: "Modifiers", weaponClass: "Weapon class")
         static let german = Labels(reset: "Zurücksetzen", done: "Fertig", whyThisNumber: "Wie die Zahl entsteht",
-                                   allTargets: "Alle Ziele", intel: "Intel", modifiers: "Modifikatoren",
-                                   weaponClass: "Waffenklasse")
+                                   allTargets: "Alle Ziele", calculator: "Rechner", intel: "Intel",
+                                   modifiers: "Modifikatoren", weaponClass: "Waffenklasse")
     }
 
     @MainActor
@@ -54,9 +55,7 @@ final class AppStoreScreenshotTests: XCTestCase {
         }
         enableModifier(named: "Glass Cannon", app: app, search: search)
         enableModifier(named: "Vigilance", app: app, search: search)
-        let closeLabels = NSPredicate(format: "label ==[c] %@ OR label ==[c] %@ OR label == %@", "close", "cancel", "Schließen")
-        let closeSearch = app.buttons.matching(closeLabels).firstMatch
-        if closeSearch.exists { closeSearch.tap() }
+        closeSearch(app)
         for _ in 0..<3 where sheetBar.frame.minY > app.frame.height * 0.2 {
             sheetBar.swipeUp()
             sleep(1)
@@ -86,6 +85,28 @@ final class AppStoreScreenshotTests: XCTestCase {
         app.swipeUp()
         app.swipeUp()
         capture(app, language, "06-sources")
+
+        app.tabBars.buttons[labels.calculator].tap()
+        captureDPSOverTime(app, language, labels)
+    }
+
+    /// Striker's Gamble builds its stacks hit by hit, so the chart shows the ramp up to sustained
+    /// DPS as well as the reloads.
+    @MainActor
+    private func captureDPSOverTime(_ app: XCUIApplication, _ language: String, _ labels: Labels) {
+        app.navigationBars.buttons.element(boundBy: 1).tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        enableModifier(named: "Striker", app: app, search: search)
+        closeSearch(app)
+        app.buttons[labels.done].firstMatch.tap()
+
+        let header = app.buttons["dpsOverTime"]
+        scroll(app, toTop: header, at: 0.3)
+        header.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["dpsOverTimeChart"].waitForExistence(timeout: 3))
+        scroll(app, toTop: header)
+        capture(app, language, "07-dps-over-time")
     }
 
     /// Drags slowly (no momentum) until `element` sits at `fraction` of the screen height, so the
@@ -118,6 +139,13 @@ final class AppStoreScreenshotTests: XCTestCase {
         if control.exists { control.tap() } else { row.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap() }
         let switchedOn = expectation(for: NSPredicate(format: "value == '1'"), evaluatedWith: row)
         wait(for: [switchedOn], timeout: 3)
+    }
+
+    @MainActor
+    private func closeSearch(_ app: XCUIApplication) {
+        let closeLabels = NSPredicate(format: "label ==[c] %@ OR label ==[c] %@ OR label == %@", "close", "cancel", "Schließen")
+        let close = app.buttons.matching(closeLabels).firstMatch
+        if close.exists { close.tap() }
     }
 
     @MainActor
