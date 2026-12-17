@@ -76,6 +76,8 @@ private struct HeroMetric: View {
                 .font(.hudCaption)
                 .textCase(.uppercase)
                 .foregroundStyle(Color.hudTextSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
             Text(value.damageText)
                 .font(.hudValue)
                 .foregroundStyle(Color.hudTextPrimary)

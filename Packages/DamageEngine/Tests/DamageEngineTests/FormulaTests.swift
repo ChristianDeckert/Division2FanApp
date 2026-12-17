@@ -23,10 +23,11 @@ private let base = DamageInput(
 )
 
 private func modifier(_ effects: [Effect], maxStacks: Int = 1, stacks: Int = 1, id: String = "test") -> ActiveModifier {
-    let variant = ModifierVariant(id: "normal", label: "Normal", effects: effects, maxStacks: maxStacks)
+    let variant = ModifierVariant(id: "normal", label: "Normal", effects: effects, maxStacks: maxStacks, occupies: [])
     let definition = ModifierDefinition(
         id: id, name: id, kind: .gearTalent, summary: "", stackLabel: nil, defaultStacks: nil, variants: [variant],
-        weaponClasses: nil, patch: "test", sourceIDs: [], confidence: .community, note: nil
+        weaponClasses: nil, patch: "test", sourceIDs: [], confidence: .community, note: nil, combinesWith: nil,
+        ramp: nil
     )
     return ActiveModifier(definition: definition, variant: variant, stacks: stacks)
 }
@@ -76,7 +77,7 @@ struct CritCapTests {
     @Test func redlineAddsTheEventBonusesAndRaisesTheCap() throws {
         var input = base
         input.critChance = 50
-        let redline = ModelOptions(redlineOverdrive: true)
+        let redline = ModelOptions(overdrive: .redline)
         let report = try DamageEngine.evaluate(input, options: redline)
         // 50 + 25 event bonus = 75, under the raised cap of 85
         #expect(report.effectiveCritChance == 75)
@@ -97,6 +98,45 @@ struct CritCapTests {
     }
 }
 
+@Suite("Overdrive events")
+struct OverdriveEventTests {
+    @Test func deadeyeAddsHeadshotDamageAndJoinsTheWeaponDamagePool() throws {
+        var input = base
+        input.weaponDamageBonusOnCard = 50
+        let report = try DamageEngine.evaluate(input, options: ModelOptions(overdrive: .deadeye))
+        let result = report[.healthInCover]
+        // 1000 × (100 + 50 + 30) / (100 + 50) × (1 + DtH 0.2)
+        #expect(isClose(result.body, 1440))
+        // × (1 + HSD 1.0 + event 0.6)
+        #expect(isClose(result.head, 1440 * 2.6))
+        // × (1 + CHD 0.5 + HSD 1.6)
+        #expect(isClose(result.critHead, 1440 * 3.1))
+        let conditional = try #require(report.breakdown(for: .healthInCover).first { $0.kind == .conditionalWeaponDamage })
+        #expect(isClose(conditional.value, 1.2))
+        #expect(report.critChanceCap == 60)
+        #expect(isClose(report.effectiveMagazineSize, 30))
+        #expect(isClose(report.effectiveReloadSeconds, 2))
+    }
+
+    @Test func vanguardOnlySpeedsUpTheReload() throws {
+        let report = try DamageEngine.evaluate(base, options: ModelOptions(overdrive: .vanguard))
+        // 2 s / (1 + 0.5)
+        #expect(isClose(report.effectiveReloadSeconds, 4.0 / 3))
+        #expect(report.critChanceCap == 60)
+        #expect(isClose(report[.healthInCover].averageHit, 1740))
+        // 30 × 1740 / (3 s + 4/3 s)
+        #expect(isClose(report[.healthInCover].sustainedDPS, 156_600.0 / 13))
+    }
+
+    @Test func noEventMatchesTheDefaultOptions() throws {
+        let plain = try DamageEngine.evaluate(base)
+        let none = try DamageEngine.evaluate(base, options: ModelOptions(overdrive: .none))
+        for target in Target.allCases {
+            #expect(none[target] == plain[target])
+        }
+    }
+}
+
 @Suite("Damage per second")
 struct DPSTests {
     @Test func burstAndSustained() throws {
@@ -104,6 +144,65 @@ struct DPSTests {
         #expect(isClose(result.burstDPS, 1740 * 10))
         // 30 × 1740 / (30 × 0.1 s + 2 s reload)
         #expect(isClose(result.sustainedDPS, 10440))
+    }
+
+    @Test func accuracyScalesDPSButNotHits() throws {
+        var input = base
+        input.accuracy = 80
+        let result = try DamageEngine.evaluate(input)[.healthInCover]
+        #expect(isClose(result.body, 1200))
+        #expect(isClose(result.averageHit, 1740))
+        // 1740 × 0.8 × 600 / 60
+        #expect(isClose(result.burstDPS, 13920))
+        // 30 × 1740 × 0.8 / (3 s + 2 s)
+        #expect(isClose(result.magazineDamage, 41760))
+        #expect(isClose(result.sustainedDPS, 8352))
+    }
+
+    @Test func accuracyMustBeAPercentage() {
+        var input = base
+        input.accuracy = 101
+        #expect(input.issues == [InputIssue(field: .accuracy, problem: .outOfRange(0...100))])
+        input.accuracy = 0
+        #expect(input.issues.isEmpty)
+    }
+
+    @Test func fullMagazineDamageAndTimeToEmpty() throws {
+        let report = try DamageEngine.evaluate(base)
+        // 30 rounds × 60 / 600 RPM
+        #expect(isClose(report.timeToEmptySeconds, 3))
+        // 30 × 1740
+        #expect(isClose(report[.healthInCover].magazineDamage, 52200))
+        let expectedMixed = 0.6 * 0.3 * report[.armorInCover].magazineDamage
+            + 0.6 * 0.7 * report[.armorOutOfCover].magazineDamage
+            + 0.4 * 0.3 * report[.healthInCover].magazineDamage
+            + 0.4 * 0.7 * report[.healthOutOfCover].magazineDamage
+        #expect(isClose(report[.mixed].magazineDamage, expectedMixed))
+    }
+
+    @Test func refillChanceStretchesTheMagazine() throws {
+        let paradox = modifier([Effect(bucket: .magazineRefillChance, value: 0.5)], maxStacks: 12, stacks: 10)
+        let report = try DamageEngine.evaluate(base, modifiers: [paradox])
+        // 5 % chance to refill 2 rounds: each shot uses 0.9 rounds, 30 / 0.9 shots
+        #expect(isClose(report.effectiveMagazineSize, 100.0 / 3))
+        #expect(isClose(report.timeToEmptySeconds, 10.0 / 3))
+        // 100/3 × 1740 per magazine over 10/3 s + 2 s reload
+        #expect(isClose(report[.healthInCover].magazineDamage, 58000))
+        #expect(isClose(report[.healthInCover].sustainedDPS, 10875))
+        #expect(isClose(report[.healthInCover].burstDPS, 17400))
+    }
+
+    @Test func refillChanceStacksWithMagazineSize() throws {
+        let mods = [
+            modifier([Effect(bucket: .magazineSize, value: 20)], id: "mag"),
+            modifier([Effect(bucket: .magazineRefillChance, value: 5)], id: "refill"),
+        ]
+        let report = try DamageEngine.evaluate(base, modifiers: mods)
+        // 30 × 1.2 / (1 − 2 × 0.05)
+        #expect(isClose(report.effectiveMagazineSize, 40))
+        #expect(isClose(report.timeToEmptySeconds, 4))
+        // 40 × 1740 / (4 s + 2 s)
+        #expect(isClose(report[.healthInCover].sustainedDPS, 11600))
     }
 
     @Test func rateOfFireMagazineAndReloadModifiers() throws {
@@ -245,5 +344,7 @@ struct ReferenceExampleTests {
         #expect(isClose(health.averageHit, 6510))
         #expect(isClose(health.burstDPS, 70525))
         #expect(isClose(health.sustainedDPS, 39540.6, tolerance: 1e-5))
+        #expect(isClose(health.magazineDamage, 195_300))
+        #expect(isClose(report.timeToEmptySeconds, 1800.0 / 650))
     }
 }

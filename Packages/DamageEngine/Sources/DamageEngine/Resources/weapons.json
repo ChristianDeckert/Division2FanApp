@@ -1,0 +1,2345 @@
+{
+  "dataDate": "2026-11-27",
+  "source": {
+    "title": "div2hub/game-data (CC BY 4.0)",
+    "url": "https://github.com/div2hub/game-data"
+  },
+  "weapons": [
+    {
+      "name": "ACR",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 650,
+      "magazineSize": 30,
+      "reloadSeconds": 1.91
+    },
+    {
+      "name": "ACR-E",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 650,
+      "magazineSize": 30,
+      "reloadSeconds": 1.91
+    },
+    {
+      "name": "Agitator",
+      "weaponClass": "assaultRifle",
+      "rarity": "exotic",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.4
+    },
+    {
+      "name": "AK-M",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 600,
+      "magazineSize": 30,
+      "reloadSeconds": 2.26
+    },
+    {
+      "name": "AUG A3-CQC",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 680,
+      "magazineSize": 42,
+      "reloadSeconds": 2.16
+    },
+    {
+      "name": "August",
+      "weaponClass": "assaultRifle",
+      "rarity": "exotic",
+      "rpm": 750,
+      "magazineSize": 30,
+      "reloadSeconds": 2.34
+    },
+    {
+      "name": "Black Market AK-M",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 600,
+      "magazineSize": 30,
+      "reloadSeconds": 2.3
+    },
+    {
+      "name": "Born Great",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 750,
+      "magazineSize": 30,
+      "reloadSeconds": 2.34
+    },
+    {
+      "name": "Burn Out",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 900,
+      "magazineSize": 30,
+      "reloadSeconds": 2.49
+    },
+    {
+      "name": "Caduceus",
+      "weaponClass": "assaultRifle",
+      "rarity": "exotic",
+      "rpm": 650,
+      "magazineSize": 30,
+      "reloadSeconds": 2.02
+    },
+    {
+      "name": "Capacitor",
+      "weaponClass": "assaultRifle",
+      "rarity": "exotic",
+      "rpm": 700,
+      "magazineSize": 30,
+      "reloadSeconds": 2.04
+    },
+    {
+      "name": "Carbine 7",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 790,
+      "magazineSize": 30,
+      "reloadSeconds": 2.02
+    },
+    {
+      "name": "Caretaker",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 750,
+      "magazineSize": 30,
+      "reloadSeconds": 2.34
+    },
+    {
+      "name": "Chameleon",
+      "weaponClass": "assaultRifle",
+      "rarity": "exotic",
+      "rpm": 900,
+      "magazineSize": 30,
+      "reloadSeconds": 2.4
+    },
+    {
+      "name": "CTAR-21",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 900,
+      "magazineSize": 30,
+      "reloadSeconds": 2.39
+    },
+    {
+      "name": "Custom P416 G3",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.34
+    },
+    {
+      "name": "Eagle Bearer",
+      "weaponClass": "assaultRifle",
+      "rarity": "exotic",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.34
+    },
+    {
+      "name": "F2000",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.4
+    },
+    {
+      "name": "FAL",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 700,
+      "magazineSize": 20,
+      "reloadSeconds": 2.14
+    },
+    {
+      "name": "FAL SA-58",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 700,
+      "magazineSize": 20,
+      "reloadSeconds": 2.14
+    },
+    {
+      "name": "FAL SA-58 Para",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 700,
+      "magazineSize": 20,
+      "reloadSeconds": 2.14
+    },
+    {
+      "name": "FAMAS 2010",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 900,
+      "magazineSize": 30,
+      "reloadSeconds": 2.49
+    },
+    {
+      "name": "First Bloom",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 700,
+      "magazineSize": 30,
+      "reloadSeconds": 2.04
+    },
+    {
+      "name": "First Sight",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 600,
+      "magazineSize": 30,
+      "reloadSeconds": 2.8
+    },
+    {
+      "name": "G36 C",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 750,
+      "magazineSize": 30,
+      "reloadSeconds": 2.34
+    },
+    {
+      "name": "G36 Enhanced",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 750,
+      "magazineSize": 30,
+      "reloadSeconds": 2.34
+    },
+    {
+      "name": "Glory Daze",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.34
+    },
+    {
+      "name": "Goalie",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 700,
+      "magazineSize": 20,
+      "reloadSeconds": 2.14
+    },
+    {
+      "name": "Honey Badger",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 800,
+      "magazineSize": 30,
+      "reloadSeconds": 2.06
+    },
+    {
+      "name": "Huntsman",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 900,
+      "magazineSize": 30,
+      "reloadSeconds": 2.49
+    },
+    {
+      "name": "Invisible Hand",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 680,
+      "magazineSize": 42,
+      "reloadSeconds": 2.16
+    },
+    {
+      "name": "Kingbreaker",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 600,
+      "magazineSize": 30,
+      "reloadSeconds": 1.87
+    },
+    {
+      "name": "Lexington",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.24
+    },
+    {
+      "name": "Lud",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 650,
+      "magazineSize": 30,
+      "reloadSeconds": 2.02
+    },
+    {
+      "name": "Manic",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 600,
+      "magazineSize": 30,
+      "reloadSeconds": 2.3
+    },
+    {
+      "name": "Mechanical Animal",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 700,
+      "magazineSize": 30,
+      "reloadSeconds": 2.17
+    },
+    {
+      "name": "Military AK-M",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 600,
+      "magazineSize": 30,
+      "reloadSeconds": 2.3
+    },
+    {
+      "name": "Military G36",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 750,
+      "magazineSize": 30,
+      "reloadSeconds": 2.34
+    },
+    {
+      "name": "Military P416",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.34
+    },
+    {
+      "name": "Mk16",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 650,
+      "magazineSize": 30,
+      "reloadSeconds": 2.02
+    },
+    {
+      "name": "PDR",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 700,
+      "magazineSize": 30,
+      "reloadSeconds": 2.04
+    },
+    {
+      "name": "Police M4",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.24
+    },
+    {
+      "name": "Pyromaniac",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.24
+    },
+    {
+      "name": "Savage Wolverine",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 800,
+      "magazineSize": 30,
+      "reloadSeconds": 2.06
+    },
+    {
+      "name": "Shield Splinterer",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.4
+    },
+    {
+      "name": "Sig Sauer 556",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 700,
+      "magazineSize": 30,
+      "reloadSeconds": 2.17
+    },
+    {
+      "name": "SOCOM Mk16",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 650,
+      "magazineSize": 30,
+      "reloadSeconds": 2.02
+    },
+    {
+      "name": "St. Elmo's Engine",
+      "weaponClass": "assaultRifle",
+      "rarity": "exotic",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.24
+    },
+    {
+      "name": "Steamer",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 650,
+      "magazineSize": 30,
+      "reloadSeconds": 2.02
+    },
+    {
+      "name": "Strega",
+      "weaponClass": "assaultRifle",
+      "rarity": "exotic",
+      "rpm": 700,
+      "magazineSize": 20,
+      "reloadSeconds": 2.14
+    },
+    {
+      "name": "Tactical Mk 16",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 650,
+      "magazineSize": 30,
+      "reloadSeconds": 2.02
+    },
+    {
+      "name": "Test Subject",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 700,
+      "magazineSize": 30,
+      "reloadSeconds": 2.04
+    },
+    {
+      "name": "The Archivist",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 650,
+      "magazineSize": 30,
+      "reloadSeconds": 1.91
+    },
+    {
+      "name": "The Bighorn",
+      "weaponClass": "assaultRifle",
+      "rarity": "exotic",
+      "rpm": 800,
+      "magazineSize": 42,
+      "reloadSeconds": 2.16
+    },
+    {
+      "name": "The Drill",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 790,
+      "magazineSize": 30,
+      "reloadSeconds": 2.02
+    },
+    {
+      "name": "The Railsplitter",
+      "weaponClass": "assaultRifle",
+      "rarity": "named",
+      "rpm": 900,
+      "magazineSize": 30,
+      "reloadSeconds": 2.39
+    },
+    {
+      "name": "The Ratel",
+      "weaponClass": "assaultRifle",
+      "rarity": "exotic",
+      "rpm": 800,
+      "magazineSize": 30,
+      "reloadSeconds": 2.06
+    },
+    {
+      "name": "TKB-408",
+      "weaponClass": "assaultRifle",
+      "rarity": "regular",
+      "rpm": 600,
+      "magazineSize": 30,
+      "reloadSeconds": 1.87
+    },
+    {
+      "name": "AUG A3 Para XS",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 725,
+      "magazineSize": 25,
+      "reloadSeconds": 2.31
+    },
+    {
+      "name": "Backfire",
+      "weaponClass": "submachineGun",
+      "rarity": "exotic",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.09
+    },
+    {
+      "name": "Black Market T821",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 550,
+      "magazineSize": 32,
+      "reloadSeconds": 1.47
+    },
+    {
+      "name": "Cabaret",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 800,
+      "magazineSize": 30,
+      "reloadSeconds": 1.79
+    },
+    {
+      "name": "Clockwork",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 800,
+      "magazineSize": 30,
+      "reloadSeconds": 1.79
+    },
+    {
+      "name": "CMMG Banshee",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 900,
+      "magazineSize": 32,
+      "reloadSeconds": 1.92
+    },
+    {
+      "name": "Cold Relations",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 700,
+      "magazineSize": 53,
+      "reloadSeconds": 1.46
+    },
+    {
+      "name": "Converted SMG-9",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 1000,
+      "magazineSize": 32,
+      "reloadSeconds": 2.26
+    },
+    {
+      "name": "Converted SMG-9 A2",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 1000,
+      "magazineSize": 32,
+      "reloadSeconds": 2.3
+    },
+    {
+      "name": "Dark Winter",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 1200,
+      "magazineSize": 25,
+      "reloadSeconds": 2.06
+    },
+    {
+      "name": "Emeline's Guard",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 1100,
+      "magazineSize": 50,
+      "reloadSeconds": 1.57
+    },
+    {
+      "name": "Enhanced AUG A3P",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 725,
+      "magazineSize": 25,
+      "reloadSeconds": 2.31
+    },
+    {
+      "name": "Enhanced PP-19",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 700,
+      "magazineSize": 53,
+      "reloadSeconds": 1.46
+    },
+    {
+      "name": "Froth",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 1200,
+      "magazineSize": 33,
+      "reloadSeconds": 2.38
+    },
+    {
+      "name": "Grown Great",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 900,
+      "magazineSize": 50,
+      "reloadSeconds": 1.54
+    },
+    {
+      "name": "Interchange",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 725,
+      "magazineSize": 25,
+      "reloadSeconds": 2.31
+    },
+    {
+      "name": "Lady Death",
+      "weaponClass": "submachineGun",
+      "rarity": "exotic",
+      "rpm": 900,
+      "magazineSize": 32,
+      "reloadSeconds": 1.92
+    },
+    {
+      "name": "M1928",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 600,
+      "magazineSize": 30,
+      "reloadSeconds": 1.46
+    },
+    {
+      "name": "MP5 ST",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 800,
+      "magazineSize": 30,
+      "reloadSeconds": 1.79
+    },
+    {
+      "name": "MP5-N",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 800,
+      "magazineSize": 30,
+      "reloadSeconds": 1.79
+    },
+    {
+      "name": "MP5A2",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 800,
+      "magazineSize": 30,
+      "reloadSeconds": 1.79
+    },
+    {
+      "name": "MP7",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 950,
+      "magazineSize": 40,
+      "reloadSeconds": 1.59
+    },
+    {
+      "name": "Old Glory",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 550,
+      "magazineSize": 32,
+      "reloadSeconds": 1.47
+    },
+    {
+      "name": "Ouroboros",
+      "weaponClass": "submachineGun",
+      "rarity": "exotic",
+      "rpm": 1200,
+      "magazineSize": 25,
+      "reloadSeconds": 2.07
+    },
+    {
+      "name": "Oxpecker",
+      "weaponClass": "submachineGun",
+      "rarity": "exotic",
+      "rpm": 950,
+      "magazineSize": 40,
+      "reloadSeconds": 1.59
+    },
+    {
+      "name": "P90",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 1100,
+      "magazineSize": 50,
+      "reloadSeconds": 1.57
+    },
+    {
+      "name": "Police T821",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 550,
+      "magazineSize": 32,
+      "reloadSeconds": 1.47
+    },
+    {
+      "name": "Police UMP-45",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 650,
+      "magazineSize": 25,
+      "reloadSeconds": 1.67
+    },
+    {
+      "name": "PP-19",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 700,
+      "magazineSize": 53,
+      "reloadSeconds": 1.46
+    },
+    {
+      "name": "Purist",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 1000,
+      "magazineSize": 32,
+      "reloadSeconds": 2.3
+    },
+    {
+      "name": "Safety Distance",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.09
+    },
+    {
+      "name": "SIG MPX",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.09
+    },
+    {
+      "name": "Slingshot",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 650,
+      "magazineSize": 25,
+      "reloadSeconds": 1.67
+    },
+    {
+      "name": "Swap Chain",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 950,
+      "magazineSize": 40,
+      "reloadSeconds": 1.59
+    },
+    {
+      "name": "Tactical AUG A3P",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 725,
+      "magazineSize": 25,
+      "reloadSeconds": 2.31
+    },
+    {
+      "name": "Tactical UMP-45",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 650,
+      "magazineSize": 25,
+      "reloadSeconds": 1.67
+    },
+    {
+      "name": "Tactical Vector SBR 9mm",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 1200,
+      "magazineSize": 19,
+      "reloadSeconds": 1.69
+    },
+    {
+      "name": "The Apartment",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 850,
+      "magazineSize": 30,
+      "reloadSeconds": 2.09
+    },
+    {
+      "name": "The Chatterbox",
+      "weaponClass": "submachineGun",
+      "rarity": "exotic",
+      "rpm": 850,
+      "magazineSize": 50,
+      "reloadSeconds": 1.57
+    },
+    {
+      "name": "The Grudge",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 900,
+      "magazineSize": 32,
+      "reloadSeconds": 1.92
+    },
+    {
+      "name": "The Sleigher",
+      "weaponClass": "submachineGun",
+      "rarity": "named",
+      "rpm": 900,
+      "magazineSize": 50,
+      "reloadSeconds": 1.54
+    },
+    {
+      "name": "Tommy Gun",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 900,
+      "magazineSize": 50,
+      "reloadSeconds": 1.54
+    },
+    {
+      "name": "Underboss",
+      "weaponClass": "submachineGun",
+      "rarity": "exotic",
+      "rpm": 900,
+      "magazineSize": 50,
+      "reloadSeconds": 1.54
+    },
+    {
+      "name": "Vector SBR .45 ACP",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 1200,
+      "magazineSize": 25,
+      "reloadSeconds": 2.06
+    },
+    {
+      "name": "Vector SBR 9mm",
+      "weaponClass": "submachineGun",
+      "rarity": "regular",
+      "rpm": 1200,
+      "magazineSize": 33,
+      "reloadSeconds": 2.38
+    },
+    {
+      "name": "Bellringer",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 800,
+      "magazineSize": 50,
+      "reloadSeconds": 3.01
+    },
+    {
+      "name": "Big Alejandro",
+      "weaponClass": "lightMachineGun",
+      "rarity": "exotic",
+      "rpm": 1100,
+      "magazineSize": 200,
+      "reloadSeconds": 4.03
+    },
+    {
+      "name": "Big Show",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 800,
+      "magazineSize": 50,
+      "reloadSeconds": 2.96
+    },
+    {
+      "name": "Black Friday",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 850,
+      "magazineSize": 100,
+      "reloadSeconds": 4.54
+    },
+    {
+      "name": "Black Market M60 E6",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 600,
+      "magazineSize": 100,
+      "reloadSeconds": 3.85
+    },
+    {
+      "name": "Black Market RPK-74",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 600,
+      "magazineSize": 40,
+      "reloadSeconds": 4
+    },
+    {
+      "name": "Bluescreen",
+      "weaponClass": "lightMachineGun",
+      "rarity": "exotic",
+      "rpm": 600,
+      "magazineSize": 200,
+      "reloadSeconds": 3.1
+    },
+    {
+      "name": "Bullet King",
+      "weaponClass": "lightMachineGun",
+      "rarity": "exotic",
+      "rpm": 750,
+      "magazineSize": 1000,
+      "reloadSeconds": 0
+    },
+    {
+      "name": "Carnage",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 750,
+      "magazineSize": 100,
+      "reloadSeconds": 4
+    },
+    {
+      "name": "Classic M60",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 600,
+      "magazineSize": 100,
+      "reloadSeconds": 3.75
+    },
+    {
+      "name": "Classic RPK-74",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 600,
+      "magazineSize": 40,
+      "reloadSeconds": 4
+    },
+    {
+      "name": "Cricket",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 750,
+      "magazineSize": 200,
+      "reloadSeconds": 3.63
+    },
+    {
+      "name": "Custom L86 A2",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 700,
+      "magazineSize": 30,
+      "reloadSeconds": 3.18
+    },
+    {
+      "name": "Dare",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 750,
+      "magazineSize": 200,
+      "reloadSeconds": 3.63
+    },
+    {
+      "name": "Gear Shift",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 850,
+      "magazineSize": 100,
+      "reloadSeconds": 4.54
+    },
+    {
+      "name": "Good Times",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 600,
+      "magazineSize": 100,
+      "reloadSeconds": 3.85
+    },
+    {
+      "name": "GR9",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 750,
+      "magazineSize": 200,
+      "reloadSeconds": 3.63
+    },
+    {
+      "name": "Infantry MG5",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 800,
+      "magazineSize": 50,
+      "reloadSeconds": 3.01
+    },
+    {
+      "name": "Insult To Injury",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 700,
+      "magazineSize": 30,
+      "reloadSeconds": 3.18
+    },
+    {
+      "name": "Iron Lung",
+      "weaponClass": "lightMachineGun",
+      "rarity": "exotic",
+      "rpm": 800,
+      "magazineSize": 50,
+      "reloadSeconds": 2.96
+    },
+    {
+      "name": "IWI NEGEV",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 750,
+      "magazineSize": 100,
+      "reloadSeconds": 4
+    },
+    {
+      "name": "M249 B",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 850,
+      "magazineSize": 100,
+      "reloadSeconds": 4.54
+    },
+    {
+      "name": "MG5",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 800,
+      "magazineSize": 50,
+      "reloadSeconds": 2.96
+    },
+    {
+      "name": "Military L86 LSW",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 700,
+      "magazineSize": 30,
+      "reloadSeconds": 3.18
+    },
+    {
+      "name": "Military M60 E4",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 600,
+      "magazineSize": 100,
+      "reloadSeconds": 3.85
+    },
+    {
+      "name": "Military MK46",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 850,
+      "magazineSize": 100,
+      "reloadSeconds": 4.54
+    },
+    {
+      "name": "Military RPK-74",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 600,
+      "magazineSize": 40,
+      "reloadSeconds": 4
+    },
+    {
+      "name": "New Reliable",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 600,
+      "magazineSize": 40,
+      "reloadSeconds": 4
+    },
+    {
+      "name": "Pakhan",
+      "weaponClass": "lightMachineGun",
+      "rarity": "exotic",
+      "rpm": 600,
+      "magazineSize": 40,
+      "reloadSeconds": 4
+    },
+    {
+      "name": "Pestilence",
+      "weaponClass": "lightMachineGun",
+      "rarity": "exotic",
+      "rpm": 850,
+      "magazineSize": 100,
+      "reloadSeconds": 4.54
+    },
+    {
+      "name": "Quiet Roar",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 580,
+      "magazineSize": 200,
+      "reloadSeconds": 3
+    },
+    {
+      "name": "Rusty",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 600,
+      "magazineSize": 40,
+      "reloadSeconds": 4
+    },
+    {
+      "name": "Sleipner",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 800,
+      "magazineSize": 50,
+      "reloadSeconds": 2.96
+    },
+    {
+      "name": "Stoner LAMG",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 580,
+      "magazineSize": 200,
+      "reloadSeconds": 3
+    },
+    {
+      "name": "Tabula Rasa",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 700,
+      "magazineSize": 30,
+      "reloadSeconds": 3.18
+    },
+    {
+      "name": "Tactical M249 Para",
+      "weaponClass": "lightMachineGun",
+      "rarity": "regular",
+      "rpm": 850,
+      "magazineSize": 100,
+      "reloadSeconds": 4.54
+    },
+    {
+      "name": "The Headline-grabber",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 600,
+      "magazineSize": 100,
+      "reloadSeconds": 3.85
+    },
+    {
+      "name": "The Stinger",
+      "weaponClass": "lightMachineGun",
+      "rarity": "named",
+      "rpm": 850,
+      "magazineSize": 100,
+      "reloadSeconds": 4.54
+    },
+    {
+      "name": "Vertigo",
+      "weaponClass": "lightMachineGun",
+      "rarity": "exotic",
+      "rpm": 750,
+      "magazineSize": 200,
+      "reloadSeconds": 3.63
+    },
+    {
+      "name": "1886",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 100,
+      "magazineSize": 8,
+      "reloadSeconds": 3.46
+    },
+    {
+      "name": "Achilles",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 420,
+      "magazineSize": 20,
+      "reloadSeconds": 2.88
+    },
+    {
+      "name": "ACR SS",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 420,
+      "magazineSize": 30,
+      "reloadSeconds": 2.63
+    },
+    {
+      "name": "Artist's Tool",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 320,
+      "magazineSize": 20,
+      "reloadSeconds": 2.63
+    },
+    {
+      "name": "Baker's Dozen",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 180,
+      "magazineSize": 10,
+      "reloadSeconds": 2.6
+    },
+    {
+      "name": "Bittersweet",
+      "weaponClass": "rifle",
+      "rarity": "exotic",
+      "rpm": 180,
+      "magazineSize": 10,
+      "reloadSeconds": 2.6
+    },
+    {
+      "name": "Brain Break",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 380,
+      "magazineSize": 20,
+      "reloadSeconds": 2.85
+    },
+    {
+      "name": "Classic M1A",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 180,
+      "magazineSize": 10,
+      "reloadSeconds": 2.6
+    },
+    {
+      "name": "Cooler",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 320,
+      "magazineSize": 100,
+      "reloadSeconds": 3
+    },
+    {
+      "name": "Diamondback",
+      "weaponClass": "rifle",
+      "rarity": "exotic",
+      "rpm": 100,
+      "magazineSize": 8,
+      "reloadSeconds": 3.47
+    },
+    {
+      "name": "Doctor Home",
+      "weaponClass": "rifle",
+      "rarity": "exotic",
+      "rpm": 320,
+      "magazineSize": 10,
+      "reloadSeconds": 2.31
+    },
+    {
+      "name": "Everlasting Gaze",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 275,
+      "magazineSize": 10,
+      "reloadSeconds": 2.45
+    },
+    {
+      "name": "Harmony",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 300,
+      "magazineSize": 30,
+      "reloadSeconds": 1.94
+    },
+    {
+      "name": "Lichtenberg",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 180,
+      "magazineSize": 10,
+      "reloadSeconds": 2.6
+    },
+    {
+      "name": "Lightweight M4",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 360,
+      "magazineSize": 30,
+      "reloadSeconds": 2.03
+    },
+    {
+      "name": "LVOA-C",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 380,
+      "magazineSize": 30,
+      "reloadSeconds": 2.08
+    },
+    {
+      "name": "M16A2",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 400,
+      "magazineSize": 30,
+      "reloadSeconds": 2.44
+    },
+    {
+      "name": "M1A CQB",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 320,
+      "magazineSize": 10,
+      "reloadSeconds": 2.32
+    },
+    {
+      "name": "Merciless",
+      "weaponClass": "rifle",
+      "rarity": "exotic",
+      "rpm": 400,
+      "magazineSize": 30,
+      "reloadSeconds": 2.17
+    },
+    {
+      "name": "Military MK17",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 275,
+      "magazineSize": 10,
+      "reloadSeconds": 2.45
+    },
+    {
+      "name": "Police MK17",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 275,
+      "magazineSize": 10,
+      "reloadSeconds": 2.45
+    },
+    {
+      "name": "Power Spike",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 100,
+      "magazineSize": 8,
+      "reloadSeconds": 3.46
+    },
+    {
+      "name": "Resolute Mk47",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 300,
+      "magazineSize": 30,
+      "reloadSeconds": 1.94
+    },
+    {
+      "name": "Ruthless",
+      "weaponClass": "rifle",
+      "rarity": "exotic",
+      "rpm": 400,
+      "magazineSize": 30,
+      "reloadSeconds": 2.17
+    },
+    {
+      "name": "SIG 716",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 320,
+      "magazineSize": 20,
+      "reloadSeconds": 2.68
+    },
+    {
+      "name": "SIG 716 CQB",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 320,
+      "magazineSize": 20,
+      "reloadSeconds": 2.63
+    },
+    {
+      "name": "Socom M1A",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 320,
+      "magazineSize": 10,
+      "reloadSeconds": 2.32
+    },
+    {
+      "name": "Stage Left",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 320,
+      "magazineSize": 10,
+      "reloadSeconds": 2.32
+    },
+    {
+      "name": "Steel & Sons ACR",
+      "weaponClass": "rifle",
+      "rarity": "exotic",
+      "rpm": 420,
+      "magazineSize": 30,
+      "reloadSeconds": 2.63
+    },
+    {
+      "name": "Surge",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 380,
+      "magazineSize": 30,
+      "reloadSeconds": 2.08
+    },
+    {
+      "name": "Teapot",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 360,
+      "magazineSize": 30,
+      "reloadSeconds": 2.03
+    },
+    {
+      "name": "The Claw",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 240,
+      "magazineSize": 30,
+      "reloadSeconds": 1.73
+    },
+    {
+      "name": "The Quartermaster",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 240,
+      "magazineSize": 30,
+      "reloadSeconds": 2.14
+    },
+    {
+      "name": "The Ravenous",
+      "weaponClass": "rifle",
+      "rarity": "exotic",
+      "rpm": 240,
+      "magazineSize": 60,
+      "reloadSeconds": 2.4
+    },
+    {
+      "name": "The Virginian",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 100,
+      "magazineSize": 8,
+      "reloadSeconds": 3.46
+    },
+    {
+      "name": "Trader",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 420,
+      "magazineSize": 30,
+      "reloadSeconds": 2.63
+    },
+    {
+      "name": "UIC15 MOD2",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 240,
+      "magazineSize": 30,
+      "reloadSeconds": 1.73
+    },
+    {
+      "name": "Urban MDR",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 380,
+      "magazineSize": 20,
+      "reloadSeconds": 2.85
+    },
+    {
+      "name": "USC .45 ACP",
+      "weaponClass": "rifle",
+      "rarity": "regular",
+      "rpm": 420,
+      "magazineSize": 20,
+      "reloadSeconds": 2.88
+    },
+    {
+      "name": "Vindicator",
+      "weaponClass": "rifle",
+      "rarity": "exotic",
+      "rpm": 380,
+      "magazineSize": 20,
+      "reloadSeconds": 2.85
+    },
+    {
+      "name": "Whisper",
+      "weaponClass": "rifle",
+      "rarity": "named",
+      "rpm": 400,
+      "magazineSize": 30,
+      "reloadSeconds": 2.44
+    },
+    {
+      "name": "Adrestia",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 60,
+      "magazineSize": 5,
+      "reloadSeconds": 3.15
+    },
+    {
+      "name": "Brutus",
+      "weaponClass": "marksmanRifle",
+      "rarity": "named",
+      "rpm": 55,
+      "magazineSize": 7,
+      "reloadSeconds": 3.98
+    },
+    {
+      "name": "Classic M44 Carbine",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 55,
+      "magazineSize": 5,
+      "reloadSeconds": 4.29
+    },
+    {
+      "name": "Commando",
+      "weaponClass": "marksmanRifle",
+      "rarity": "named",
+      "rpm": 260,
+      "magazineSize": 10,
+      "reloadSeconds": 2.85
+    },
+    {
+      "name": "Covert SRS",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 60,
+      "magazineSize": 7,
+      "reloadSeconds": 4.29
+    },
+    {
+      "name": "Custom M44",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 55,
+      "magazineSize": 5,
+      "reloadSeconds": 4.29
+    },
+    {
+      "name": "Designated Hitter",
+      "weaponClass": "marksmanRifle",
+      "rarity": "named",
+      "rpm": 60,
+      "magazineSize": 5,
+      "reloadSeconds": 3.15
+    },
+    {
+      "name": "Dread Edict",
+      "weaponClass": "marksmanRifle",
+      "rarity": "exotic",
+      "rpm": 260,
+      "magazineSize": 10,
+      "reloadSeconds": 2.73
+    },
+    {
+      "name": "Ekim's Long Stick",
+      "weaponClass": "marksmanRifle",
+      "rarity": "named",
+      "rpm": 55,
+      "magazineSize": 7,
+      "reloadSeconds": 7.05
+    },
+    {
+      "name": "G28",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 180,
+      "magazineSize": 20,
+      "reloadSeconds": 3.6
+    },
+    {
+      "name": "Handbasket",
+      "weaponClass": "marksmanRifle",
+      "rarity": "named",
+      "rpm": 60,
+      "magazineSize": 10,
+      "reloadSeconds": 3.15
+    },
+    {
+      "name": "Hunting M44",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 55,
+      "magazineSize": 5,
+      "reloadSeconds": 4.29
+    },
+    {
+      "name": "Incendia",
+      "weaponClass": "marksmanRifle",
+      "rarity": "named",
+      "rpm": 60,
+      "magazineSize": 7,
+      "reloadSeconds": 4.29
+    },
+    {
+      "name": "Instigator",
+      "weaponClass": "marksmanRifle",
+      "rarity": "named",
+      "rpm": 55,
+      "magazineSize": 5,
+      "reloadSeconds": 4.29
+    },
+    {
+      "name": "M700 Carbon",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 55,
+      "magazineSize": 7,
+      "reloadSeconds": 3.98
+    },
+    {
+      "name": "M700 Tactical",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 55,
+      "magazineSize": 7,
+      "reloadSeconds": 3.98
+    },
+    {
+      "name": "Mantis",
+      "weaponClass": "marksmanRifle",
+      "rarity": "exotic",
+      "rpm": 60,
+      "magazineSize": 7,
+      "reloadSeconds": 4.3
+    },
+    {
+      "name": "Model 700",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 55,
+      "magazineSize": 7,
+      "reloadSeconds": 7.05
+    },
+    {
+      "name": "Nemesis",
+      "weaponClass": "marksmanRifle",
+      "rarity": "exotic",
+      "rpm": 50,
+      "magazineSize": 5,
+      "reloadSeconds": 3.2
+    },
+    {
+      "name": "Oh Carol",
+      "weaponClass": "marksmanRifle",
+      "rarity": "named",
+      "rpm": 55,
+      "magazineSize": 5,
+      "reloadSeconds": 4.29
+    },
+    {
+      "name": "Paratrooper SVD",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 260,
+      "magazineSize": 10,
+      "reloadSeconds": 2.85
+    },
+    {
+      "name": "Pinprick",
+      "weaponClass": "marksmanRifle",
+      "rarity": "named",
+      "rpm": 60,
+      "magazineSize": 7,
+      "reloadSeconds": 4.29
+    },
+    {
+      "name": "Prima Donna",
+      "weaponClass": "marksmanRifle",
+      "rarity": "exotic",
+      "rpm": 55,
+      "magazineSize": 5,
+      "reloadSeconds": 4.29
+    },
+    {
+      "name": "Relic",
+      "weaponClass": "marksmanRifle",
+      "rarity": "named",
+      "rpm": 180,
+      "magazineSize": 20,
+      "reloadSeconds": 3.6
+    },
+    {
+      "name": "Sacrum Imperium",
+      "weaponClass": "marksmanRifle",
+      "rarity": "exotic",
+      "rpm": 180,
+      "magazineSize": 20,
+      "reloadSeconds": 3.6
+    },
+    {
+      "name": "Scalpel",
+      "weaponClass": "marksmanRifle",
+      "rarity": "named",
+      "rpm": 70,
+      "magazineSize": 7,
+      "reloadSeconds": 3.04
+    },
+    {
+      "name": "Shroud",
+      "weaponClass": "marksmanRifle",
+      "rarity": "exotic",
+      "rpm": 55,
+      "magazineSize": 7,
+      "reloadSeconds": 3.98
+    },
+    {
+      "name": "SOCOM Mk20 SSR",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 275,
+      "magazineSize": 20,
+      "reloadSeconds": 4.99
+    },
+    {
+      "name": "SR-1",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 60,
+      "magazineSize": 5,
+      "reloadSeconds": 3.15
+    },
+    {
+      "name": "SRS A1",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 60,
+      "magazineSize": 7,
+      "reloadSeconds": 4.29
+    },
+    {
+      "name": "Surplus SVD",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 260,
+      "magazineSize": 10,
+      "reloadSeconds": 2.85
+    },
+    {
+      "name": "Tactical .308",
+      "weaponClass": "marksmanRifle",
+      "rarity": "regular",
+      "rpm": 70,
+      "magazineSize": 7,
+      "reloadSeconds": 3.04
+    },
+    {
+      "name": "The Darkness",
+      "weaponClass": "marksmanRifle",
+      "rarity": "named",
+      "rpm": 275,
+      "magazineSize": 20,
+      "reloadSeconds": 4.99
+    },
+    {
+      "name": "The White Death",
+      "weaponClass": "marksmanRifle",
+      "rarity": "named",
+      "rpm": 55,
+      "magazineSize": 5,
+      "reloadSeconds": 4.29
+    },
+    {
+      "name": "ACS-12",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 300,
+      "magazineSize": 20,
+      "reloadSeconds": 3.35
+    },
+    {
+      "name": "Backup Boomstick",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 200,
+      "magazineSize": 2,
+      "reloadSeconds": 2.51
+    },
+    {
+      "name": "Black Market SASG-12 S",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 180,
+      "magazineSize": 7,
+      "reloadSeconds": 3.05
+    },
+    {
+      "name": "Boomstick",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 200,
+      "magazineSize": 2,
+      "reloadSeconds": 3.89
+    },
+    {
+      "name": "Cuelebre",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 75,
+      "magazineSize": 5,
+      "reloadSeconds": 3.34
+    },
+    {
+      "name": "Custom M870 MCS",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 75,
+      "magazineSize": 5,
+      "reloadSeconds": 3.34
+    },
+    {
+      "name": "Double Barrel Shotgun",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 200,
+      "magazineSize": 2,
+      "reloadSeconds": 3.89
+    },
+    {
+      "name": "Enforcer",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 160,
+      "magazineSize": 8,
+      "reloadSeconds": 4.65
+    },
+    {
+      "name": "Fafnir",
+      "weaponClass": "shotgun",
+      "rarity": "exotic",
+      "rpm": 75,
+      "magazineSize": 5,
+      "reloadSeconds": 3.34
+    },
+    {
+      "name": "Firestarter",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 200,
+      "magazineSize": 2,
+      "reloadSeconds": 2.51
+    },
+    {
+      "name": "Inconspicuous",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 180,
+      "magazineSize": 7,
+      "reloadSeconds": 3.05
+    },
+    {
+      "name": "KSG Shotgun",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 70,
+      "magazineSize": 12,
+      "reloadSeconds": 7.98
+    },
+    {
+      "name": "Lefty",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 300,
+      "magazineSize": 20,
+      "reloadSeconds": 3.35
+    },
+    {
+      "name": "Like Glue",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 160,
+      "magazineSize": 8,
+      "reloadSeconds": 4.65
+    },
+    {
+      "name": "Lockdown",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 75,
+      "magazineSize": 5,
+      "reloadSeconds": 3.34
+    },
+    {
+      "name": "Lullaby",
+      "weaponClass": "shotgun",
+      "rarity": "exotic",
+      "rpm": 70,
+      "magazineSize": 8,
+      "reloadSeconds": 5.5
+    },
+    {
+      "name": "M870 Express",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 75,
+      "magazineSize": 5,
+      "reloadSeconds": 3.34
+    },
+    {
+      "name": "Marine Super 90",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 160,
+      "magazineSize": 8,
+      "reloadSeconds": 4.65
+    },
+    {
+      "name": "Military M870",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 75,
+      "magazineSize": 5,
+      "reloadSeconds": 3.34
+    },
+    {
+      "name": "Overlord",
+      "weaponClass": "shotgun",
+      "rarity": "exotic",
+      "rpm": 70,
+      "magazineSize": 12,
+      "reloadSeconds": 7.99
+    },
+    {
+      "name": "Rock n' Roll",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 300,
+      "magazineSize": 20,
+      "reloadSeconds": 3.35
+    },
+    {
+      "name": "SASG-12",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 180,
+      "magazineSize": 7,
+      "reloadSeconds": 3.05
+    },
+    {
+      "name": "Sawed-Off Double Barrel",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 200,
+      "magazineSize": 2,
+      "reloadSeconds": 2.51
+    },
+    {
+      "name": "Scorpio",
+      "weaponClass": "shotgun",
+      "rarity": "exotic",
+      "rpm": 130,
+      "magazineSize": 7,
+      "reloadSeconds": 3
+    },
+    {
+      "name": "Sheriff",
+      "weaponClass": "shotgun",
+      "rarity": "exotic",
+      "rpm": 160,
+      "magazineSize": 8,
+      "reloadSeconds": 4.65
+    },
+    {
+      "name": "Six12",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 130,
+      "magazineSize": 7,
+      "reloadSeconds": 3
+    },
+    {
+      "name": "SPAS-12",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 70,
+      "magazineSize": 8,
+      "reloadSeconds": 4.65
+    },
+    {
+      "name": "Stack Broker",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 360,
+      "magazineSize": 20,
+      "reloadSeconds": 3.35
+    },
+    {
+      "name": "Super 90",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 160,
+      "magazineSize": 8,
+      "reloadSeconds": 4.65
+    },
+    {
+      "name": "Sweet Dreams",
+      "weaponClass": "shotgun",
+      "rarity": "exotic",
+      "rpm": 70,
+      "magazineSize": 8,
+      "reloadSeconds": 5.5
+    },
+    {
+      "name": "Tactical SASG-12 K",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 180,
+      "magazineSize": 7,
+      "reloadSeconds": 3.05
+    },
+    {
+      "name": "Tactical Super 90 SBS",
+      "weaponClass": "shotgun",
+      "rarity": "regular",
+      "rpm": 160,
+      "magazineSize": 8,
+      "reloadSeconds": 4.65
+    },
+    {
+      "name": "The Mop",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 130,
+      "magazineSize": 7,
+      "reloadSeconds": 3
+    },
+    {
+      "name": "The Send-Off",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 70,
+      "magazineSize": 12,
+      "reloadSeconds": 7.98
+    },
+    {
+      "name": "Thorn",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 70,
+      "magazineSize": 8,
+      "reloadSeconds": 4.65
+    },
+    {
+      "name": "Tsunami",
+      "weaponClass": "shotgun",
+      "rarity": "named",
+      "rpm": 180,
+      "magazineSize": 7,
+      "reloadSeconds": 3.05
+    },
+    {
+      "name": "586 Magnum",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 160,
+      "magazineSize": 6,
+      "reloadSeconds": 2.54
+    },
+    {
+      "name": "93R",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 700,
+      "magazineSize": 20,
+      "reloadSeconds": 1.71
+    },
+    {
+      "name": "Blackout",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 400,
+      "magazineSize": 15,
+      "reloadSeconds": 1.99
+    },
+    {
+      "name": "Busy Little Bee",
+      "weaponClass": "pistol",
+      "rarity": "exotic",
+      "rpm": 400,
+      "magazineSize": 10,
+      "reloadSeconds": 1.78
+    },
+    {
+      "name": "Custom PF45",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 370,
+      "magazineSize": 10,
+      "reloadSeconds": 1.77
+    },
+    {
+      "name": "D50",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 200,
+      "magazineSize": 8,
+      "reloadSeconds": 2.24
+    },
+    {
+      "name": "Diceros",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 180,
+      "magazineSize": 6,
+      "reloadSeconds": 2
+    },
+    {
+      "name": "Diceros Special",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 180,
+      "magazineSize": 6,
+      "reloadSeconds": 1.93
+    },
+    {
+      "name": "First Wave PF45",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 370,
+      "magazineSize": 10,
+      "reloadSeconds": 1.74
+    },
+    {
+      "name": "Kard-45",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 310,
+      "magazineSize": 10,
+      "reloadSeconds": 1.71
+    },
+    {
+      "name": "Liberty",
+      "weaponClass": "pistol",
+      "rarity": "exotic",
+      "rpm": 200,
+      "magazineSize": 8,
+      "reloadSeconds": 2.24
+    },
+    {
+      "name": "Lightning Rod",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 370,
+      "magazineSize": 10,
+      "reloadSeconds": 1.77
+    },
+    {
+      "name": "M1911",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 310,
+      "magazineSize": 7,
+      "reloadSeconds": 2.24
+    },
+    {
+      "name": "M45A1",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 310,
+      "magazineSize": 7,
+      "reloadSeconds": 2.33
+    },
+    {
+      "name": "Maxim 9",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 280,
+      "magazineSize": 17,
+      "reloadSeconds": 1.39
+    },
+    {
+      "name": "Military M9",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 350,
+      "magazineSize": 15,
+      "reloadSeconds": 1.9
+    },
+    {
+      "name": "Mosquito",
+      "weaponClass": "pistol",
+      "rarity": "exotic",
+      "rpm": 350,
+      "magazineSize": 15,
+      "reloadSeconds": 1.9
+    },
+    {
+      "name": "Mozambique Special",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 310,
+      "magazineSize": 7,
+      "reloadSeconds": 2.33
+    },
+    {
+      "name": "Officer's M9 A1",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 350,
+      "magazineSize": 15,
+      "reloadSeconds": 1.96
+    },
+    {
+      "name": "Orbit",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 160,
+      "magazineSize": 6,
+      "reloadSeconds": 2.54
+    },
+    {
+      "name": "P320 XCompact",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 380,
+      "magazineSize": 17,
+      "reloadSeconds": 1.77
+    },
+    {
+      "name": "Police 686 Magnum",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 160,
+      "magazineSize": 6,
+      "reloadSeconds": 2.54
+    },
+    {
+      "name": "Prophet",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 160,
+      "magazineSize": 6,
+      "reloadSeconds": 2.54
+    },
+    {
+      "name": "Px4 Storm Type F",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 380,
+      "magazineSize": 14,
+      "reloadSeconds": 1.63
+    },
+    {
+      "name": "Px4 Storm Type T",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 380,
+      "magazineSize": 14,
+      "reloadSeconds": 1.63
+    },
+    {
+      "name": "Quickstep",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 310,
+      "magazineSize": 7,
+      "reloadSeconds": 2.33
+    },
+    {
+      "name": "Rabid D50",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 200,
+      "magazineSize": 8,
+      "reloadSeconds": 2.24
+    },
+    {
+      "name": "Regulus",
+      "weaponClass": "pistol",
+      "rarity": "exotic",
+      "rpm": 160,
+      "magazineSize": 6,
+      "reloadSeconds": 2.78
+    },
+    {
+      "name": "Sharpshooter's 93R",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 700,
+      "magazineSize": 20,
+      "reloadSeconds": 1.71
+    },
+    {
+      "name": "Snubnosed Diceros",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 180,
+      "magazineSize": 6,
+      "reloadSeconds": 1.98
+    },
+    {
+      "name": "Survivalist D50",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 200,
+      "magazineSize": 8,
+      "reloadSeconds": 2.24
+    },
+    {
+      "name": "Tactical M1911",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 310,
+      "magazineSize": 7,
+      "reloadSeconds": 2.33
+    },
+    {
+      "name": "TDI \"Kard\" Custom",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 310,
+      "magazineSize": 10,
+      "reloadSeconds": 1.71
+    },
+    {
+      "name": "Tempest",
+      "weaponClass": "pistol",
+      "rarity": "exotic",
+      "rpm": 700,
+      "magazineSize": 30,
+      "reloadSeconds": 2.38
+    },
+    {
+      "name": "The Crooked Strap",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 350,
+      "magazineSize": 15,
+      "reloadSeconds": 1.96
+    },
+    {
+      "name": "The Harvest",
+      "weaponClass": "pistol",
+      "rarity": "named",
+      "rpm": 149,
+      "magazineSize": 6,
+      "reloadSeconds": 2.54
+    },
+    {
+      "name": "Whiplash",
+      "weaponClass": "pistol",
+      "rarity": "exotic",
+      "rpm": 180,
+      "magazineSize": 6,
+      "reloadSeconds": 1.93
+    },
+    {
+      "name": "X-45",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 400,
+      "magazineSize": 15,
+      "reloadSeconds": 1.99
+    },
+    {
+      "name": "X-45 Tactical",
+      "weaponClass": "pistol",
+      "rarity": "regular",
+      "rpm": 400,
+      "magazineSize": 15,
+      "reloadSeconds": 1.99
+    }
+  ]
+}

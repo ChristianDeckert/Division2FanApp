@@ -70,6 +70,8 @@ nonisolated enum Theme {
         static let xl: CGFloat = 32
     }
 
+    /// Widest a single column of panels gets, so wide displays add margin instead of stretching.
+    static let readableWidth: CGFloat = 560
     static let chamfer: CGFloat = 12
     static let chipRadius: CGFloat = 8
 }

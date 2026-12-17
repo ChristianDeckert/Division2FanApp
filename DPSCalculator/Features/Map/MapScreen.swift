@@ -46,15 +46,8 @@ struct MapScreen: View {
                 EmptyView()
             }
         }
-        .navigationTitle(Text("Map of Washington DC"))
-        .navigationBarTitleDisplayMode(.inline)
+        .hudScreenTitle("Map of Washington DC")
         .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("Map of Washington DC")
-                    .font(.hudHeadline)
-                    .textCase(.uppercase)
-                    .foregroundStyle(Color.hudTextPrimary)
-            }
             ToolbarItem(placement: .topBarTrailing) {
                 Link(destination: Self.mapURL) {
                     Label { Text("Open in Safari") } icon: { Image(systemName: "safari") }

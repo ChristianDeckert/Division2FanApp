@@ -10,56 +10,51 @@ final class CalculatorStore {
         case invalid([InputIssue])
     }
 
-    struct RestoreNotice: Equatable {
-        let stateWasReset: Bool
-        let droppedModifierCount: Int
-    }
-
     let catalog: ModifierCatalog
+    let weapons: WeaponCatalog
     private let stateStore: any CalculatorStateStore
-    private let logger = Logger(subsystem: "com.christiandeckertapps.dpscalculator", category: "calculator")
+    let logger = Logger(subsystem: "com.christiandeckertapps.dpscalculator", category: "calculator")
     private var saveTask: Task<Void, Never>?
+    /// Set while a build is copied into the inputs, so loading it neither saves it into its slot
+    /// nor recomputes once per property.
+    @ObservationIgnored private var isLoadingBuild = false
 
-    var input: DamageInput { didSet { stateChanged() } }
-    private(set) var selections: [ModifierSelection] { didSet { stateChanged() } }
-    var options: ModelOptions { didSet { stateChanged() } }
+    var input: DamageInput { didSet { buildChanged() } }
+    private(set) var selections: [ModifierSelection] { didSet { buildChanged() } }
+    var options: ModelOptions { didSet { buildChanged() } }
     var selectedTarget: Target { didSet { scheduleSave() } }
+    /// Slots that hold a build. The selected slot may be empty: it then shows the example build
+    /// and is only filled once something is changed.
+    private(set) var builds: [BuildSlot: Build]
+    private(set) var selectedSlot: BuildSlot
 
     private(set) var outcome: Outcome
     private(set) var activeModifiers: [ActiveModifier] = []
     var restoreNotice: RestoreNotice?
+    /// What the last modifier switch or variant change switched off, shown in the Modifiers sheet.
+    private(set) var slotReplacements: [SlotReplacement] = []
 
-    init(catalog: ModifierCatalog, stateStore: any CalculatorStateStore) {
+    init(catalog: ModifierCatalog, weapons: WeaponCatalog, stateStore: any CalculatorStateStore) {
         self.catalog = catalog
+        self.weapons = weapons
         self.stateStore = stateStore
 
-        var state = CalculatorState.initial
-        var notice: RestoreNotice?
-        do {
-            if let saved = try stateStore.load() {
-                state = saved
-            }
-        } catch {
-            logger.error("Saved calculator state could not be restored: \(error.localizedDescription, privacy: .public)")
-            notice = RestoreNotice(stateWasReset: true, droppedModifierCount: 0)
-        }
-
-        let resolution = catalog.resolve(state.selections)
-        if !resolution.unknown.isEmpty {
-            let ids = resolution.unknown.map { "\($0.modifierID)/\($0.variantID)" }.joined(separator: ", ")
-            logger.error("Dropped saved modifiers missing from the catalog: \(ids, privacy: .public)")
-            notice = RestoreNotice(stateWasReset: notice?.stateWasReset ?? false,
-                                   droppedModifierCount: resolution.unknown.count)
-            state.selections.removeAll { selection in resolution.unknown.contains(selection) }
-        }
-
-        input = state.input
-        selections = state.selections
-        options = state.options
-        selectedTarget = state.selectedTarget
-        restoreNotice = notice
+        let restored = Self.restore(from: stateStore, catalog: catalog, weapons: weapons, logger: logger)
+        let document = restored.document
+        let current = document.builds[document.selectedSlot] ?? .example
+        builds = document.builds
+        selectedSlot = document.selectedSlot
+        input = current.input
+        selections = current.selections
+        options = current.options
+        selectedTarget = document.selectedTarget
+        restoreNotice = restored.notice
         outcome = .invalid([])
         recompute()
+        // Save what was cleaned up so the notice does not come back on every launch.
+        if restored.notice?.changedSavedBuilds == true {
+            saveNow()
+        }
     }
 
     var report: DamageReport? {
@@ -86,29 +81,46 @@ final class CalculatorStore {
         if isActive {
             guard selection(for: modifier) == nil else { return }
             let variant = modifier.defaultVariant
-            selections.append(ModifierSelection(modifierID: modifier.id, variantID: variant.id,
-                                                stacks: modifier.initialStacks(for: variant)))
+            select(ModifierSelection(modifierID: modifier.id, variantID: variant.id,
+                                     stacks: modifier.initialStacks(for: variant)),
+                   of: modifier, variant: variant)
         } else {
             selections.removeAll { $0.modifierID == modifier.id }
         }
     }
 
     func setVariant(_ variantID: String, for modifier: ModifierDefinition) {
-        guard let index = selections.firstIndex(where: { $0.modifierID == modifier.id }),
+        guard var selection = selection(for: modifier),
               let variant = modifier.variant(id: variantID) else { return }
-        var selection = selections[index]
         let previousMaximum = modifier.variant(id: selection.variantID)?.maxStacks ?? variant.maxStacks
         // A maxed-out 4-piece should become a maxed-out "+ chest", or the upgrade adds nothing.
         let wasAtMaximum = selection.stacks >= previousMaximum
         selection.variantID = variantID
         selection.stacks = wasAtMaximum ? variant.maxStacks : min(selection.stacks, variant.maxStacks)
-        selections[index] = selection
+        select(selection, of: modifier, variant: variant)
     }
 
-    /// Selections for another weapon class stay selected (switching back restores them) but
-    /// are left out of the calculation.
-    func isApplicable(_ modifier: ModifierDefinition) -> Bool {
-        modifier.applies(to: input.weaponClass)
+    /// Modifiers that switching `modifier` on would switch off, because they share a gear slot.
+    func modifiersReplaced(byActivating modifier: ModifierDefinition) -> [ModifierDefinition] {
+        catalog.slotConflicts(of: modifier, variant: modifier.defaultVariant, with: selections).map(\.definition)
+    }
+
+    func dismissSlotReplacements() {
+        slotReplacements = []
+    }
+
+    /// Adds or updates `selection` and switches off every modifier that shares a slot with it.
+    private func select(_ selection: ModifierSelection, of modifier: ModifierDefinition, variant: ModifierVariant) {
+        let conflicts = catalog.slotConflicts(of: modifier, variant: variant, with: selections)
+        let replacedIDs = Set(conflicts.map(\.selection.modifierID))
+        var updated = selections.filter { !replacedIDs.contains($0.modifierID) }
+        if let index = updated.firstIndex(where: { $0.modifierID == modifier.id }) {
+            updated[index] = selection
+        } else {
+            updated.append(selection)
+        }
+        selections = updated
+        slotReplacements = conflicts.map { SlotReplacement(modifierName: $0.definition.name, slot: $0.slot) }
     }
 
     func setStacks(_ stacks: Int, for modifier: ModifierDefinition) {
@@ -118,33 +130,7 @@ final class CalculatorStore {
 
     func clearModifiers() {
         selections.removeAll()
-    }
-
-    /// Relative change of the selected target's sustained DPS if `modifier` were switched on
-    /// (or, when already on, how much it currently contributes).
-    func dpsGain(of modifier: ModifierDefinition) -> Double? {
-        guard case let .report(current) = outcome, isApplicable(modifier) else { return nil }
-        let others = activeModifiers.filter { $0.definition.id != modifier.id }
-        do {
-            let without: DamageReport
-            let with: DamageReport
-            if isActive(modifier) {
-                without = try DamageEngine.evaluate(input, modifiers: others, options: options)
-                with = current
-            } else {
-                let variant = modifier.defaultVariant
-                let added = ActiveModifier(definition: modifier, variant: variant,
-                                           stacks: modifier.initialStacks(for: variant))
-                without = current
-                with = try DamageEngine.evaluate(input, modifiers: others + [added], options: options)
-            }
-            let before = without[selectedTarget].sustainedDPS
-            guard before > 0 else { return nil }
-            return with[selectedTarget].sustainedDPS / before - 1
-        } catch {
-            logger.error("DPS gain for \(modifier.id, privacy: .public) failed: \(error.issues.count) input issues")
-            return nil
-        }
+        slotReplacements = []
     }
 
     // MARK: - Inputs
@@ -153,38 +139,111 @@ final class CalculatorStore {
         let profile = weaponClass.profile
         var updated = input
         updated.weaponClass = weaponClass
+        updated.weaponName = nil
         updated.rpm = profile.rpm
         updated.magazineSize = profile.magazineSize
         updated.reloadSeconds = profile.reloadSeconds
         input = updated
     }
 
+    /// Fills class, rate of fire, magazine and reload from `weapon`; other stats stay as entered.
+    func applyWeapon(_ weapon: Weapon) {
+        var updated = input
+        updated.weaponClass = weapon.weaponClass
+        updated.weaponName = weapon.name
+        updated.rpm = weapon.rpm
+        updated.magazineSize = weapon.magazineSize
+        updated.reloadSeconds = weapon.reloadSeconds
+        input = updated
+    }
+
+    func clearWeapon() {
+        input.weaponName = nil
+    }
+
+    /// Empties the selected build and puts the target back to its default.
     func reset() {
-        let initial = CalculatorState.initial
-        input = initial.input
-        selections = initial.selections
-        options = initial.options
-        selectedTarget = initial.selectedTarget
+        resetBuild(selectedSlot)
+        selectedTarget = BuildsDocument.initial.selectedTarget
+    }
+
+    // MARK: - Builds
+
+    var currentBuild: Build {
+        Build(name: builds[selectedSlot]?.name, input: input, selections: selections, options: options)
+    }
+
+    func selectBuild(_ slot: BuildSlot) {
+        guard slot != selectedSlot else { return }
+        activate(slot)
+    }
+
+    func rename(_ slot: BuildSlot, to name: String) {
+        var build = self.build(in: slot)
+        build.name = Build.normalizedName(name)
+        builds[slot] = build
+        scheduleSave()
+    }
+
+    /// Copies `source` into `target`, replacing what `target` held, and switches to the copy.
+    func duplicate(_ source: BuildSlot, into target: BuildSlot) {
+        guard source != target else { return }
+        builds[target] = build(in: source)
+        activate(target)
+    }
+
+    /// Empties `slot`; when it is selected, the example build is shown again.
+    func resetBuild(_ slot: BuildSlot) {
+        builds[slot] = nil
+        if slot == selectedSlot {
+            load(.example)
+        }
+        scheduleSave()
+    }
+
+    /// Puts `build` into `slot`, replacing what it held, and switches to it.
+    func importBuild(_ build: Build, into slot: BuildSlot) {
+        builds[slot] = build
+        activate(slot)
+    }
+
+    private func activate(_ slot: BuildSlot) {
+        selectedSlot = slot
+        load(builds[slot] ?? .example)
+        scheduleSave()
+    }
+
+    private func load(_ build: Build) {
+        isLoadingBuild = true
+        input = build.input
+        selections = build.selections
+        options = build.options
+        isLoadingBuild = false
+        slotReplacements = []
+        recompute()
     }
 
     // MARK: - Evaluation and saving
 
-    private func stateChanged() {
+    private func buildChanged() {
+        guard !isLoadingBuild else { return }
+        builds[selectedSlot] = currentBuild
         recompute()
         scheduleSave()
     }
 
     private func recompute() {
-        activeModifiers = catalog.resolve(selections).active.filter { $0.definition.applies(to: input.weaponClass) }
+        let build = currentBuild
+        activeModifiers = applicableModifiers(of: build)
         do {
-            outcome = .report(try DamageEngine.evaluate(input, modifiers: activeModifiers, options: options))
+            outcome = .report(try DamageEngine.evaluate(build.input, modifiers: activeModifiers, options: build.options))
         } catch {
             outcome = .invalid(error.issues)
         }
     }
 
-    private var state: CalculatorState {
-        CalculatorState(input: input, selections: selections, options: options, selectedTarget: selectedTarget)
+    private var document: BuildsDocument {
+        BuildsDocument(builds: builds, selectedSlot: selectedSlot, selectedTarget: selectedTarget)
     }
 
     private func scheduleSave() {
@@ -199,9 +258,9 @@ final class CalculatorStore {
     func saveNow() {
         saveTask?.cancel()
         do {
-            try stateStore.save(state)
+            try stateStore.save(document)
         } catch {
-            logger.error("Saving calculator state failed: \(error.localizedDescription, privacy: .public)")
+            logger.error("Saving the builds failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 }

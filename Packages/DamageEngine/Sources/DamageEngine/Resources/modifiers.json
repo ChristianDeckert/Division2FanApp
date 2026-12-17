@@ -110,7 +110,10 @@
               "value": 3.5
             }
           ],
-          "maxStacks": 10
+          "maxStacks": 10,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -121,7 +124,10 @@
               "value": 4.5
             }
           ],
-          "maxStacks": 10
+          "maxStacks": 10,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -149,7 +155,10 @@
               "value": 30
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -160,7 +169,10 @@
               "value": 38
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -185,7 +197,10 @@
               "value": 42
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -196,7 +211,10 @@
               "value": 47
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -221,7 +239,10 @@
               "value": 10
             }
           ],
-          "maxStacks": 5
+          "maxStacks": 5,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -232,7 +253,10 @@
               "value": 11
             }
           ],
-          "maxStacks": 6
+          "maxStacks": 6,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -241,7 +265,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "headshot stacks"
+      "stackLabel": "headshot stacks",
+      "ramp": {
+        "per": "headshot",
+        "amount": 1
+      }
     },
     {
       "id": "overwhelm",
@@ -258,7 +286,10 @@
               "value": 10
             }
           ],
-          "maxStacks": 4
+          "maxStacks": 4,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -269,7 +300,10 @@
               "value": 12
             }
           ],
-          "maxStacks": 4
+          "maxStacks": 4,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -295,7 +329,10 @@
               "value": 15
             }
           ],
-          "maxStacks": 2
+          "maxStacks": 2,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -306,7 +343,10 @@
               "value": 20
             }
           ],
-          "maxStacks": 2
+          "maxStacks": 2,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -332,7 +372,10 @@
               "value": 40
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -357,7 +400,10 @@
               "value": 1.2
             }
           ],
-          "maxStacks": 25
+          "maxStacks": 25,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -368,7 +414,10 @@
               "value": 6
             }
           ],
-          "maxStacks": 5
+          "maxStacks": 5,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -377,7 +426,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "reload stacks"
+      "stackLabel": "reload stacks",
+      "ramp": {
+        "per": "reload",
+        "amount": 1
+      }
     },
     {
       "id": "back-and-forth",
@@ -398,7 +451,10 @@
               "value": 10
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -413,7 +469,10 @@
               "value": 13
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -438,7 +497,10 @@
               "value": 2
             }
           ],
-          "maxStacks": 15
+          "maxStacks": 15,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -449,7 +511,10 @@
               "value": 2
             }
           ],
-          "maxStacks": 20
+          "maxStacks": 20,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -477,7 +542,10 @@
               "value": 30
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -488,7 +556,10 @@
               "value": 35
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -513,7 +584,10 @@
               "value": 30
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -524,7 +598,10 @@
               "value": 35
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -549,7 +626,10 @@
               "value": 25
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -560,7 +640,10 @@
               "value": 30
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -585,7 +668,10 @@
               "value": 15
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -596,7 +682,10 @@
               "value": 20
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -621,7 +710,10 @@
               "value": 30
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -632,7 +724,10 @@
               "value": 35
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -657,7 +752,10 @@
               "value": 30
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -668,7 +766,10 @@
               "value": 35
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -693,7 +794,10 @@
               "value": 20
             }
           ],
-          "maxStacks": 3
+          "maxStacks": 3,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -704,7 +808,10 @@
               "value": 35
             }
           ],
-          "maxStacks": 2
+          "maxStacks": 2,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -730,7 +837,10 @@
               "value": 30
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -741,7 +851,10 @@
               "value": 50
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -767,7 +880,10 @@
               "value": 70
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -778,7 +894,10 @@
               "value": 90
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -803,7 +922,10 @@
               "value": 10
             }
           ],
-          "maxStacks": 5
+          "maxStacks": 5,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -814,7 +936,10 @@
               "value": 10
             }
           ],
-          "maxStacks": 8
+          "maxStacks": 8,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -823,7 +948,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "firing stacks"
+      "stackLabel": "firing stacks",
+      "ramp": {
+        "per": "firingSecond",
+        "amount": 2
+      }
     },
     {
       "id": "vindictive",
@@ -844,7 +973,10 @@
               "value": 16
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -859,7 +991,10 @@
               "value": 21
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -885,7 +1020,10 @@
               "condition": "headshotOnly"
             }
           ],
-          "maxStacks": 3
+          "maxStacks": 3,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -897,7 +1035,10 @@
               "condition": "headshotOnly"
             }
           ],
-          "maxStacks": 2
+          "maxStacks": 2,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -925,7 +1066,10 @@
               "condition": "vsHealth"
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -950,7 +1094,10 @@
               "value": 20
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -961,7 +1108,10 @@
               "value": 30
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -986,7 +1136,10 @@
               "value": 3
             }
           ],
-          "maxStacks": 40
+          "maxStacks": 40,
+          "occupies": [
+            "weaponTalent"
+          ]
         },
         {
           "id": "perfect",
@@ -997,7 +1150,10 @@
               "value": 5
             }
           ],
-          "maxStacks": 40
+          "maxStacks": 40,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1006,7 +1162,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "crit stacks"
+      "stackLabel": "crit stacks",
+      "ramp": {
+        "per": "crit",
+        "amount": 1
+      }
     },
     {
       "id": "glass-cannon",
@@ -1023,7 +1183,10 @@
               "value": 25
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "chest"
+          ]
         },
         {
           "id": "perfect",
@@ -1034,7 +1197,10 @@
               "value": 30
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "chest"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1059,7 +1225,10 @@
               "value": 15
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "chest"
+          ]
         },
         {
           "id": "perfect",
@@ -1070,7 +1239,10 @@
               "value": 20
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "chest"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1095,7 +1267,10 @@
               "value": 4
             }
           ],
-          "maxStacks": 9
+          "maxStacks": 9,
+          "occupies": [
+            "chest"
+          ]
         },
         {
           "id": "perfect",
@@ -1106,7 +1281,10 @@
               "value": 4
             }
           ],
-          "maxStacks": 10
+          "maxStacks": 10,
+          "occupies": [
+            "chest"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1115,7 +1293,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "stacks"
+      "stackLabel": "stacks",
+      "ramp": {
+        "per": "second",
+        "amount": 3
+      }
     },
     {
       "id": "opportunistic",
@@ -1132,7 +1314,10 @@
               "value": 10
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "backpack"
+          ]
         },
         {
           "id": "perfect",
@@ -1143,7 +1328,10 @@
               "value": 15
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1172,7 +1360,10 @@
               "value": 25
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1197,7 +1388,10 @@
               "value": 15
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "backpack"
+          ]
         },
         {
           "id": "perfect",
@@ -1208,7 +1402,10 @@
               "value": 20
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1233,7 +1430,10 @@
               "value": 5
             }
           ],
-          "maxStacks": 10
+          "maxStacks": 10,
+          "occupies": [
+            "chest"
+          ]
         },
         {
           "id": "perfect",
@@ -1244,7 +1444,10 @@
               "value": 6
             }
           ],
-          "maxStacks": 10
+          "maxStacks": 10,
+          "occupies": [
+            "chest"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1253,7 +1456,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "seconds aiming"
+      "stackLabel": "seconds aiming",
+      "ramp": {
+        "per": "second",
+        "amount": 1
+      }
     },
     {
       "id": "obliterate",
@@ -1270,7 +1477,10 @@
               "value": 1
             }
           ],
-          "maxStacks": 20
+          "maxStacks": 20,
+          "occupies": [
+            "chest"
+          ]
         },
         {
           "id": "perfect",
@@ -1281,7 +1491,10 @@
               "value": 1
             }
           ],
-          "maxStacks": 24
+          "maxStacks": 24,
+          "occupies": [
+            "chest"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1290,7 +1503,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "crit stacks"
+      "stackLabel": "crit stacks",
+      "ramp": {
+        "per": "crit",
+        "amount": 1
+      }
     },
     {
       "id": "spark",
@@ -1307,7 +1524,10 @@
               "value": 15
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "chest"
+          ]
         },
         {
           "id": "perfect",
@@ -1318,7 +1538,10 @@
               "value": 18
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "chest"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1343,7 +1566,10 @@
               "value": 15
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "backpack"
+          ]
         },
         {
           "id": "perfect",
@@ -1354,7 +1580,10 @@
               "value": 20
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "chest"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1362,7 +1591,8 @@
         "div2hub-game-data",
         "gear-spreadsheet"
       ],
-      "confidence": "community"
+      "confidence": "community",
+      "note": "Perfect Companion only comes on the named chest Henri, so it takes the chest talent slot; the normal talent is a backpack talent."
     },
     {
       "id": "gunslinger",
@@ -1379,7 +1609,10 @@
               "value": 23
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "chest"
+          ]
         },
         {
           "id": "perfect",
@@ -1390,7 +1623,10 @@
               "value": 28
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "chest"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1415,7 +1651,10 @@
               "value": 25
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "backpack"
+          ]
         },
         {
           "id": "perfect",
@@ -1426,7 +1665,10 @@
               "value": 35
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1451,7 +1693,10 @@
               "value": 18
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1476,7 +1721,10 @@
               "value": 12
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "chest"
+          ]
         },
         {
           "id": "perfect",
@@ -1487,7 +1735,10 @@
               "value": 14
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "chest"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1512,7 +1763,10 @@
               "value": 0.65
             }
           ],
-          "maxStacks": 100
+          "maxStacks": 100,
+          "occupies": [
+            "gearSet"
+          ]
         },
         {
           "id": "chest",
@@ -1523,7 +1777,11 @@
               "value": 0.65
             }
           ],
-          "maxStacks": 200
+          "maxStacks": 200,
+          "occupies": [
+            "gearSet",
+            "chest"
+          ]
         },
         {
           "id": "backpack",
@@ -1534,7 +1792,11 @@
               "value": 0.9
             }
           ],
-          "maxStacks": 100
+          "maxStacks": 100,
+          "occupies": [
+            "gearSet",
+            "backpack"
+          ]
         },
         {
           "id": "both",
@@ -1545,7 +1807,12 @@
               "value": 0.9
             }
           ],
-          "maxStacks": 200
+          "maxStacks": 200,
+          "occupies": [
+            "gearSet",
+            "chest",
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1556,6 +1823,10 @@
       ],
       "confidence": "disputed",
       "stackLabel": "hit stacks",
+      "ramp": {
+        "per": "hit",
+        "amount": 1
+      },
       "note": "Tooltip says 'amplify total weapon damage'. Sources disagree whether it is total weapon damage or its own amplifier; modeled as total weapon damage."
     },
     {
@@ -1573,7 +1844,10 @@
               "value": 1.1
             }
           ],
-          "maxStacks": 50
+          "maxStacks": 50,
+          "occupies": [
+            "gearSet"
+          ]
         },
         {
           "id": "chest",
@@ -1584,7 +1858,11 @@
               "value": 1.1
             }
           ],
-          "maxStacks": 100
+          "maxStacks": 100,
+          "occupies": [
+            "gearSet",
+            "chest"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1594,7 +1872,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "stacks"
+      "stackLabel": "stacks",
+      "ramp": {
+        "per": "hit",
+        "amount": 1
+      }
     },
     {
       "id": "hunters-fury",
@@ -1616,7 +1898,10 @@
               "value": 5
             }
           ],
-          "maxStacks": 5
+          "maxStacks": 5,
+          "occupies": [
+            "gearSet"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1643,7 +1928,10 @@
               "value": 75
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "gearSet"
+          ]
         },
         {
           "id": "chest",
@@ -1654,7 +1942,11 @@
               "value": 100
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "gearSet",
+            "chest"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1685,7 +1977,10 @@
               "value": 5
             }
           ],
-          "maxStacks": 50
+          "maxStacks": 50,
+          "occupies": [
+            "gearSet"
+          ]
         },
         {
           "id": "chest",
@@ -1696,7 +1991,11 @@
               "value": 5
             }
           ],
-          "maxStacks": 75
+          "maxStacks": 75,
+          "occupies": [
+            "gearSet",
+            "chest"
+          ]
         },
         {
           "id": "backpack",
@@ -1707,7 +2006,11 @@
               "value": 8
             }
           ],
-          "maxStacks": 50
+          "maxStacks": 50,
+          "occupies": [
+            "gearSet",
+            "backpack"
+          ]
         },
         {
           "id": "both",
@@ -1718,7 +2021,12 @@
               "value": 8
             }
           ],
-          "maxStacks": 75
+          "maxStacks": 75,
+          "occupies": [
+            "gearSet",
+            "chest",
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1728,7 +2036,11 @@
         "gear-spreadsheet"
       ],
       "confidence": "community",
-      "stackLabel": "shooting stacks"
+      "stackLabel": "shooting stacks",
+      "ramp": {
+        "per": "shot",
+        "amount": 1
+      }
     },
     {
       "id": "umbra-initiative",
@@ -1749,7 +2061,10 @@
               "value": 0.4
             }
           ],
-          "maxStacks": 50
+          "maxStacks": 50,
+          "occupies": [
+            "gearSet"
+          ]
         },
         {
           "id": "chest",
@@ -1764,7 +2079,11 @@
               "value": 0.4
             }
           ],
-          "maxStacks": 100
+          "maxStacks": 100,
+          "occupies": [
+            "gearSet",
+            "chest"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1791,7 +2110,10 @@
               "value": 10
             }
           ],
-          "maxStacks": 10
+          "maxStacks": 10,
+          "occupies": [
+            "gearSet"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1823,7 +2145,10 @@
               "value": 3
             }
           ],
-          "maxStacks": 35
+          "maxStacks": 35,
+          "occupies": [
+            "gearSet"
+          ]
         },
         {
           "id": "backpack",
@@ -1838,7 +2163,11 @@
               "value": 3
             }
           ],
-          "maxStacks": 35
+          "maxStacks": 35,
+          "occupies": [
+            "gearSet",
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1865,7 +2194,10 @@
               "value": 4
             }
           ],
-          "maxStacks": 30
+          "maxStacks": 30,
+          "occupies": [
+            "gearSet"
+          ]
         },
         {
           "id": "backpack",
@@ -1876,7 +2208,11 @@
               "value": 9
             }
           ],
-          "maxStacks": 30
+          "maxStacks": 30,
+          "occupies": [
+            "gearSet",
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1892,7 +2228,11 @@
         "marksmanRifle"
       ],
       "note": "Max stacks equal the weapon's magazine size.",
-      "defaultStacks": 20
+      "defaultStacks": 20,
+      "ramp": {
+        "per": "reloadedHit",
+        "amount": 1
+      }
     },
     {
       "id": "true-patriot",
@@ -1909,7 +2249,10 @@
               "value": 15
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "gearSet"
+          ]
         },
         {
           "id": "backpack",
@@ -1920,7 +2263,11 @@
               "value": 30
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "gearSet",
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1946,7 +2293,10 @@
               "value": 40
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "gearSet"
+          ]
         },
         {
           "id": "chest",
@@ -1957,7 +2307,11 @@
               "value": 60
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "gearSet",
+            "chest"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -1983,7 +2337,10 @@
               "value": 30
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2009,7 +2366,10 @@
               "value": 15
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "gearSet"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2035,7 +2395,10 @@
               "value": 2
             }
           ],
-          "maxStacks": 10
+          "maxStacks": 10,
+          "occupies": [
+            "gearSet"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2062,7 +2425,10 @@
               "value": 65
             }
           ],
-          "maxStacks": 3
+          "maxStacks": 3,
+          "occupies": [
+            "gearSet"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2072,6 +2438,10 @@
       ],
       "confidence": "disputed",
       "stackLabel": "bonus stacks",
+      "ramp": {
+        "per": "hit",
+        "amount": 0.02
+      },
       "note": "New in Echoes of Central Park; whether the +65 % stacks is not confirmed."
     },
     {
@@ -2090,7 +2460,10 @@
               "condition": "headshotOnly"
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "gearSet"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2120,7 +2493,10 @@
               "value": 20
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2147,7 +2523,10 @@
               "value": 120
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2176,7 +2555,10 @@
               "condition": "headshotOnly"
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2203,7 +2585,10 @@
               "value": 25
             }
           ],
-          "maxStacks": 5
+          "maxStacks": 5,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2235,7 +2620,10 @@
               "value": 30
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2266,7 +2654,10 @@
               "value": 20
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "weaponTalent"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2293,7 +2684,11 @@
               "value": 1
             }
           ],
-          "maxStacks": 30
+          "maxStacks": 30,
+          "occupies": [
+            "exoticArmor",
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2301,7 +2696,10 @@
         "div2hub-game-data"
       ],
       "confidence": "community",
-      "stackLabel": "trophies"
+      "stackLabel": "trophies",
+      "combinesWith": [
+        "memento-short-term"
+      ]
     },
     {
       "id": "memento-short-term",
@@ -2318,7 +2716,11 @@
               "value": 5
             }
           ],
-          "maxStacks": 6
+          "maxStacks": 6,
+          "occupies": [
+            "exoticArmor",
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2326,7 +2728,10 @@
         "div2hub-game-data"
       ],
       "confidence": "community",
-      "stackLabel": "red cores"
+      "stackLabel": "red cores",
+      "combinesWith": [
+        "memento-trophies"
+      ]
     },
     {
       "id": "coyotes-mask-close",
@@ -2343,7 +2748,10 @@
               "value": 25
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "exoticArmor"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2371,7 +2779,10 @@
               "value": 10
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "exoticArmor"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2395,7 +2806,10 @@
               "value": 25
             }
           ],
-          "maxStacks": 1
+          "maxStacks": 1,
+          "occupies": [
+            "exoticArmor"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2419,7 +2833,10 @@
               "value": 2
             }
           ],
-          "maxStacks": 12
+          "maxStacks": 12,
+          "occupies": [
+            "exoticArmor"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2444,7 +2861,11 @@
               "value": 5
             }
           ],
-          "maxStacks": 5
+          "maxStacks": 5,
+          "occupies": [
+            "exoticArmor",
+            "backpack"
+          ]
         }
       ],
       "patch": "Y8S3",
@@ -2471,7 +2892,8 @@
               "value": 0.1
             }
           ],
-          "maxStacks": 30
+          "maxStacks": 30,
+          "occupies": []
         }
       ],
       "patch": "Y8S3",
@@ -2482,6 +2904,33 @@
       "confidence": "community",
       "stackLabel": "chance in 0.1 % steps",
       "note": "Modeled as the expected value: a p % chance of double damage is ×(1 + p)."
+    },
+    {
+      "id": "paradox",
+      "name": "Paradox augment",
+      "kind": "augment",
+      "summary": "Each bullet has a 1.5–6 % chance to refill 2 rounds.",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Prototype",
+          "effects": [
+            {
+              "bucket": "magazineRefillChance",
+              "value": 0.5
+            }
+          ],
+          "maxStacks": 12,
+          "occupies": []
+        }
+      ],
+      "patch": "Y8S3",
+      "sourceIDs": [
+        "div2hub-game-data"
+      ],
+      "confidence": "community",
+      "stackLabel": "chance in 0.5 % steps",
+      "note": "Modeled as the expected value: with a p chance to refill 2 rounds, each shot uses 1 − 2p rounds, so the magazine lasts 1 / (1 − 2p) times as many shots."
     }
   ]
 }

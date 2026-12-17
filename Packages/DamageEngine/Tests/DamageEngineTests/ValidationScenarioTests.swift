@@ -3,7 +3,8 @@ import Testing
 @testable import DamageEngine
 
 /// The cross-check scenarios from Docs/Validation.md with the values djtickle's calculator v473
-/// (Red Horizon) reported for the same builds on 2026-12-16. A `nil` reference asserts nothing.
+/// (Red Horizon) reported for the same builds on 2026-12-16 (S1–S10) and 2026-12-17 (overdrive
+/// events). A `nil` reference asserts nothing.
 struct ValidationScenario: Sendable, CustomTestStringConvertible {
     struct Reference: Sendable {
         var hitVsArmor: Double?
@@ -27,6 +28,16 @@ struct ValidationScenario: Sendable, CustomTestStringConvertible {
         damageToTargetOutOfCover: 10, headshotRate: 0
     )
 
+    static let shotgun = DamageInput(
+        weaponClass: .shotgun, weaponDamage: 150_000, rpm: 160, magazineSize: 7, reloadSeconds: 3.34,
+        critChance: 15, critDamage: 50, headshotDamage: 45, damageToArmor: 18, headshotRate: 0
+    )
+
+    /// djtickle takes the weapon damage pool from the entered damage and the picked gun's base
+    /// damage (ACR 58,897, AK-M 67,175), so Deadeye's weapon damage needs the same card bonus here.
+    static let acrCardBonus = (80000.0 / 58897 - 1) * 100
+    static let akmCardBonus = (80000.0 / 67175 - 1) * 100
+
     static func with(_ base: DamageInput, _ change: (inout DamageInput) -> Void) -> DamageInput {
         var copy = base
         change(&copy)
@@ -48,7 +59,7 @@ struct ValidationScenario: Sendable, CustomTestStringConvertible {
                            target: .healthInCover, djtickle: ref(84800, 96800, 1_550_000, 918_510)),
         ValidationScenario(id: "S3 Redline overdrive",
                            input: with(baseAR) { $0.critChance = 70 }, modifiers: [],
-                           options: ModelOptions(redlineOverdrive: true), target: .healthInCover,
+                           options: ModelOptions(overdrive: .redline), target: .healthInCover,
                            djtickle: ref(84800, 96800, 2_210_000, 1_530_000)),
         ValidationScenario(id: "S4 MMR 100 % headshots",
                            input: DamageInput(weaponClass: .marksmanRifle, weaponDamage: 400_000, rpm: 60,
@@ -58,10 +69,7 @@ struct ValidationScenario: Sendable, CustomTestStringConvertible {
                            modifiers: [], options: ModelOptions(), target: .armorInCover,
                            djtickle: ref(424_000, 400_000, 1_200_000, 764_976)),
         ValidationScenario(id: "S5 shotgun vs armor",
-                           input: DamageInput(weaponClass: .shotgun, weaponDamage: 150_000, rpm: 160,
-                                              magazineSize: 7, reloadSeconds: 3.34, critChance: 15, critDamage: 50,
-                                              headshotDamage: 45, damageToArmor: 18, headshotRate: 0),
-                           modifiers: [], options: ModelOptions(), target: .armorInCover,
+                           input: shotgun, modifiers: [], options: ModelOptions(), target: .armorInCover,
                            djtickle: ref(177_000, 150_000, 507_400, 223_290)),
         ValidationScenario(id: "S6 LMG out of cover",
                            input: DamageInput(weaponClass: .lightMachineGun, weaponDamage: 70000, rpm: 700,
@@ -92,6 +100,33 @@ struct ValidationScenario: Sendable, CustomTestStringConvertible {
         ValidationScenario(id: "S10c mag 60 / reload 3.5",
                            input: with(baseAR) { $0.magazineSize = 60; $0.reloadSeconds = 3.5 }, modifiers: [],
                            options: ModelOptions(), target: .healthInCover, djtickle: ref(84800, 96800, 1_300_000, 796_808)),
+        ValidationScenario(id: "D1 Deadeye, ACR",
+                           input: with(baseAR) { $0.weaponDamageBonusOnCard = acrCardBonus }, modifiers: [],
+                           options: ModelOptions(overdrive: .deadeye), target: .healthInCover,
+                           djtickle: ref(103_529, 118_179, 1_590_000, 939_529)),
+        ValidationScenario(id: "D1b Deadeye, AK-M card bonus",
+                           input: with(baseAR) { $0.weaponDamageBonusOnCard = akmCardBonus }, modifiers: [],
+                           options: ModelOptions(overdrive: .deadeye), target: .healthInCover,
+                           djtickle: Reference(hitVsArmor: 106_162, hitVsHealth: 121_185, sustainedDPS: 963_420)),
+        ValidationScenario(id: "D2 Deadeye, 50 % headshots",
+                           input: with(baseAR) { $0.weaponDamageBonusOnCard = acrCardBonus; $0.headshotRate = 50 },
+                           modifiers: [], options: ModelOptions(overdrive: .deadeye), target: .healthInCover,
+                           djtickle: ref(103_529, 118_179, 2_680_000, 1_580_000)),
+        ValidationScenario(id: "D4 Deadeye + 15 % weapon damage",
+                           input: with(baseAR) { $0.weaponDamageBonusOnCard = acrCardBonus },
+                           modifiers: [.init(modifierID: "in-sync", variantID: "normal", stacks: 1)],
+                           options: ModelOptions(overdrive: .deadeye), target: .healthInCover,
+                           djtickle: ref(112_894, 128_869, 1_730_000, 1_020_000)),
+        ValidationScenario(id: "D4b Deadeye + 15 % total weapon damage",
+                           input: with(baseAR) { $0.weaponDamageBonusOnCard = acrCardBonus; $0.totalWeaponDamage = 15 },
+                           modifiers: [], options: ModelOptions(overdrive: .deadeye), target: .healthInCover,
+                           djtickle: ref(119_058, 135_906, 1_830_000, 1_080_000)),
+        ValidationScenario(id: "V1 Vanguard", input: baseAR, modifiers: [],
+                           options: ModelOptions(overdrive: .vanguard), target: .healthInCover,
+                           djtickle: ref(84800, 96800, 1_300_000, 890_761)),
+        ValidationScenario(id: "V2 Vanguard, shotgun vs armor", input: shotgun, modifiers: [],
+                           options: ModelOptions(overdrive: .vanguard), target: .armorInCover,
+                           djtickle: ref(177_000, 150_000, 507_400, 274_529)),
     ]
 }
 

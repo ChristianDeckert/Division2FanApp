@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A rectangle with two cut corners (top-leading, bottom-trailing) — the SHD panel silhouette.
-struct ChamferedRectangle: InsettableShape {
+nonisolated struct ChamferedRectangle: InsettableShape {
     var chamfer: CGFloat = Theme.chamfer
     var inset: CGFloat = 0
 
@@ -119,6 +119,18 @@ struct HUDSectionHeader: View {
     }
 }
 
+/// Section header inside a sheet's list, where the list already provides the solid background.
+struct SheetSectionHeader: View {
+    let title: LocalizedStringResource
+
+    var body: some View {
+        Text(title)
+            .font(.hudHeadline)
+            .tracking(1)
+            .foregroundStyle(Color.hudTextPrimary)
+    }
+}
+
 /// Selectable chip: orange fill with black bold label when selected (white on orange fails
 /// contrast), glass with white label otherwise.
 struct HUDChip: View {
@@ -159,7 +171,7 @@ struct HUDChip: View {
     }
 }
 
-private struct ChipBackground: ViewModifier {
+struct ChipBackground: ViewModifier {
     let isSelected: Bool
 
     func body(content: Content) -> some View {

@@ -72,17 +72,10 @@ struct IntelScreen: View {
                 }
             }
             .padding(Theme.Spacing.m)
+            .frame(maxWidth: Theme.readableWidth)
+            .frame(maxWidth: .infinity)
         }
-        .navigationTitle(Text("Intel"))
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("Intel")
-                    .font(.hudHeadline)
-                    .textCase(.uppercase)
-                    .foregroundStyle(Color.hudTextPrimary)
-            }
-        }
+        .hudScreenTitle("Intel")
         .hudNavigationBar()
     }
 }

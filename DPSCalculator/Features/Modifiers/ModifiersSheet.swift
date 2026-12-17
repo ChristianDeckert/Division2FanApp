@@ -34,13 +34,18 @@ struct ModifiersSheet: View {
                 // results behind the keyboard and search field.
                 if !isSearching {
                     Section {
-                        Toggle(isOn: $store.options.redlineOverdrive) {
-                            Text("Redline overdrive")
+                        Picker(selection: $store.options.overdrive) {
+                            ForEach(OverdriveEvent.allCases) { event in
+                                Text(event.title).tag(event)
+                            }
+                        } label: {
+                            Text("Overdrive event")
                                 .font(.hudBody)
-                            Text("Adds the event bonuses: +25\u{00A0}% crit chance, +50\u{00A0}% crit damage, +25\u{00A0}% magazine size and reload speed, crit chance cap 85\u{00A0}%. Enter your stats without them.")
+                            Text(store.options.overdrive.summary)
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(Color.hudTextSecondary)
                         }
+                        .pickerStyle(.menu)
                         Toggle(isOn: $store.options.totalWeaponDamageIsSeparateMultiplier) {
                             Text("Total weapon damage as its own multiplier")
                                 .font(.hudBody)
@@ -85,15 +90,28 @@ struct ModifiersSheet: View {
             }
             .scrollContentBackground(.hidden)
             .background(Color.hudPanel)
+            .safeAreaInset(edge: .bottom) {
+                if !store.slotReplacements.isEmpty {
+                    SlotReplacementBanner(replacements: store.slotReplacements) {
+                        store.dismissSlotReplacements()
+                    }
+                    .padding(.horizontal, Theme.Spacing.m)
+                    .padding(.bottom, Theme.Spacing.xs)
+                }
+            }
+            .onChange(of: store.slotReplacements) { _, replacements in
+                for replacement in replacements {
+                    AccessibilityNotification.Announcement(String(localized: replacement.message)).post()
+                }
+            }
             .searchable(text: $searchText, prompt: Text("Talents, gear sets, exotics"))
-            .navigationTitle(Text("Modifiers"))
-            .navigationBarTitleDisplayMode(.inline)
+            .hudSheetTitle("Modifiers")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
                         store.clearModifiers()
                     } label: {
-                        Text("Clear all")
+                        BarButtonLabel(title: "Clear all", systemImage: "trash")
                     }
                     .disabled(store.selections.isEmpty)
                 }
@@ -101,7 +119,7 @@ struct ModifiersSheet: View {
                     Button {
                         dismiss()
                     } label: {
-                        Text("Done").bold()
+                        BarButtonLabel(title: "Done", systemImage: "checkmark", isProminent: true)
                     }
                 }
             }
@@ -110,17 +128,38 @@ struct ModifiersSheet: View {
         .presentationDetents([.medium, .large])
         .presentationBackground(Color.hudPanel)
         .tint(Color.shdOrange)
+        .onDisappear { store.dismissSlotReplacements() }
     }
 }
 
-private struct SheetSectionHeader: View {
-    let title: LocalizedStringResource
+/// Says which modifier the last switch turned off and which gear slot they share.
+private struct SlotReplacementBanner: View {
+    let replacements: [CalculatorStore.SlotReplacement]
+    let dismiss: () -> Void
 
     var body: some View {
-        Text(title)
-            .font(.hudHeadline)
-            .tracking(1)
+        HStack(alignment: .top, spacing: Theme.Spacing.s) {
+            Image(systemName: "arrow.left.arrow.right")
+                .foregroundStyle(Color.shdOrange)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                ForEach(replacements, id: \.self) { replacement in
+                    Text(replacement.message)
+                }
+            }
+            .font(.hudLabel)
             .foregroundStyle(Color.hudTextPrimary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Button(action: dismiss) {
+                Image(systemName: "xmark")
+                    .font(.body.weight(.bold))
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel(Text("Dismiss"))
+        }
+        .hudPanel(padding: Theme.Spacing.s)
+        // Opaque: unlike other panels it floats over the list, whose text would show through.
+        .background(Color.hudPanel, in: ChamferedRectangle())
     }
 }
 
@@ -167,6 +206,18 @@ struct ModifierRow: View {
                         Text("\(gain.percentChangeText) DPS")
                             .font(.hudSmallValue)
                             .foregroundStyle(store.isActive(modifier) ? Color.shdOrange : Color.hudTextPrimary)
+                    }
+                    if !store.isActive(modifier) {
+                        let replaced = store.modifiersReplaced(byActivating: modifier)
+                        if !replaced.isEmpty {
+                            Label {
+                                Text("Replaces \(replaced.map(\.name).formatted(.list(type: .and)))")
+                            } icon: {
+                                Image(systemName: "arrow.left.arrow.right")
+                            }
+                            .font(.hudCaption)
+                            .foregroundStyle(Color.hudTextSecondary)
+                        }
                     }
                 }
             }

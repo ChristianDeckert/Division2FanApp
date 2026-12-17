@@ -48,20 +48,24 @@ public struct TargetResult: Sendable, Hashable {
     public let averageHit: Double
     public let burstDPS: Double
     public let sustainedDPS: Double
+    /// Damage of one full (effective) magazine, misses included.
+    public let magazineDamage: Double
 
     static let zero = TargetResult(body: 0, critBody: 0, head: 0, critHead: 0, averageHit: 0, burstDPS: 0,
-                                   sustainedDPS: 0)
+                                   sustainedDPS: 0, magazineDamage: 0)
 
     static func + (lhs: TargetResult, rhs: TargetResult) -> TargetResult {
         TargetResult(body: lhs.body + rhs.body, critBody: lhs.critBody + rhs.critBody, head: lhs.head + rhs.head,
                      critHead: lhs.critHead + rhs.critHead, averageHit: lhs.averageHit + rhs.averageHit,
-                     burstDPS: lhs.burstDPS + rhs.burstDPS, sustainedDPS: lhs.sustainedDPS + rhs.sustainedDPS)
+                     burstDPS: lhs.burstDPS + rhs.burstDPS, sustainedDPS: lhs.sustainedDPS + rhs.sustainedDPS,
+                     magazineDamage: lhs.magazineDamage + rhs.magazineDamage)
     }
 
     static func * (lhs: TargetResult, weight: Double) -> TargetResult {
         TargetResult(body: lhs.body * weight, critBody: lhs.critBody * weight, head: lhs.head * weight,
                      critHead: lhs.critHead * weight, averageHit: lhs.averageHit * weight,
-                     burstDPS: lhs.burstDPS * weight, sustainedDPS: lhs.sustainedDPS * weight)
+                     burstDPS: lhs.burstDPS * weight, sustainedDPS: lhs.sustainedDPS * weight,
+                     magazineDamage: lhs.magazineDamage * weight)
     }
 }
 
@@ -91,8 +95,11 @@ public struct DamageReport: Sendable {
     public let uncappedCritChance: Double
     public let critChanceCap: Double
     public let effectiveRPM: Double
+    /// Average shots per magazine, after magazine size and refill modifiers.
     public let effectiveMagazineSize: Double
     public let effectiveReloadSeconds: Double
+    /// Firing time of one full effective magazine at the effective rate of fire.
+    public let timeToEmptySeconds: Double
 
     public var critChanceIsCapped: Bool { uncappedCritChance > critChanceCap }
 

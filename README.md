@@ -22,15 +22,23 @@ an additive weapon damage pool, total weapon damage and every amplified source a
 multipliers, crit and headshot damage adding together, and damage to armor *or* health per hit.
 [Docs/DamageModel.md](Docs/DamageModel.md) explains the formula, the bucket of every bonus, the
 open questions and all sources. [Docs/Validation.md](Docs/Validation.md) describes the
-cross-check against djtickle's calculator.
+cross-check against djtickle's calculator. The *DPS over time* panel charts nonstop fire with
+reloads and stacking talents building up; the same document lists how each one gains stacks.
 
 The talent, gear set and exotic values live in
 `Packages/DamageEngine/Sources/DamageEngine/Resources/modifiers.json` and were checked against
-[div2hub/game-data](https://github.com/div2hub/game-data) (CC BY 4.0).
+[div2hub/game-data](https://github.com/div2hub/game-data) (CC BY 4.0). The gun list
+(`weapons.json` next to it) is generated from the same dataset by `Scripts/import_weapons.py`.
+
+## Builds and links
+
+Four build slots (A–D) can be compared side by side, shared as `dpscalculator://` links and
+filled from pasted djtickle calculator links. [Docs/BuildLinks.md](Docs/BuildLinks.md) describes
+the saved format, the link format and how djtickle's fields map.
 
 ## Building
 
-Requirements: Xcode 26 or later, iOS 18 deployment target, [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+Requirements: Xcode 27.2 or later (the iOS 27.1 SDK has the iPhone Duo APIs), iOS 18 deployment target, [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 when changing `project.yml`.
 
 ```sh
@@ -52,7 +60,8 @@ DPSCalculator/                 SwiftUI app (Swift 6, iOS 18+, Liquid Glass on iO
   DesignSystem/                colors with tested contrast, Borda typography, HUD panels
   Media/                       background video and audio
   Persistence/                 saved inputs and settings
-Packages/DamageEngine/         pure-Swift damage engine and modifier data, with tests
+Packages/DamageEngine/         pure-Swift damage engine, modifier data and gun list, with tests
+Scripts/                       data import (gun list from div2hub/game-data)
 DPSCalculatorTests/            unit tests (Swift Testing)
 DPSCalculatorUITests/          screen tour and App Store screenshots
 Docs/                          damage model, validation, App Store metadata, plan

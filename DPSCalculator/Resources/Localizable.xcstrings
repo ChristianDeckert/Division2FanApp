@@ -11,6 +11,106 @@
         }
       }
     },
+    "%@ goes back to the example values and loses its name.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kehrt zu den Beispielwerten zurück und verliert seinen Namen."
+          }
+        }
+      }
+    },
+    "%@ has no backpack bonus here; the set was imported without it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat hier keinen Rucksackbonus; das Set wurde ohne ihn importiert."
+          }
+        }
+      }
+    },
+    "%@ has no chest bonus here; the set was imported without it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat hier keinen Westenbonus; das Set wurde ohne ihn importiert."
+          }
+        }
+      }
+    },
+    "%@ has no perfect version here; the normal one was imported.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gibt es hier nicht als perfekte Version; die normale wurde importiert."
+          }
+        }
+      }
+    },
+    "%@ is not in the link; %@ was used.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ fehlt im Link; %@ wurde verwendet."
+          }
+        }
+      }
+    },
+    "%@ is replaced by a copy of %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wird durch eine Kopie von %@ ersetzt."
+          }
+        }
+      }
+    },
+    "%@ was switched off: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wurde ausgeschaltet: %@"
+          }
+        }
+      }
+    },
+    "%@'s exotic talent is not in the modifier list, so it was not switched on.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das exotische Talent von %@ ist nicht in der Modifikatorliste und wurde daher nicht eingeschaltet."
+          }
+        }
+      }
+    },
+    "%@: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@"
+          }
+        }
+      }
+    },
+    "%lld RPM · %lld rounds · reload %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld RPM · %lld Schuss · Nachladen %@"
+          }
+        }
+      }
+    },
     "%lld saved modifiers no longer exist and were removed.": {
       "localizations": {
         "de": {
@@ -31,6 +131,36 @@
         }
       }
     },
+    "%lld s": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld s"
+          }
+        }
+      }
+    },
+    "Accepts DPS Calculator share links and djtickle calculator links. Nothing is downloaded.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akzeptiert geteilte Links von DPS Calculator und Rechner-Links von djtickle. Es wird nichts heruntergeladen."
+          }
+        }
+      }
+    },
+    "Accuracy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trefferquote"
+          }
+        }
+      }
+    },
     "Active": {
       "localizations": {
         "de": {
@@ -41,12 +171,42 @@
         }
       }
     },
+    "Adds the event bonus: +50 % reload speed. Enter your stats without it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt den Event-Bonus hinzu: +50 % Nachladegeschwindigkeit. Gib deine Werte ohne diesen Bonus ein."
+          }
+        }
+      }
+    },
     "Adds the event bonuses: +25 % crit chance, +50 % crit damage, +25 % magazine size and reload speed, crit chance cap 85 %. Enter your stats without them.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Fügt die Event-Boni hinzu: +25 % krit. Trefferchance, +50 % krit. Trefferschaden, +25 % Magazingröße und Nachladegeschwindigkeit, Obergrenze der krit. Trefferchance 85 %. Gib deine Werte ohne diese Boni ein."
+          }
+        }
+      }
+    },
+    "Adds the event bonuses: +60 % headshot damage, +30 % weapon damage. Enter your stats without them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt die Event-Boni hinzu: +60 % Kopfschussschaden, +30 % Waffenschaden. Gib deine Werte ohne diese Boni ein."
+          }
+        }
+      }
+    },
+    "After %lld s": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach %lld s"
           }
         }
       }
@@ -77,6 +237,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alles, was nicht in der Modifikatorliste steht."
+          }
+        }
+      }
+    },
+    "Apply": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übernehmen"
+          }
+        }
+      }
+    },
+    "Apply copies the checked values into the selected build.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Übernehmen“ kopiert die markierten Werte in den ausgewählten Build."
           }
         }
       }
@@ -171,6 +351,16 @@
         }
       }
     },
+    "Backpack talent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rucksacktalent"
+          }
+        }
+      }
+    },
     "Body": {
       "localizations": {
         "de": {
@@ -201,6 +391,56 @@
         }
       }
     },
+    "Build %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build %@"
+          }
+        }
+      }
+    },
+    "Build actions": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build-Aktionen"
+          }
+        }
+      }
+    },
+    "Build name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build-Name"
+          }
+        }
+      }
+    },
+    "Builds in this link": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Builds in diesem Link"
+          }
+        }
+      }
+    },
+    "Builds up from 0 stacks: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baut sich ab 0 Stapeln auf: %@"
+          }
+        }
+      }
+    },
     "Burst DPS": {
       "localizations": {
         "de": {
@@ -221,12 +461,92 @@
         }
       }
     },
+    "Camera access is off. Allow it in Settings to scan with the camera.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Kamerazugriff ist aus. Erlaube ihn in den Einstellungen, um mit der Kamera zu scannen."
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        }
+      }
+    },
+    "Chance to refill 2 rounds": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chance, 2 Schuss nachzufüllen"
+          }
+        }
+      }
+    },
+    "Changed on import": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Import geändert"
+          }
+        }
+      }
+    },
+    "Changed since picking the gun: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seit der Waffenwahl geändert: %@"
+          }
+        }
+      }
+    },
     "Check your inputs": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Eingaben prüfen"
+          }
+        }
+      }
+    },
+    "Chest talent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Westentalent"
+          }
+        }
+      }
+    },
+    "Choose": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswählen"
+          }
+        }
+      }
+    },
+    "Choose a screenshot": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot auswählen"
           }
         }
       }
@@ -251,6 +571,16 @@
         }
       }
     },
+    "Clear": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernen"
+          }
+        }
+      }
+    },
     "Clear all": {
       "localizations": {
         "de": {
@@ -271,12 +601,32 @@
         }
       }
     },
+    "Compare builds": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Builds vergleichen"
+          }
+        }
+      }
+    },
     "Conditional weapon damage": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Bedingter Waffenschaden"
+          }
+        }
+      }
+    },
+    "Coyote's Mask range": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernung Coyote's Mask"
           }
         }
       }
@@ -351,12 +701,72 @@
         }
       }
     },
+    "Current": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuell"
+          }
+        }
+      }
+    },
+    "DPS": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DPS"
+          }
+        }
+      }
+    },
     "DPS Calculator": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "DPS-Rechner"
+          }
+        }
+      }
+    },
+    "DPS over time": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DPS im Zeitverlauf"
+          }
+        }
+      }
+    },
+    "DPS over time chart": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagramm: DPS im Zeitverlauf"
+          }
+        }
+      }
+    },
+    "Damage in %lld s": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schaden in %lld s"
+          }
+        }
+      }
+    },
+    "Damage in each second": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schaden pro Sekunde"
           }
         }
       }
@@ -421,6 +831,16 @@
         }
       }
     },
+    "Deadeye": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deadeye"
+          }
+        }
+      }
+    },
     "Disclaimer": {
       "localizations": {
         "de": {
@@ -461,6 +881,26 @@
         }
       }
     },
+    "Duplicate to": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplizieren nach"
+          }
+        }
+      }
+    },
+    "Echo augment": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Echo-Augment"
+          }
+        }
+      }
+    },
     "Effects that only apply in combat — talents, gear set bonuses, exotics — are switched on under Modifiers.": {
       "localizations": {
         "de": {
@@ -471,12 +911,42 @@
         }
       }
     },
+    "Empty": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer"
+          }
+        }
+      }
+    },
     "Enter a number.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Gib eine Zahl ein."
+          }
+        }
+      }
+    },
+    "Example values. Change any of them to keep this build in slot %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beispielwerte. Ändere einen davon, um diesen Build in Platz %@ zu behalten."
+          }
+        }
+      }
+    },
+    "Exotic": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exotisch"
           }
         }
       }
@@ -511,12 +981,102 @@
         }
       }
     },
+    "Expected damage of nonstop fire at the selected target. The line averages one magazine and its reload.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erwarteter Schaden bei Dauerfeuer auf das gewählte Ziel. Die Linie mittelt über ein Magazin und sein Nachladen."
+          }
+        }
+      }
+    },
     "Extra amplified damage": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Zusätzlicher verstärkter Schaden"
+          }
+        }
+      }
+    },
+    "Extra critical hit chance": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzliche krit. Trefferchance"
+          }
+        }
+      }
+    },
+    "Extra critical hit damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzlicher krit. Trefferschaden"
+          }
+        }
+      }
+    },
+    "Extra damage to armor": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzlicher Schaden an Rüstung"
+          }
+        }
+      }
+    },
+    "Extra headshot damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzlicher Kopfschussschaden"
+          }
+        }
+      }
+    },
+    "Extra magazine size": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzliche Magazingröße"
+          }
+        }
+      }
+    },
+    "Extra out-of-cover damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzlicher Schaden außerhalb der Deckung"
+          }
+        }
+      }
+    },
+    "Extra rate of fire": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzliche Feuerrate"
+          }
+        }
+      }
+    },
+    "Extra reload speed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzliche Nachladegeschwindigkeit"
           }
         }
       }
@@ -541,6 +1101,16 @@
         }
       }
     },
+    "Fix the inputs above to see DPS over time.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korrigiere die Eingaben oben, um DPS im Zeitverlauf zu sehen."
+          }
+        }
+      }
+    },
     "Formula & data sources": {
       "localizations": {
         "de": {
@@ -551,12 +1121,112 @@
         }
       }
     },
+    "Found": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefunden"
+          }
+        }
+      }
+    },
+    "Found more than one value. Pick the right one.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr als ein Wert gefunden. Wähle den richtigen."
+          }
+        }
+      }
+    },
+    "From a screenshot": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus einem Screenshot"
+          }
+        }
+      }
+    },
+    "From a screenshot or the camera": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus einem Screenshot oder mit der Kamera"
+          }
+        }
+      }
+    },
+    "Full magazine (%@ rounds)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volles Magazin (%@ Schuss)"
+          }
+        }
+      }
+    },
+    "Full stacks after": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volle Stapel nach"
+          }
+        }
+      }
+    },
+    "Game data could not be loaded": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spieldaten konnten nicht geladen werden"
+          }
+        }
+      }
+    },
     "Game data: div2hub/game-data, licensed CC BY 4.0. Inspired by MarcoStyle's DPS sheet.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Spieldaten: div2hub/game-data, Lizenz CC BY 4.0. Inspiriert von MarcoStyles DPS-Tabelle."
+          }
+        }
+      }
+    },
+    "Gear set": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausrüstungsset"
+          }
+        }
+      }
+    },
+    "Gear set backpack": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausrüstungsset-Rucksack"
+          }
+        }
+      }
+    },
+    "Gear set chest": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausrüstungsset-Weste"
           }
         }
       }
@@ -577,6 +1247,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ausrüstungstalente"
+          }
+        }
+      }
+    },
+    "Gun": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffenmodell"
+          }
+        }
+      }
+    },
+    "Gun name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffenname"
+          }
+        }
+      }
+    },
+    "Gun not in the gun list": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffenmodell nicht in der Waffenliste"
+          }
+        }
+      }
+    },
+    "Gun out-of-cover attribute": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffenattribut außerhalb der Deckung"
           }
         }
       }
@@ -661,6 +1371,46 @@
         }
       }
     },
+    "Import": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importieren"
+          }
+        }
+      }
+    },
+    "Import build": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build importieren"
+          }
+        }
+      }
+    },
+    "Import into": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importieren nach"
+          }
+        }
+      }
+    },
+    "Importing replaces %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Import ersetzt %@."
+          }
+        }
+      }
+    },
     "In cover": {
       "localizations": {
         "de": {
@@ -687,6 +1437,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "LMG"
+          }
+        }
+      }
+    },
+    "Leave the name empty to call it %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass den Namen leer, um ihn %@ zu nennen."
+          }
+        }
+      }
+    },
+    "Link": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link"
           }
         }
       }
@@ -801,12 +1571,12 @@
         }
       }
     },
-    "Modifier data could not be loaded": {
+    "Modifier": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modifikatordaten konnten nicht geladen werden"
+            "value": "Modifikator"
           }
         }
       }
@@ -861,12 +1631,92 @@
         }
       }
     },
+    "Name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "Named": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benannt"
+          }
+        }
+      }
+    },
     "Next field": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Nächstes Feld"
+          }
+        }
+      }
+    },
+    "No Weapon Stats values found. Make sure the labels and their numbers are in the picture.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Waffenwerte gefunden. Achte darauf, dass die Bezeichnungen und ihre Zahlen im Bild sind."
+          }
+        }
+      }
+    },
+    "No event": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Event"
+          }
+        }
+      }
+    },
+    "No known weapon class in the link; assault rifle was used.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine bekannte Waffenklasse im Link; Sturmgewehr wurde verwendet."
+          }
+        }
+      }
+    },
+    "No label next to it: this is the largest number in the picture.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Bezeichnung daneben: Das ist die größte Zahl im Bild."
+          }
+        }
+      }
+    },
+    "No stacks to build up: full damage from the first shot.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Stapel aufzubauen: voller Schaden ab dem ersten Schuss."
+          }
+        }
+      }
+    },
+    "No text found. Use a sharp screenshot of the Weapon Stats page.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Text gefunden. Verwende einen scharfen Screenshot der Waffenwerte-Seite."
           }
         }
       }
@@ -881,12 +1731,72 @@
         }
       }
     },
+    "Not found": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht gefunden"
+          }
+        }
+      }
+    },
+    "Not imported": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht importiert"
+          }
+        }
+      }
+    },
+    "Not within %lld s": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht innerhalb von %lld s"
+          }
+        }
+      }
+    },
+    "Now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuell"
+          }
+        }
+      }
+    },
     "Only effects that are not already part of the Weapon Stats page are listed. Talents for other weapon classes are hidden.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Aufgeführt sind nur Effekte, die nicht schon auf der Waffenwerte-Seite stehen. Talente anderer Waffenklassen sind ausgeblendet."
+          }
+        }
+      }
+    },
+    "Only one modifier fits each gear slot, so these saved ones were switched off: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro Ausrüstungsplatz passt nur ein Modifikator, daher wurden diese gespeicherten ausgeschaltet: %@"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen öffnen"
           }
         }
       }
@@ -911,6 +1821,36 @@
         }
       }
     },
+    "Open the Weapon Stats page in game, outside of combat. You check every value before it is applied.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne im Spiel außerhalb des Kampfes die Waffenwerte-Seite. Du prüfst jeden Wert, bevor er übernommen wird."
+          }
+        }
+      }
+    },
+    "Open this link on an iPhone with DPS Calculator to import the build.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne diesen Link auf einem iPhone mit DPS Calculator, um den Build zu importieren."
+          }
+        }
+      }
+    },
+    "Other damage bonus": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonstiger Schadensbonus"
+          }
+        }
+      }
+    },
     "Out of cover": {
       "localizations": {
         "de": {
@@ -921,12 +1861,82 @@
         }
       }
     },
+    "Out-of-cover option": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Option außerhalb der Deckung"
+          }
+        }
+      }
+    },
+    "Overdrive event": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overdrive-Event"
+          }
+        }
+      }
+    },
+    "Paradox augment": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paradox-Augment"
+          }
+        }
+      }
+    },
+    "Paste a link": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link einfügen"
+          }
+        }
+      }
+    },
+    "Pick the overdrive event that is running to add its bonuses.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle das laufende Overdrive-Event, um seine Boni hinzuzufügen."
+          }
+        }
+      }
+    },
+    "Picking a gun fills its rate of fire, magazine and reload. Weapon damage and all other stats stay as you entered them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Waffenwahl füllt Feuerrate, Magazin und Nachladezeit der Waffe aus. Waffenschaden und alle anderen Werte bleiben, wie du sie eingegeben hast."
+          }
+        }
+      }
+    },
     "Pistol": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Pistole"
+          }
+        }
+      }
+    },
+    "Point the camera at the Weapon Stats page.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richte die Kamera auf die Waffenwerte-Seite."
           }
         }
       }
@@ -951,12 +1961,42 @@
         }
       }
     },
-    "Redline overdrive": {
+    "Reaches 95 %% of sustained DPS after %lld s.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redline-Overdrive"
+            "value": "Erreicht nach %lld s 95 %% der Dauer-DPS."
+          }
+        }
+      }
+    },
+    "Reading the text…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text wird gelesen …"
+          }
+        }
+      }
+    },
+    "Redline": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redline"
+          }
+        }
+      }
+    },
+    "Reload": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachladen"
           }
         }
       }
@@ -991,12 +2031,72 @@
         }
       }
     },
+    "Rename": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umbenennen"
+          }
+        }
+      }
+    },
+    "Rename build": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build umbenennen"
+          }
+        }
+      }
+    },
+    "Replace %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ersetzen"
+          }
+        }
+      }
+    },
+    "Replace this build?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Build ersetzen?"
+          }
+        }
+      }
+    },
+    "Replaces %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ersetzt %@"
+          }
+        }
+      }
+    },
     "Reset": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Zurücksetzen"
+          }
+        }
+      }
+    },
+    "Reset %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ zurücksetzen"
           }
         }
       }
@@ -1011,12 +2111,52 @@
         }
       }
     },
+    "Reset build": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build zurücksetzen"
+          }
+        }
+      }
+    },
+    "Reset this build?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Build zurücksetzen?"
+          }
+        }
+      }
+    },
+    "Review": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfen"
+          }
+        }
+      }
+    },
     "Rifle": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Gewehr"
+          }
+        }
+      }
+    },
+    "Rolling DPS": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gleitende DPS"
           }
         }
       }
@@ -1031,6 +2171,66 @@
         }
       }
     },
+    "Save": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichern"
+          }
+        }
+      }
+    },
+    "Scan stats": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werte scannen"
+          }
+        }
+      }
+    },
+    "Scan with the camera": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit der Kamera scannen"
+          }
+        }
+      }
+    },
+    "Scanned": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkannt"
+          }
+        }
+      }
+    },
+    "Second weapon talent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweites Waffentalent"
+          }
+        }
+      }
+    },
+    "Seconds": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sekunden"
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "de": {
@@ -1041,12 +2241,42 @@
         }
       }
     },
+    "Share build": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build teilen"
+          }
+        }
+      }
+    },
     "Share of hits that are headshots.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Anteil der Treffer, die Kopfschüsse sind."
+          }
+        }
+      }
+    },
+    "Share of shots that hit.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anteil der Schüsse, die treffen."
+          }
+        }
+      }
+    },
+    "Shared build": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geteilter Build"
           }
         }
       }
@@ -1081,6 +2311,16 @@
         }
       }
     },
+    "Stays below 95 %% of sustained DPS for all %lld s.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bleibt alle %lld s unter 95 %% der Dauer-DPS."
+          }
+        }
+      }
+    },
     "Sustained DPS": {
       "localizations": {
         "de": {
@@ -1101,6 +2341,16 @@
         }
       }
     },
+    "Tap a build to switch to it. Empty slots are left out.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf einen Build, um zu ihm zu wechseln. Leere Plätze werden nicht angezeigt."
+          }
+        }
+      }
+    },
     "Target": {
       "localizations": {
         "de": {
@@ -1111,12 +2361,32 @@
         }
       }
     },
+    "Target is out of cover": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel ist außerhalb der Deckung"
+          }
+        }
+      }
+    },
     "Target out of cover": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Ziel außerhalb der Deckung"
+          }
+        }
+      }
+    },
+    "Text recognition failed. Try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Texterkennung ist fehlgeschlagen. Versuche es erneut."
           }
         }
       }
@@ -1141,12 +2411,92 @@
         }
       }
     },
+    "The build data in this link can't be read. Copy the whole link and try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Build-Daten in diesem Link sind nicht lesbar. Kopiere den ganzen Link und versuche es erneut."
+          }
+        }
+      }
+    },
+    "The camera can't scan right now. Try again or choose a screenshot.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kamera kann gerade nicht scannen. Versuche es erneut oder wähle einen Screenshot."
+          }
+        }
+      }
+    },
+    "The camera is restricted on this device.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kamera ist auf diesem Gerät eingeschränkt."
+          }
+        }
+      }
+    },
+    "The djtickle target was in cover. Pick the target in the calculator.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das djtickle-Ziel war in Deckung. Wähle das Ziel im Rechner."
+          }
+        }
+      }
+    },
+    "The djtickle target was out of cover. Pick the target in the calculator.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das djtickle-Ziel war außerhalb der Deckung. Wähle das Ziel im Rechner."
+          }
+        }
+      }
+    },
+    "The label could belong to another stat too.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Bezeichnung könnte auch zu einem anderen Wert gehören."
+          }
+        }
+      }
+    },
+    "The label was only partly readable.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Bezeichnung war nur teilweise lesbar."
+          }
+        }
+      }
+    },
     "The large damage number on the Weapon Stats page.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Die große Schadenszahl auf der Waffenwerte-Seite."
+          }
+        }
+      }
+    },
+    "The saved gun %@ is no longer in the gun list. Its values were kept.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die gespeicherte Waffe %@ ist nicht mehr in der Waffenliste. Ihre Werte wurden beibehalten."
           }
         }
       }
@@ -1161,12 +2511,102 @@
         }
       }
     },
+    "These stay as they are. Enter them by hand or scan again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese bleiben unverändert. Gib sie von Hand ein oder scanne erneut."
+          }
+        }
+      }
+    },
+    "This build can't be shared": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Build kann nicht geteilt werden"
+          }
+        }
+      }
+    },
+    "This djtickle link holds no builds.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser djtickle-Link enthält keine Builds."
+          }
+        }
+      }
+    },
+    "This image couldn't be opened. Try another screenshot.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Bild konnte nicht geöffnet werden. Versuche einen anderen Screenshot."
+          }
+        }
+      }
+    },
     "This is a fan project for Tom Clancy's The Division 2 and is not affiliated with Ubisoft, Massive Entertainment or Red Storm. All trademarks belong to their respective owners and are used for informational purposes only.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Dies ist ein Fanprojekt zu Tom Clancy's The Division 2 und steht in keiner Verbindung zu Ubisoft, Massive Entertainment oder Red Storm. Alle Marken gehören ihren jeweiligen Inhabern und werden nur zu Informationszwecken verwendet."
+          }
+        }
+      }
+    },
+    "This is not a DPS Calculator or djtickle build link.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist kein Build-Link von DPS Calculator oder djtickle."
+          }
+        }
+      }
+    },
+    "This link comes from a newer version of DPS Calculator. Update the app to import it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Link stammt aus einer neueren Version von DPS Calculator. Aktualisiere die App, um ihn zu importieren."
+          }
+        }
+      }
+    },
+    "This second": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Sekunde"
+          }
+        }
+      }
+    },
+    "Time to empty": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeit zum Leerschießen"
+          }
+        }
+      }
+    },
+    "Too many shots to chart: more than %lld shots and reloads.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu viele Schüsse für das Diagramm: mehr als %lld Schüsse und Nachladevorgänge."
           }
         }
       }
@@ -1211,12 +2651,72 @@
         }
       }
     },
+    "Unknown field %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekanntes Feld %@"
+          }
+        }
+      }
+    },
+    "Unknown modifier": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannter Modifikator"
+          }
+        }
+      }
+    },
+    "Unnamed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Namen"
+          }
+        }
+      }
+    },
+    "Use %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ übernehmen"
+          }
+        }
+      }
+    },
     "Used by Mixed fight.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Wird für „Gemischter Kampf“ verwendet."
+          }
+        }
+      }
+    },
+    "Values found: %lld of %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefundene Werte: %lld von %lld"
+          }
+        }
+      }
+    },
+    "Vanguard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vanguard"
           }
         }
       }
@@ -1251,6 +2751,16 @@
         }
       }
     },
+    "Weapon Stats page": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffenwerte-Seite"
+          }
+        }
+      }
+    },
     "Weapon class": {
       "localizations": {
         "de": {
@@ -1277,6 +2787,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waffenschadensbonus auf der Karte"
+          }
+        }
+      }
+    },
+    "Weapon talent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waffentalent"
           }
         }
       }
@@ -1317,6 +2837,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dein Waffenschaden-Pool. Nur für bedingte Waffenschaden-Talente nötig."
+          }
+        }
+      }
+    },
+    "djtickle build %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "djtickle-Build %@"
+          }
+        }
+      }
+    },
+    "one 4-piece gear set": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nur ein 4-teiliges Ausrüstungsset"
+          }
+        }
+      }
+    },
+    "one backpack talent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nur ein Rucksacktalent"
+          }
+        }
+      }
+    },
+    "one chest talent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nur ein Westentalent"
+          }
+        }
+      }
+    },
+    "one exotic armor piece": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nur ein exotisches Rüstungsteil"
+          }
+        }
+      }
+    },
+    "one talent per weapon": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nur ein Talent pro Waffe"
           }
         }
       }

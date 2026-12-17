@@ -26,7 +26,7 @@ struct AppRootView: View {
                 ZStack {
                     VideoBackdrop(controller: video, isEnabled: videoEnabled)
                     ContentUnavailableView {
-                        Label { Text("Modifier data could not be loaded") } icon: {
+                        Label { Text("Game data could not be loaded") } icon: {
                             Image(systemName: "exclamationmark.triangle.fill")
                         }
                     } description: {
