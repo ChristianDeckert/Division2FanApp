@@ -109,8 +109,7 @@ struct GunPickerSheet: View {
             .scrollContentBackground(.hidden)
             .background(Color.hudPanel)
             .searchable(text: $searchText, prompt: Text("Gun name"))
-            .navigationTitle(Text("Gun"))
-            .navigationBarTitleDisplayMode(.inline)
+            .hudSheetTitle("Gun")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {

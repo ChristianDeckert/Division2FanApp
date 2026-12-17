@@ -58,15 +58,8 @@ struct CalculatorScreen: View {
                     .onTapGesture { launchReveal.reveal() }
             }
         }
-        .navigationTitle(Text("DPS Calculator"))
-        .navigationBarTitleDisplayMode(.inline)
+        .hudScreenTitle("DPS Calculator")
         .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("DPS Calculator")
-                    .font(.hudHeadline)
-                    .textCase(.uppercase)
-                    .foregroundStyle(Color.hudTextPrimary)
-            }
             ToolbarItem(placement: .topBarLeading) {
                 Button {
                     confirmsReset = true

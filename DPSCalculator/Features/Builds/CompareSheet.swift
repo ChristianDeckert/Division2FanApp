@@ -37,8 +37,7 @@ struct CompareSheet: View {
             }
             .scrollContentBackground(.hidden)
             .background(Color.hudPanel)
-            .navigationTitle(Text("Compare builds"))
-            .navigationBarTitleDisplayMode(.inline)
+            .hudSheetTitle("Compare builds")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
@@ -130,6 +129,8 @@ private struct CompareMetric: View {
                 .font(.hudCaption)
                 .textCase(.uppercase)
                 .foregroundStyle(Color.hudTextSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
             Text(value.damageText)
                 .font(.hudSmallValue)
                 .foregroundStyle(Color.hudTextPrimary)

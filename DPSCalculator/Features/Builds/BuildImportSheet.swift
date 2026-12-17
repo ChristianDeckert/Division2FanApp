@@ -54,8 +54,7 @@ struct BuildImportSheet: View {
             .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.immediately)
             .background(Color.hudPanel)
-            .navigationTitle(Text("Import build"))
-            .navigationBarTitleDisplayMode(.inline)
+            .hudSheetTitle("Import build")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {

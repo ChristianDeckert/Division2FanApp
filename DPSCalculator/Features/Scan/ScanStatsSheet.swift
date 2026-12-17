@@ -61,8 +61,7 @@ struct ScanStatsSheet: View {
             }
             .scrollContentBackground(.hidden)
             .background(Color.hudPanel)
-            .navigationTitle(Text("Scan stats"))
-            .navigationBarTitleDisplayMode(.inline)
+            .hudSheetTitle("Scan stats")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {

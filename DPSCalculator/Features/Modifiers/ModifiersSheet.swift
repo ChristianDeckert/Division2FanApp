@@ -105,8 +105,7 @@ struct ModifiersSheet: View {
                 }
             }
             .searchable(text: $searchText, prompt: Text("Talents, gear sets, exotics"))
-            .navigationTitle(Text("Modifiers"))
-            .navigationBarTitleDisplayMode(.inline)
+            .hudSheetTitle("Modifiers")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
