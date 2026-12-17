@@ -1,4 +1,4 @@
-# App Store metadata — DPS Calculator 1.1.0 (13)
+# App Store metadata — DPS Calculator 2.0.0 (14)
 
 Bundle ID `com.christiandeckertapps.dpscalculator` · App Store ID 1456609348 · previous release
 1.0.5 (10) · iPhone · iOS 18.0+ · English, German.
@@ -62,6 +62,7 @@ MADE FOR PLAYERS
 • Four build slots to compare side by side, share as a link, or import from a djtickle calculator link
 • DPS over time: watch stacking talents build up and reloads dip
 • Accuracy, full-magazine damage, and the Redline, Deadeye and Vanguard overdrive events
+• Made for iPhone Duo: results and inputs side by side on the large display, buttons in the side bar
 • Map of Washington DC
 • Every formula source linked in the app
 • Bold, high-contrast design over atmospheric gameplay videos, with Dynamic Type, VoiceOver and Reduce Motion support
@@ -69,7 +70,7 @@ MADE FOR PLAYERS
 DPS Calculator is a free fan project and open source. It is not affiliated with Ubisoft, Massive Entertainment or Red Storm. All trademarks belong to their respective owners and are used for informational purposes only.
 ```
 
-**What's New in 1.1.0** (4000):
+**What's New in 2.0.0** (4000):
 
 ```
 DPS Calculator has been rebuilt from the ground up.
@@ -83,6 +84,7 @@ DPS Calculator has been rebuilt from the ground up.
 • Sustained and burst DPS, all hit types, damage per full magazine, all targets at a glance and a breakdown of every multiplier.
 • Accuracy, and the Redline, Deadeye and Vanguard overdrive events.
 • English and German number entry, and your builds are saved.
+• iPhone Duo: on the inner display in landscape, results and inputs sit side by side, split at the fold; the buttons move into the side bar.
 • New look: bold, high-contrast panels over the gameplay videos, Liquid Glass on iOS 26.
 • New Intel page with every formula source.
 
@@ -130,6 +132,7 @@ FÜR SPIELERINNEN UND SPIELER GEMACHT
 • Vier Build-Plätze zum direkten Vergleich, als Link teilen oder aus einem djtickle-Rechner-Link importieren
 • DPS im Zeitverlauf: sieh, wie sich Stapel-Talente aufbauen und wo das Nachladen einbricht
 • Trefferquote, Schaden pro volles Magazin und die Overdrive-Events Redline, Deadeye und Vanguard
+• Für iPhone Duo gemacht: Ergebnisse und Eingaben nebeneinander auf dem großen Display, Tasten in der seitlichen Leiste
 • Karte von Washington DC
 • Alle Quellen der Formel direkt in der App verlinkt
 • Kräftiges Design mit hohem Kontrast über stimmungsvollen Gameplay-Videos, mit Unterstützung für Dynamische Schrift, VoiceOver und „Bewegung reduzieren“
@@ -137,7 +140,7 @@ FÜR SPIELERINNEN UND SPIELER GEMACHT
 DPS Calculator ist ein kostenloses Fanprojekt und Open Source. Es steht in keiner Verbindung zu Ubisoft, Massive Entertainment oder Red Storm. Alle Marken gehören ihren jeweiligen Inhabern und werden nur zu Informationszwecken verwendet.
 ```
 
-**Neuerungen in 1.1.0** (4000):
+**Neuerungen in 2.0.0** (4000):
 
 ```
 DPS Calculator wurde von Grund auf neu gebaut.
@@ -151,6 +154,7 @@ DPS Calculator wurde von Grund auf neu gebaut.
 • Dauer- und Burst-DPS, alle Trefferarten, Schaden pro volles Magazin, alle Ziele auf einen Blick und eine Aufschlüsselung jedes Multiplikators.
 • Trefferquote und die Overdrive-Events Redline, Deadeye und Vanguard.
 • Zahleneingabe im deutschen und englischen Format, und deine Builds werden gespeichert.
+• iPhone Duo: Auf dem inneren Display im Querformat stehen Ergebnisse und Eingaben nebeneinander, geteilt am Falz; die Tasten wandern in die seitliche Leiste.
 • Neuer Look: kräftige Panels mit hohem Kontrast über den Gameplay-Videos, Liquid Glass unter iOS 26.
 • Neue Intel-Seite mit allen Quellen der Formel.
 
@@ -190,6 +194,59 @@ xcrun xcresulttool export attachments --path build/appstore.xcresult --output-pa
 ```
 
 The attachments are named `appstore-<lang>-<nn>-<name>`.
+
+### iPhone Duo
+
+Build with Xcode 27.2 or later (the iOS 27.1 SDK); otherwise the app runs in a compatibility mode
+without vertical bars. App Store Connect takes the simulator's @3x captures as they are.
+
+**Closed** (outer display, 1398 × 2034): the same seven screens as on the iPhone, with the buttons
+and tabs in the vertical bar.
+
+| # | File |
+|---|---|
+| 1–7 | `Screenshots/<lang>/duo-closed/01-calculator.png` … `07-dps-over-time.png`, as in the table above |
+
+**Open** (inner display, landscape, 2853 × 2007): results beside inputs, split at the fold.
+
+| # | File | Shows |
+|---|---|---|
+| 1 | `Screenshots/<lang>/duo-open/01-calculator.png` | Hero DPS and targets beside the weapon inputs |
+| 2 | `Screenshots/<lang>/duo-open/02-modifiers.png` | Modifiers sheet with Glass Cannon and Vigilance active |
+| 3 | `Screenshots/<lang>/duo-open/03-breakdown.png` | "Why this number" beside the inputs |
+| 4 | `Screenshots/<lang>/duo-open/04-dps-over-time.png` | DPS over time with Striker's Battlegear |
+
+Regenerate (the iPhone Duo simulator's id from `xcrun simctl list devices`; set the poses in Device
+Hub, there is no command for them):
+
+```sh
+DUO=<iPhone Duo udid>
+xcrun simctl status_bar "$DUO" override --time 9:41 --dataNetwork wifi \
+  --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 \
+  --batteryState charged --batteryLevel 100
+
+# Closed: XCTest screenshots work on the outer display.
+xcodebuild test -project DPSCalculator.xcodeproj -scheme DPSCalculator \
+  -destination "platform=iOS Simulator,id=$DUO" \
+  -only-testing:DPSCalculatorUITests/AppStoreScreenshotTests/testScreenshotsEnglish \
+  -only-testing:DPSCalculatorUITests/AppStoreScreenshotTests/testScreenshotsGerman \
+  -resultBundlePath build/appstore-duo-closed.xcresult
+xcrun xcresulttool export attachments --path build/appstore-duo-closed.xcresult \
+  --output-path build/appstore-duo-closed
+
+# Open, flat, landscape: XCTest screenshots of the inner display come out black, so the test
+# announces each screen in the log and the script captures it with simctl.
+Scripts/capture_duo_open.sh "$DUO" build/appstore-duo-open &
+xcodebuild test -project DPSCalculator.xcodeproj -scheme DPSCalculator \
+  -destination "platform=iOS Simulator,id=$DUO" \
+  -only-testing:DPSCalculatorUITests/AppStoreScreenshotTests/testDuoOpenEnglish \
+  -only-testing:DPSCalculatorUITests/AppStoreScreenshotTests/testDuoOpenGerman
+kill %1
+```
+
+The open screenshots are named `<lang>-<nn>-<name>.png`, without an alpha channel (App Store
+Connect rejects one). The `testDuoOpen…` tests skip themselves unless the calculator shows two
+columns.
 
 ## App Review notes
 
