@@ -189,8 +189,10 @@ private enum PlotKey {
 }
 
 private enum TimelineStyle {
-    static let perSecond = Color.white.opacity(0.28)
-    static let reload = Color.white.opacity(0.08)
+    // Hue and lightness keep the bars, the reload bands and the orange line apart, also with
+    // color-vision deficiencies. The bands are darker so the damage stays in front.
+    static let perSecond = RGBColor(hex: 0x7C73C9).color
+    static let reload = RGBColor(hex: 0x134F3C).color
     static let grid = Color.white.opacity(0.14)
     static let gridStroke = StrokeStyle(lineWidth: 0.5)
     static let sustained = StrokeStyle(lineWidth: 1, dash: [4, 3])
@@ -250,10 +252,7 @@ private struct TimelineLegend: View {
                 .frame(width: 16, height: 2)
             }
             LegendItem(title: TimelineSeries.reload) {
-                RoundedRectangle(cornerRadius: 2)
-                    .fill(TimelineStyle.reload)
-                    .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.white.opacity(0.3), lineWidth: 1))
-                    .frame(width: 16, height: 10)
+                RoundedRectangle(cornerRadius: 2).fill(TimelineStyle.reload).frame(width: 16, height: 10)
             }
         }
         .accessibilityElement(children: .combine)
