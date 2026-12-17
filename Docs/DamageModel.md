@@ -79,7 +79,11 @@ Weapon Stats page shows them during the event is not documented.
 | Vanguard | +50 % reload speed |
 
 The bonuses count like unconditional modifiers in their buckets. Deadeye's +30 % weapon damage
-therefore joins `WD_conditional` and is rescaled against `WD_card` like Optimist.
+therefore joins `WD_conditional` and is rescaled against `WD_card` like Optimist. The rescaling only
+works when the weapon damage bonus on the card is entered: djtickle derives it from the gun's
+base damage, so with the ACR at 80,000 (base 58,897) Deadeye is ×1.22 there, and ×1.30 here
+while the card bonus is left at 0. Checked against djtickle in
+[Validation.md](Validation.md#overdrive-events-deadeye-and-vanguard).
 
 ### Damage per second and magazine
 
