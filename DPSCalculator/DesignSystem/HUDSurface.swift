@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A rectangle with two cut corners (top-leading, bottom-trailing) — the SHD panel silhouette.
-struct ChamferedRectangle: InsettableShape {
+nonisolated struct ChamferedRectangle: InsettableShape {
     var chamfer: CGFloat = Theme.chamfer
     var inset: CGFloat = 0
 

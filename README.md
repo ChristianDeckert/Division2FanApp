@@ -38,7 +38,7 @@ the saved format, the link format and how djtickle's fields map.
 
 ## Building
 
-Requirements: Xcode 26 or later, iOS 18 deployment target, [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+Requirements: Xcode 27.2 or later (the iOS 27.1 SDK has the iPhone Duo APIs), iOS 18 deployment target, [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 when changing `project.yml`.
 
 ```sh
